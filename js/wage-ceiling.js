@@ -27,22 +27,30 @@
   function rupees(n) { return Math.round(n); }
   function pct(base, num, den) { return Math.round(base * num / den); }
 
-  /* seg = { ceiling, days (null = whole month, no proration),
-             pf: 'cap' | 'actual', eps: 'none' | 'cap' | 'actual' } */
+  /* seg = { ceiling, days (null = whole month, no proration), cal (calendar days in the slab;
+             falls back to max, then days),
+             pf: 'cap' | 'actual', eps: 'none' | 'cap' | 'actual' }
+
+     In a split slab the wage EARNED is the monthly wage x days worked / 30, and the ceiling is
+     spread over the CALENDAR days of the slab (ceiling x 16/30 or x 14/30), not over the days
+     worked. The PF wage is the lower of the two. So a day of absence changes nothing while the
+     wage earned in the slab is still above the ceiling share, and the PF wage follows the actual
+     wage only once earnings fall below it (EPFO FAQ Q7 and Q9 apportion the ceiling by the
+     days of each period; the FAQ does not address loss of pay). */
   function segmentBases(wages, seg) {
-    var capBase = Math.min(wages, seg.ceiling);
-    var pfBase  = seg.pf === 'actual' ? wages : capBase;
+    var whole = seg.days === null || seg.days === undefined;
+    var earned = whole ? wages : wages * seg.days / MONTH_DAYS;
+    var calDays = seg.cal != null ? seg.cal : (seg.max != null ? seg.max : seg.days);
+    var cap = whole ? seg.ceiling : seg.ceiling * calDays / MONTH_DAYS;
+    var capBase = Math.min(earned, cap);
+    var pfBase  = seg.pf === 'actual' ? earned : capBase;
 
     /* Pension on actual wages is only meaningful when PF is also on actual wages;
        otherwise the pension share would exceed the employer's 12%. */
     var epsMode = (seg.eps === 'actual' && seg.pf !== 'actual') ? 'cap' : seg.eps;
-    var epsBase = epsMode === 'none' ? 0 : (epsMode === 'actual' ? wages : capBase);
+    var epsBase = epsMode === 'none' ? 0 : (epsMode === 'actual' ? earned : capBase);
 
-    if (seg.days === null || seg.days === undefined) {
-      return { pf: rupees(pfBase), eps: rupees(epsBase), cap: rupees(capBase), epsMode: epsMode };
-    }
-    var f = seg.days / MONTH_DAYS;
-    return { pf: rupees(pfBase * f), eps: rupees(epsBase * f), cap: rupees(capBase * f), epsMode: epsMode };
+    return { pf: rupees(pfBase), eps: rupees(epsBase), cap: rupees(capBase), epsMode: epsMode };
   }
 
   function contribute(wages, segments, opts) {
@@ -84,8 +92,8 @@
     before = before || { pf: 'cap', eps: 'cap' };
     after  = after  || { pf: 'cap', eps: 'cap' };
     return [
-      { ceiling: OLD_CEILING, days: daysBefore, pf: before.pf, eps: before.eps },
-      { ceiling: NEW_CEILING, days: daysAfter,  pf: after.pf,  eps: after.eps }
+      { ceiling: OLD_CEILING, days: daysBefore, cal: DAYS_BEFORE, pf: before.pf, eps: before.eps },
+      { ceiling: NEW_CEILING, days: daysAfter,  cal: DAYS_AFTER,  pf: after.pf,  eps: after.eps }
     ];
   }
 
@@ -223,7 +231,7 @@
     return '';
   }
   var HOW = [
-    'PF wage in each slab: the lower of the wage and the ceiling, multiplied by days worked and divided by 30, rounded to whole rupees. On the actual basis the full wage is used instead of the lower figure.',
+    'PF wage in each slab: the lower of the wage earned in that slab (monthly wage × days worked ÷ 30) and the slab’s share of the ceiling (ceiling × days in the slab ÷ 30, that is 16 or 14), rounded to whole rupees. A day of absence does not reduce the PF wage until the wage earned falls below that share. On the actual basis the wage earned is used instead.',
     'Employee A/c 1: 12% of the combined PF wage.',
     'Employer share: 12% of the combined PF wage. It is split into EPS and EPF.',
     'Employer A/c 10, EPS: 8.33% of the pension wage, which is capped at the ceiling and never more than the employer 12%.',
@@ -400,7 +408,7 @@
 
     var notes = [];
     if (!isSplit && currentPeriod === 'split') notes.push(methodNote(currentMethod));
-    if (isSplit) notes.push('The changeover month is worked out in two halves. Each ceiling is spread over a ' + MONTH_DAYS + '-day month and multiplied by the days worked in that half, then the two halves are added. EPFO may prescribe its own method for this month, so confirm against its operational guidance.');
+    if (isSplit) notes.push('The changeover month is worked out in two halves. Each ceiling is spread over a ' + MONTH_DAYS + '-day month and multiplied by the calendar days in that half (' + DAYS_BEFORE + ' and ' + DAYS_AFTER + '). The wage earned in the half (monthly wage × days worked ÷ ' + MONTH_DAYS + ') is compared with that figure and the lower one is the PF wage, so a few days of absence change nothing while earnings stay above it. The two halves are then added. EPFO’s FAQ sets out this split but does not address loss of pay, so confirm absence cases against EPFO guidance.');
     if (segs.some(function (s) { return s.pf === 'actual'; })) notes.push('PF on actual wages above the ceiling is a voluntary arrangement. It is shown here only because you selected it.');
     if (r.rows.some(function (x) { return x.seg.eps === 'none'; })) notes.push('With no pension share, the whole employer 12% goes to the provident fund account.');
     if (r.rows.some(function (x) { return x.seg.eps === 'actual' && x.epsMode === 'actual'; })) notes.push('Pension on actual wages applies only where a valid higher pension option has already been exercised. It is uncommon, so confirm it before use.');
@@ -813,7 +821,7 @@
       '<ul class="wc-notes">' + warn +
       '<li>Each employee is rounded on their own and the totals are the sum of those rows, as in a contribution return.</li>' +
       (cfg.period === 'split' && !L.split ? '<li>' + esc(methodNote(cfg.method)) + '</li>' : '') +
-      (L.split ? '<li>The changeover month is worked out in two halves. Each ceiling is spread over a ' + MONTH_DAYS + '-day month and multiplied by the days in that half, then the two halves are added into the combined PF wage that the contribution is worked on. The days columns in your file set each employee\u2019s days in 1 to 16 and 17 to 30 September, and blank means the full period. EPFO may prescribe its own method for this month, so confirm it against EPFO guidance.</li>' : '') +
+      (L.split ? '<li>The changeover month is worked out in two halves. Each ceiling is spread over a ' + MONTH_DAYS + '-day month and multiplied by the calendar days in that half (' + DAYS_BEFORE + ' and ' + DAYS_AFTER + '). The wage earned in the half (PF wage × days worked ÷ ' + MONTH_DAYS + ') is compared with that figure and the lower one is the PF wage, then the two halves are added into the combined PF wage that the contribution is worked on. The days columns in your file set each employee’s days worked in 1 to 16 and 17 to 30 September, and blank means the full period. EPFO’s FAQ sets out this split but does not address loss of pay, so confirm absence cases against EPFO guidance.</li>' : '') +
       '<li>Pension wage is the wage EPS is worked on. It equals the PF wage unless PF is on actual wages above the ceiling, or the employee is marked pension not applicable.</li>' +
       '<li>The tool calculates for every row in your file. It does not decide who must be enrolled or who is an excluded employee. Use the PF Member column to leave people out.</li></ul>';
   }
