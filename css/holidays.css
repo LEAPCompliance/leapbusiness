@@ -19,9 +19,9 @@
 .hl-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:12px;white-space:nowrap}
 .hl-G{background:#E8F5EE;color:#17714A}.hl-R{background:#FFF3D2;color:#7A5600}.hl-W{background:#EDF0F2;color:#4F5B64}
 .hl-H,.hl-L{background:#E8F1FA;color:#1A4F78}.hl-B{background:#F1ECF8;color:#5B3F8C}
-.hl-all th:first-child,.hl-all td:first-child{position:sticky;left:0;z-index:1}
-.hl-all td:first-child{background:#fff}.hl-all .hl-wk td:first-child{background:#FAFBFC}
-.hl-all td:nth-child(3){min-width:210px}
+.hl-all .hl-occ{min-width:200px;font-weight:500}
+.hl-grp{line-height:1.6;color:var(--text-secondary);font-size:13.5px}.hl-grp+.hl-grp{margin-top:5px}
+.hl-pick{display:none}
 .hl-key{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:14px 0 0}
 .hl-meta{font-size:13.5px;line-height:1.65;color:var(--text-secondary);margin:0 0 14px}
 .hl-meta ul{margin:6px 0 0;padding-left:18px;list-style:disc}
@@ -29,7 +29,6 @@
 .hl-head h2{font-size:22px;margin:0}
 .hl-note{border:1px solid var(--border);background:var(--tint);border-radius:10px;padding:18px 20px;margin-top:22px;font-size:14.5px;line-height:1.7;color:var(--text-secondary)}
 .hl-note h2{font-size:18px;margin-bottom:6px}.hl-note p+p{margin-top:10px}
-@media (max-width:600px){.hl-table td,.hl-table th{padding:8px 9px;font-size:13px}.hl-all td:nth-child(3){min-width:170px}}
+@media (max-width:600px){.hl-table td,.hl-table th{padding:8px 9px;font-size:13px}}
 @media print{#navbar-placeholder,#footer-placeholder,#whatsapp-placeholder,.hl-states,.hl-bar,.section-divider,.kb-related-grid,.hl-noprint{display:none!important}.hl-scroll{overflow:visible;border:0}.kb-hero{padding-top:10px}}
-.hl-swipe{display:none}
-@media (max-width:600px){.hl-swipe{display:block;font-size:13px;font-weight:600;color:var(--secondary-text);margin:-4px 0 10px}.hl-all th:nth-child(2),.hl-all td.hl-day{display:none}.hl-all td:nth-child(3){min-width:140px}}
+@media (max-width:600px){.hl-states{display:none}.hl-pick{display:block;width:100%}.hl-all thead{display:none}.hl-all tr{display:block;border-top:1px solid var(--border);padding:8px 0}.hl-all tr.hl-month{padding:0}.hl-all td{display:inline-block;border:0;padding:2px 10px}.hl-all .hl-month td{display:block;padding:7px 10px}.hl-all .hl-date{padding-right:0}.hl-all .hl-occ,.hl-all .hl-where{display:block}.hl-all .hl-wk{background:#FAFBFC}}

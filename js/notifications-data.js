@@ -5,15 +5,15 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
-    title: "Holiday Lists for 2027: Six States and UTs in One Table",
+    title: "Holiday Lists for 2027: 20 States and UTs in One Table",
     tag: "Holidays",
     region: "Multiple States",
-    releasedDate: "2026-12-15",
+    releasedDate: "2026-12-16",
     effectiveDate: "2027-01-01",
-    excerpt: "Assam, Delhi, Karnataka, Lakshadweep, Sikkim and Telangana have notified their public holidays for 2027. We have put all six lists in one table, with general and optional holidays marked and each original notification available to download.",
+    excerpt: "We have put the official 2027 holiday lists of 20 states and Union Territories and the Central Government in one table. They include Gujarat, Karnataka, Tamil Nadu, Delhi, Goa, Haryana, Rajasthan, Telangana and West Bengal. General and optional holidays are marked, and each original notification can be downloaded.",
     link: "/knowledge/holidays-2027/",
     linkLabel: "Open Holiday List 2027",
-    source: "Official notifications of the six governments, October to December 2026"
+    source: "Official notifications of the governments concerned, July to December 2026"
   },
   {
     title: "Chandigarh Notifies Final Rules under Three Labour Codes",
