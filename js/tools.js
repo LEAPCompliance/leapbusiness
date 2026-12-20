@@ -50,11 +50,12 @@ function maharashtraPTState(gross, female) {
   return 200;
 }
 function ptWestBengal(gross) {
-  if (gross <= 10000) return 0;
-  if (gross <= 15000) return 110;
-  if (gross <= 25000) return 130;
-  if (gross <= 40000) return 150;
-  return 200;
+  /* Notification No. 1607-F.T., effective 1 October 2026 */
+  if (gross <= 20000) return 0;
+  if (gross <= 30000) return 100;
+  if (gross <= 50000) return 140;
+  if (gross <= 100000) return 170;
+  return 208;
 }
 function ptTamilNaduMonthly(gross) {
   const hy = gross * 6;

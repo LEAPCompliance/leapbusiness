@@ -5,6 +5,183 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    title: "Holiday Lists for 2027: Six States and UTs in One Table",
+    tag: "Holidays",
+    region: "Multiple States",
+    releasedDate: "2026-12-15",
+    effectiveDate: "2027-01-01",
+    excerpt: "Assam, Delhi, Karnataka, Lakshadweep, Sikkim and Telangana have notified their public holidays for 2027. We have put all six lists in one table, with general and optional holidays marked and each original notification available to download.",
+    link: "/knowledge/holidays-2027/",
+    linkLabel: "Open Holiday List 2027",
+    source: "Official notifications of the six governments, October to December 2026"
+  },
+  {
+    title: "Chandigarh Notifies Final Rules under Three Labour Codes",
+    tag: "Labour Codes",
+    region: "Chandigarh",
+    releasedDate: "2026-12-15",
+    effectiveDate: null,
+    excerpt: "Chandigarh has published its final Code on Wages Rules (10 December 2026), Social Security Rules (12 December 2026) and Occupational Safety, Health and Working Conditions Rules (15 December 2026). Each came into force on its date of publication.",
+    link: "/labour-codes.html",
+    linkLabel: "Labour Codes Guide",
+    downloads: [
+      {
+        url: "/assets/notifications/chandigarh-code-on-wages-rules-2026.pdf",
+        label: "Wages Rules"
+      },
+      {
+        url: "/assets/notifications/chandigarh-social-security-rules-2026.pdf",
+        label: "Social Security Rules"
+      },
+      {
+        url: "/assets/notifications/chandigarh-osh-rules-2026.pdf",
+        label: "OSH Rules"
+      }
+    ],
+    source: "Chandigarh Administration Gazette Nos. 149, 151 and 153, December 2026"
+  },
+  {
+    title: "Gurugram Asks All Organisations for the 2026 POSH Annual Report",
+    tag: "POSH",
+    region: "Haryana",
+    releasedDate: "2026-12-14",
+    effectiveDate: null,
+    excerpt: "The District Officer, Gurugram has written to all government and private organisations asking for the annual report under the POSH Act for January to December 2026, along with answers to a detailed compliance checklist.",
+    link: "/blog/posh-annual-report-2026-checklist/",
+    linkLabel: "See What to Prepare",
+    downloadUrl: "/assets/notifications/gurugram-posh-compliance-checklist-dec2026.pdf",
+    source: "D.O. Nos. 122 and 123, Additional Deputy Commissioner, Gurugram"
+  },
+  {
+    title: "ESIC Sets a 15-Day Limit for Resolving Grievances",
+    tag: "ESIC",
+    region: "Central",
+    releasedDate: "2026-12-11",
+    effectiveDate: null,
+    excerpt: "ESIC Headquarters has issued a modified procedure for grievances. Complaints and appeals are to be resolved within 15 days, with up to 21 days only in exceptional cases. Each office must display the name and contact details of its grievance officer. Complaints can be lodged on CPGRAMS, the ESIC website, by email, by post or in person.",
+    link: "/contact.html",
+    linkLabel: "Need Help with ESIC?",
+    downloadUrl: "/assets/notifications/esic-grievance-sop-11dec2026.pdf",
+    source: "ESIC Headquarters, No. PG-01/41/2022-PG dated 11 December 2026"
+  },
+  {
+    title: "Karnataka Removes Renewal of Shops and Establishments Registration",
+    tag: "Shops & Establishments",
+    region: "Karnataka",
+    releasedDate: "2026-12-10",
+    effectiveDate: null,
+    excerpt: "Registrations under the Karnataka Shops and Commercial Establishments Act, 1961 now stay valid until the establishment closes. Labour Inspectors have been told not to issue renewal notices, and pending renewals are to be closed on the portal.",
+    link: "/blog/karnataka-shops-registration-renewal-removed/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/karnataka-shops-renewal-removed-circular-10dec2026.pdf",
+    source: "Circular of the Commissioner of Labour, Karnataka, dated 10 December 2026"
+  },
+  {
+    title: "Delhi Notifies Industrial Relations Rules, 2026",
+    tag: "Labour Codes",
+    region: "Delhi",
+    releasedDate: "2026-12-08",
+    effectiveDate: "2026-12-08",
+    excerpt: "The Industrial Relations (Delhi) Rules, 2026 are in force from 8 December 2026. They cover works committees, grievance redressal committees, negotiating unions and dispute procedures, and replace the Delhi Trade Union Regulations, 1927.",
+    link: "/labour-codes.html",
+    linkLabel: "Labour Codes Guide",
+    downloadUrl: "/assets/notifications/delhi-industrial-relations-rules-2026.pdf",
+    source: "Delhi Gazette, Extraordinary, Part IV, No. 371 dated 8 December 2026"
+  },
+  {
+    title: "Draft: New Inspection Scheme for EPFO and ESIC",
+    tag: "Inspections",
+    region: "Central",
+    releasedDate: "2026-12-04",
+    effectiveDate: null,
+    excerpt: "This is a draft and is not in force. G.S.R. 1034(E) proposes risk scores, web-based inspections first, and a two-year gap between random inspections of the same establishment. Objections and suggestions can be sent within 45 days of publication.",
+    link: "/blog/draft-inspection-scheme-2026/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/draft-fci-scheme-epfo-esic-gsr1034-4dec2026.pdf",
+    source: "Gazette of India G.S.R. 1034(E), Ministry of Labour & Employment, 4 December 2026"
+  },
+  {
+    title: "Draft: New Inspection Scheme for Central Labour Commissioner Establishments",
+    tag: "Inspections",
+    region: "Central",
+    releasedDate: "2026-12-02",
+    effectiveDate: null,
+    excerpt: "This is a draft and is not in force. G.S.R. 1026(E) proposes randomised, risk-based inspections for establishments under the Central Government, with a one-year cooling-off period and a 30-day improvement notice. Objections and suggestions can be sent within 45 days of publication.",
+    link: "/blog/draft-inspection-scheme-2026/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/draft-fci-scheme-clc-central-gsr1026-2dec2026.pdf",
+    source: "Gazette of India G.S.R. 1026(E), Ministry of Labour & Employment, 2 December 2026"
+  },
+  {
+    title: "Maharashtra Notifies Final Industrial Relations and Social Security Rules",
+    tag: "Labour Codes",
+    region: "Maharashtra",
+    releasedDate: "2026-12-01",
+    effectiveDate: "2026-12-01",
+    excerpt: "Maharashtra has published two final rule sets under the Labour Codes: the Maharashtra Industrial Relations Rules, 2026 and the Social Security (Maharashtra) Rules, 2026. They replace the state's earlier rules on industrial disputes, standing orders, trade unions, gratuity, maternity benefit and employees' compensation.",
+    link: "/blog/maharashtra-labour-code-rules-2026/",
+    linkLabel: "Read Full Update",
+    downloads: [
+      {
+        url: "/assets/notifications/maharashtra-industrial-relations-rules-2026-1dec2026.pdf",
+        label: "Industrial Relations Rules"
+      },
+      {
+        url: "/assets/notifications/maharashtra-social-security-rules-2026-1dec2026.pdf",
+        label: "Social Security Rules"
+      }
+    ],
+    source: "Maharashtra Government Gazette, Extraordinary, Part I-L, Nos. 102 and 103 dated 1 December 2026"
+  },
+  {
+    title: "EPFO Board Approves Easier Withdrawals and a Systematic Withdrawal Plan",
+    tag: "PF / EPFO",
+    region: "Central",
+    releasedDate: "2026-11-19",
+    effectiveDate: null,
+    excerpt: "The 240th meeting of the Central Board of Trustees approved cutting the minimum balance from 25% to 10%, cutting the wait for final withdrawal from 12 months to 2 months, and letting retiring members draw their PF in instalments. The Scheme amendment has not been notified yet, so current rules continue.",
+    link: "/blog/epf-withdrawal-changes-cbt-240/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/epfo-cbt-240-press-release-19nov2026.pdf",
+    source: "PIB Delhi, Ministry of Labour & Employment, 19 November 2026"
+  },
+  {
+    title: "EPFO Bars Blanket Freezing of Bank Accounts",
+    tag: "PF / EPFO",
+    region: "Central",
+    releasedDate: "2026-11-18",
+    effectiveDate: null,
+    excerpt: "EPFO Head Office has directed its field offices that attachment orders must name the account and the amount, stay within the dues outstanding, and end once the amount is paid. One order cannot cover all accounts or all property of an establishment.",
+    link: "/blog/epfo-bank-account-attachment-guidelines/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/epfo-attachment-guidelines-circular-18nov2026.pdf",
+    source: "EPFO Head Office Circular dated 18 November 2026"
+  },
+  {
+    title: "Maharashtra Notifies Final Wages Rules, 2026",
+    tag: "Labour Codes",
+    region: "Maharashtra",
+    releasedDate: "2026-11-05",
+    effectiveDate: "2026-11-05",
+    excerpt: "The Maharashtra Wages Rules, 2026 are in force from 5 November 2026. They replace the 1963 state rules on minimum wages and payment of wages, and prescribe new registers, wage slip timing, weekly rest and deduction limits.",
+    link: "/blog/maharashtra-labour-code-rules-2026/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/maharashtra-wages-rules-2026-5nov2026.pdf",
+    source: "Maharashtra Government Gazette, Extraordinary, Part I-L, No. 98 dated 5 November 2026"
+  },
+  {
+    title: "PMVBRY: Second Instalment Goes to the PF Account with a 777-Day Lock-in",
+    tag: "PF / EPFO",
+    region: "Central",
+    releasedDate: "2026-10-19",
+    effectiveDate: null,
+    excerpt: "The Labour Ministry has decided how the second instalment under Part A of the Pradhan Mantri Viksit Bharat Rojgar Yojana will be paid. It will be credited to the employee's PF account through a separate ledger, locked in for at least 777 days, and then paid to the member's bank account.",
+    link: "/contact.html",
+    linkLabel: "Ask Us About PMVBRY",
+    downloadUrl: "/assets/notifications/pmvbry-second-instalment-om-19oct2026.pdf",
+    source: "Office Memorandum No. G-20025/13/2021-SS-II(part) dated 19 October 2026, Ministry of Labour & Employment"
+  },
+  {
     title: "EPFO Extends September 2026 ECR Filing and Remittance Due Date to 31 October 2026",
     tag: "PF / EPFO",
     region: "Central",
@@ -54,6 +231,18 @@ const NOTIFICATIONS = [
       { url: "/assets/notifications/epfo-press-release-17sep2026.pdf", label: "EPFO Press Release" }
     ],
     source: "Gazette of India S.O. 5109(E); EPFO Regional Office Thane South (Ghatkopar)"
+  },
+  {
+    title: "West Bengal Revises Professional Tax Slabs from 1 October 2026",
+    tag: "Professional Tax",
+    region: "West Bengal",
+    releasedDate: "2026-09-16",
+    effectiveDate: "2026-10-01",
+    excerpt: "The new schedule exempts monthly salaries up to ₹20,000 and sets a top rate of ₹208 a month above ₹1,00,000. New rates for professionals, traders and the fixed-rate list apply from 1 April 2027.",
+    link: "/blog/west-bengal-professional-tax-october-2026/",
+    linkLabel: "Read Full Update",
+    downloadUrl: "/assets/notifications/west-bengal-professional-tax-schedule-16sep2026.pdf",
+    source: "Kolkata Gazette, Notification No. 1607-F.T. dated 16 September 2026"
   },
   {
     title: "Cabinet Approves EPFO Wage Ceiling Hike to ₹25,000",

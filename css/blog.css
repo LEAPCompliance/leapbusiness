@@ -1,0 +1,14 @@
+/* blog.html only */
+.bl-feature{display:block;background:var(--primary);border-radius:var(--radius-lg);padding:40px;margin-bottom:18px}
+.bl-feature .blog-cat{color:#8FD3F0}
+.bl-feature h2{color:#fff;font-size:clamp(24px,3vw,34px);max-width:760px;margin-bottom:10px}
+.bl-feature p{color:rgba(255,255,255,.84);font-size:16.5px;max-width:640px;margin-bottom:22px}
+.bl-read{background:#fff;color:var(--primary)}
+.bl-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:52px}
+.bl-quick a{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--tint)}
+.bl-quick a:hover{border-color:var(--secondary)}
+.bl-quick b{display:block;color:var(--primary);font-size:16px}
+.bl-quick span{font-size:14px;color:var(--text-secondary)}
+.blog-grid .bl-card{padding:24px;display:flex;flex-direction:column}
+.bl-card .blog-excerpt{flex:1;font-size:15px}
+@media (max-width:768px){.bl-feature{padding:28px 22px}.bl-quick{grid-template-columns:1fr}}

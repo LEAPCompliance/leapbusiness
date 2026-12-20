@@ -38,7 +38,7 @@ function renderNavbar(activePage) {
                 <a href="/knowledge/professional-tax/">Professional Tax</a>
                 <a href="/knowledge/minimum-wages/">Minimum Wages</a>
                 <a href="/coming-soon.html?item=Working Hours %26 Overtime">Working Hours &amp; Overtime</a>
-                <a href="/coming-soon.html?item=Holidays">Holidays</a>
+                <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
               </div>
               <div>
                 <div class="dropdown-heading">Compliance</div>
@@ -115,7 +115,7 @@ function renderNavbar(activePage) {
           <a href="/knowledge/professional-tax/">Professional Tax</a>
           <a href="/knowledge/minimum-wages/">Minimum Wages</a>
           <a href="/coming-soon.html?item=Working Hours %26 Overtime">Working Hours &amp; Overtime</a>
-          <a href="/coming-soon.html?item=Holidays">Holidays</a>
+          <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
           <div class="mobile-accordion-heading">Compliance</div>
           <a href="/labour-codes.html">Labour Codes 2026</a>
           <a href="/coming-soon.html?item=Compliance Calendar">Compliance Calendar</a>

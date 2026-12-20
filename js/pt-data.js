@@ -539,33 +539,13 @@ const PT_DATA = {
   "returnDue": "30th April",
   "employerAmt": "₹2,500/- per branch",
   "employerDue": "31st July",
-  "slabNote": "Monthly income slabs",
+  "slabNote": "Monthly income slabs, effective 1 October 2026",
   "slabs": [
-   [
-    "1",
-    "Up to ₹10,000",
-    "Nil"
-   ],
-   [
-    "2",
-    "₹10,001 – ₹15,000",
-    "₹110"
-   ],
-   [
-    "3",
-    "₹15,001 – ₹25,000",
-    "₹130"
-   ],
-   [
-    "4",
-    "₹25,001 – ₹40,000",
-    "₹150"
-   ],
-   [
-    "5",
-    "Above ₹40,000",
-    "₹200"
-   ]
+   ["1","Up to ₹20,000","Nil"],
+   ["2","₹20,001 – ₹30,000","₹100"],
+   ["3","₹30,001 – ₹50,000","₹140"],
+   ["4","₹50,001 – ₹1,00,000","₹170"],
+   ["5","Above ₹1,00,000","₹208"]
   ],
   "slabCols": [
    "S.No",
@@ -575,29 +555,15 @@ const PT_DATA = {
   "calc": {
    "basis": "monthly",
    "slabs": [
-    [
-     10000,
-     0
-    ],
-    [
-     15000,
-     110
-    ],
-    [
-     25000,
-     130
-    ],
-    [
-     40000,
-     150
-    ],
-    [
-     null,
-     200
-    ]
+    [20000, 0],
+    [30000, 100],
+    [50000, 140],
+    [100000, 170],
+    [null, 208]
    ],
    "act": "West Bengal State Tax on Professions, Trades, Callings and Employments Act, 1979."
-  }
+  },
+  "note": "Slabs revised by Notification No. 1607-F.T. dated 16 September 2026, effective 1 October 2026. Earlier, tax started above ₹10,000 a month. New rates for professionals, traders and the fixed-rate list apply from 1 April 2027."
  },
  "Tripura": {
   "applicable": true,

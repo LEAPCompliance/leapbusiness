@@ -1,0 +1,27 @@
+/* Blog articles from December 2026 onwards */
+.art-wrap{max-width:800px}
+.art{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px}
+.art-meta{font-size:12.5px;font-weight:600;color:var(--secondary-text);margin-bottom:14px}
+.art p,.art li{font-size:16px;line-height:1.75;color:var(--text-secondary)}
+.art p{margin-bottom:16px}
+.art strong{color:var(--text-primary)}
+.art h2{font-size:21px;margin:28px 0 10px}
+.art ul{list-style:disc;padding-left:22px;margin-bottom:16px}
+.art li{margin-bottom:6px}
+.art a{color:var(--secondary-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.art-box{background:var(--tint);border:1px solid #BFE0EE;border-radius:10px;padding:16px 20px;margin:20px 0;font-size:15.5px;line-height:1.7;color:var(--text-secondary)}
+.art-box strong{color:var(--primary)}
+.art-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:18px 0}
+.art table{width:100%;border-collapse:collapse;font-size:15px}
+.art th{background:var(--primary);color:#fff;text-align:left;font-size:13.5px;font-weight:600;padding:10px 14px}
+.art td{padding:10px 14px;border-top:1px solid var(--border);color:var(--text-primary);line-height:1.5;vertical-align:top}
+.art td:first-child{font-weight:600;color:var(--primary)}
+.art .art-src{font-size:13px;line-height:1.6;margin:26px 0 0;padding-top:16px;border-top:1px solid var(--border)}
+.art-dl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.art-cta{text-align:center;margin-top:22px;padding:28px;background:var(--tint);border-radius:var(--radius-lg)}
+.art-cta p{font-size:17px;font-weight:600;color:var(--primary);margin-bottom:14px}
+.art-cta .btn{margin:4px}
+.art-wa{background:#1FAF57;color:#fff;border-color:#1FAF57}
+.art-back{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px}
+.art-back a{color:var(--primary);font-weight:600;font-size:15px}
+@media (max-width:560px){.art{padding:24px 18px}.art td,.art th{padding:9px 10px;font-size:14px}}
