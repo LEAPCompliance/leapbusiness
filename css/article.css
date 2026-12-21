@@ -25,3 +25,5 @@
 .art-back{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px}
 .art-back a{color:var(--primary);font-weight:600;font-size:15px}
 @media (max-width:560px){.art{padding:24px 18px}.art td,.art th{padding:9px 10px;font-size:14px}}
+.art-by{font-size:13.5px;color:var(--text-secondary);margin:-6px 0 18px}.art-by a{color:var(--primary);font-weight:600}
+.art-svc{text-align:center;margin-top:18px;font-size:15px;color:var(--text-secondary)}.art-svc a{color:var(--primary);font-weight:600}

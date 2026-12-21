@@ -19,8 +19,11 @@ function renderNavbar(activePage) {
             <a href="/services.html"           ${activePage==='services'||activePage==='registrations'?'class="active"':''}>Our Services</a>
             <div class="dropdown-menu">
               <a href="/payroll-compliance.html">Statutory Payroll Compliance</a>
+              <a href="/pf-esic-compliance.html">PF &amp; ESIC Compliance</a>
               <a href="/establishment-compliance.html">Establishment Compliance</a>
               <a href="/registrations.html">Registrations &amp; Licenses</a>
+              <a href="/contract-labour-compliance.html">Contract Labour</a>
+              <a href="/posh-compliance.html">POSH Compliance</a>
               <a href="/audit-inspection.html">Audit &amp; Inspection</a>
               <a href="/vendor-audit.html">Vendor/Client Audit</a>
               <a href="/establishment-compliance.html#factory">Factory Compliance</a>
@@ -96,8 +99,11 @@ function renderNavbar(activePage) {
         <summary>Our Services</summary>
         <div class="mobile-accordion-body">
           <a href="/payroll-compliance.html">Statutory Payroll Compliance</a>
+          <a href="/pf-esic-compliance.html">PF &amp; ESIC Compliance</a>
           <a href="/establishment-compliance.html">Establishment Compliance</a>
           <a href="/registrations.html">Registrations &amp; Licenses</a>
+          <a href="/contract-labour-compliance.html">Contract Labour</a>
+          <a href="/posh-compliance.html">POSH Compliance</a>
           <a href="/audit-inspection.html">Audit &amp; Inspection</a>
           <a href="/vendor-audit.html">Vendor/Client Audit</a>
           <a href="/establishment-compliance.html#factory">Factory Compliance</a>
@@ -208,12 +214,14 @@ function renderFooter() {
         <div class="footer-col">
           <h5>Services</h5>
           <a href="/payroll-compliance.html">Statutory Payroll Compliance</a>
+          <a href="/pf-esic-compliance.html">PF &amp; ESIC Compliance</a>
           <a href="/establishment-compliance.html">Establishment Compliance</a>
           <a href="/registrations.html">Registrations &amp; Licenses</a>
+          <a href="/contract-labour-compliance.html">Contract Labour</a>
+          <a href="/posh-compliance.html">POSH Compliance</a>
           <a href="/audit-inspection.html">Audit &amp; Inspection</a>
           <a href="/vendor-audit.html">Vendor/Client Audit</a>
           <a href="/establishment-compliance.html#factory">Factory Compliance</a>
-          <a href="/establishment-compliance.html#posh">POSH Compliance</a>
         </div>
 
         <div class="footer-col">
