@@ -5,6 +5,18 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    title: "Maharashtra Notifies 24 Public Holidays for 2027",
+    tag: "Holidays",
+    region: "Maharashtra",
+    releasedDate: "2026-12-21",
+    effectiveDate: "2027-01-01",
+    excerpt: "Maharashtra has declared 24 public holidays for 2027, including Chhatrapati Shivaji Maharaj Jayanti on 19 February, Gudi Padwa on 7 April, Maharashtra Day on 1 May and Diwali on 29 and 30 October. 1 April is a holiday for banks only, and a separate notification adds Bhaubeej on 31 October for State Government offices.",
+    link: "/knowledge/holidays-2027/",
+    linkLabel: "Open Holiday List 2027",
+    downloadUrl: "/assets/notifications/holidays-2027/maharashtra-holidays-2027.pdf",
+    source: "General Administration Department, Government of Maharashtra, Notification No. Sarvasu-1126/C.R.146/Japuk (29), 21 December 2026"
+  },
+  {
     title: "Holiday Lists for 2027: 20 States and UTs in One Table",
     tag: "Holidays",
     region: "Multiple States",
