@@ -58,6 +58,7 @@
       table('Every month', monthly) +
       table('Half-yearly and periodic', periodic) +
       table('Once a year', annual) +
+      (pt.applicable && pt.dueNote ? '<p class="cc-note"><strong>' + esc(st) + ' Professional Tax:</strong> ' + esc(pt.dueNote) + '</p>' : '') +
       (none.length ? '<p class="cc-none">' + esc(st) + ' does not levy ' + none.join(' or ') + ', according to our reference data.</p>' : '') +
       '<p class="cc-note">When a due date falls on a holiday, check the portal or the department\'s notice: some extend to the next working day and some do not. Registers, annual returns and other filings under the Labour Codes depend on each state\'s rules, which many states have not yet finalised. See the <a href="/labour-codes.html#state-status">state-wise status</a>.</p>';
   }

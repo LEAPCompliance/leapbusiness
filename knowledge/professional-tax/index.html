@@ -107,7 +107,7 @@
 
 <script src="/js/components.js?v=23"></script>
 <script src="/js/main.js?v=11"></script>
-<script src="/js/pt-data.js?v=2"></script>
+<script src="/js/pt-data.js?v=3"></script>
 <script>
 renderNavbar('resources');renderFooter();renderWhatsApp();
 
@@ -179,6 +179,7 @@ function renderDetail(name) {
         <div class="meta-tile"><div class="meta-lbl">Employer PT Amount</div><div class="meta-val">${s.employerAmt}</div></div>
         <div class="meta-tile"><div class="meta-lbl">Employer Remittance Due</div><div class="meta-val">${s.employerDue}</div></div>
       </div>
+      ${s.dueNote ? `<div class="slab-note" style="margin-top:12px">📅 ${s.dueNote}</div>` : ''}
 
       <div class="slab-section-title">Employee PT Slab Rates</div>
       <div class="slab-note">📌 ${s.slabNote}</div>
