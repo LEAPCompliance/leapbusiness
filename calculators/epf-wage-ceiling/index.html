@@ -26,7 +26,7 @@
   <link rel="canonical" href="https://www.leapbusiness.in/calculators/epf-wage-ceiling/" />
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=15" />
+  <link rel="stylesheet" href="/css/style.css?v=16" />
   <link rel="stylesheet" href="/css/calculators.css?v=3" />
   <link rel="stylesheet" href="/css/wage-ceiling.css?v=11" />
   <script type="application/ld+json">
@@ -197,7 +197,7 @@
           <button type="button" class="btn btn-outline-dark" onclick="WageCeilingUI.downloadTemplate()">Download template (CSV)</button>
           <details class="wc-paste">
             <summary>Or paste rows copied from Excel</summary>
-            <textarea id="wc-bulk-paste" rows="5" placeholder="Paste here, including the header row" spellcheck="false"></textarea>
+            <textarea id="wc-bulk-paste" aria-label="Paste salary data" rows="5" placeholder="Paste here, including the header row" spellcheck="false"></textarea>
             <button type="button" class="wc-chip" onclick="WageCeilingUI.loadPasted()">Use pasted rows</button>
           </details>
         </div>
@@ -481,7 +481,7 @@
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
-<script src="/js/components.js?v=22"></script>
+<script src="/js/components.js?v=23"></script>
 <script src="/js/main.js?v=11"></script>
 <script src="/js/wage-ceiling.js?v=14"></script>
 <script>renderNavbar('tools');renderFooter();renderWhatsApp();</script>

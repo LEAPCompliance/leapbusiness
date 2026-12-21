@@ -26,7 +26,7 @@
   <link rel="canonical" href="https://www.leapbusiness.in/calculators/maternity/" />
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=15" />
+  <link rel="stylesheet" href="/css/style.css?v=16" />
   <link rel="stylesheet" href="/css/calculators.css?v=3" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -44,7 +44,7 @@
     <div class="page-hero-content">
       <div class="breadcrumb"><a href="/index.html">Home</a> <span>›</span> <a href="/tools/">Tools</a> <span>›</span> <span>Maternity Benefit Calculator</span></div>
       <h1 class="page-hero-title">Maternity Benefit Calculator</h1>
-      <p class="page-hero-desc">Free, instant paid leave and cash benefit calculation under the Maternity Benefit Act, 1961.</p>
+      <p class="page-hero-desc">Free, instant paid leave and cash benefit calculation under the Code on Social Security, 2020.</p>
     </div>
   </div>
 </section>
@@ -60,26 +60,26 @@
   <div class="container">
     <div class="tag">Statutory Payout</div>
     <h2 class="section-title">Maternity Benefit Calculator</h2>
-    <p class="section-sub" style="margin-bottom:28px">Compute paid maternity leave and cash benefit under the Maternity Benefit Act, 1961 (as amended by the Maternity Benefit (Amendment) Act, 2017) read with Chapter VI of the Code on Social Security, 2020.</p>
+    <p class="section-sub" style="margin-bottom:28px">Compute paid maternity leave and cash benefit under Chapter VI of the Code on Social Security, 2020, which carried over the Maternity Benefit Act, 1961 as amended in 2017.</p>
     <div class="calc-grid">
       <div class="calc-card">
         <div class="calc-card-head">Inputs</div>
         <p class="calc-card-sub">Provide wage and service details.</p>
 
         <div class="form-group">
-          <label>Monthly wage (₹)</label>
+          <label for="mat-wage">Monthly wage (₹)</label>
           <input type="number" id="mat-wage" value="25000" min="0" />
           <p class="calc-hint">Average gross monthly wage in the three calendar months before the date of notice.</p>
         </div>
 
         <div class="form-group">
-          <label>Days actually worked in last 12 months</label>
+          <label for="mat-days">Days actually worked in last 12 months</label>
           <input type="number" id="mat-days" value="240" min="0" max="366" />
           <p class="calc-hint">Minimum 80 days required in the 12 months preceding expected delivery (Section 5(2)).</p>
         </div>
 
         <div class="form-group">
-          <label>Scenario</label>
+          <label for="mat-scenario">Scenario</label>
           <select id="mat-scenario">
             <option value="first2">First or second surviving child (26 weeks)</option>
             <option value="third">Third or more surviving children (12 weeks)</option>
@@ -161,7 +161,7 @@
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
-<script src="/js/components.js?v=22"></script>
+<script src="/js/components.js?v=23"></script>
 <script src="/js/main.js?v=11"></script>
 <script src="/js/tools.js?v=29"></script>
 <script>renderNavbar('tools');renderFooter();renderWhatsApp();</script>

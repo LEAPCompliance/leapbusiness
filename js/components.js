@@ -46,8 +46,9 @@ function renderNavbar(activePage) {
               <div>
                 <div class="dropdown-heading">Compliance</div>
                 <a href="/labour-codes.html">Labour Codes 2026</a>
-                <a href="/coming-soon.html?item=Compliance Calendar">Compliance Calendar</a>
-                <a href="/coming-soon.html?item=Guidance">Guidance</a>
+                <a href="/knowledge/compliance-calendar/">Compliance Calendar</a>
+                <a href="/knowledge/labour-law-audit-checklist/">Audit Checklist</a>
+                <a href="/knowledge/contractor-compliance-checklist/">Contractor Checklist</a>
               </div>
               <div>
                 <div class="dropdown-heading">Editorial</div>
@@ -124,8 +125,9 @@ function renderNavbar(activePage) {
           <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
           <div class="mobile-accordion-heading">Compliance</div>
           <a href="/labour-codes.html">Labour Codes 2026</a>
-          <a href="/coming-soon.html?item=Compliance Calendar">Compliance Calendar</a>
-          <a href="/coming-soon.html?item=Guidance">Guidance</a>
+          <a href="/knowledge/compliance-calendar/">Compliance Calendar</a>
+          <a href="/knowledge/labour-law-audit-checklist/">Audit Checklist</a>
+          <a href="/knowledge/contractor-compliance-checklist/">Contractor Checklist</a>
           <div class="mobile-accordion-heading">Editorial</div>
           <a href="/blog.html">Articles</a>
           <a href="/faq.html">FAQs</a>

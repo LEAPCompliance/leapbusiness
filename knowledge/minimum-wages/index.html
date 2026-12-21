@@ -26,7 +26,7 @@
   <link rel="canonical" href="https://www.leapbusiness.in/knowledge/minimum-wages/" />
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=15" />
+  <link rel="stylesheet" href="/css/style.css?v=16" />
   <link rel="stylesheet" href="/css/knowledge.css?v=2" />
   <link rel="stylesheet" href="/css/minwage.css?v=2" />
   <script type="application/ld+json">
@@ -57,7 +57,7 @@
     <div class="mwc-grid">
       <div><label for="mwcState">State</label><select id="mwcState"></select></div>
       <div id="mwcIndWrap" hidden><label for="mwcInd">Industry or scheduled employment</label><select id="mwcInd"></select></div>
-      <div id="mwcClsWrap" class="mwc-full" hidden><label for="mwcCls">Category, zone or designation</label><input type="search" id="mwcClsFilter" class="mwc-filter" placeholder="Type to narrow the list" hidden /><select id="mwcCls"></select></div>
+      <div id="mwcClsWrap" class="mwc-full" hidden><label for="mwcCls">Category, zone or designation</label><input type="search" id="mwcClsFilter" aria-label="Filter categories" class="mwc-filter" placeholder="Type to narrow the list" hidden /><select id="mwcCls"></select></div>
       <div><label for="mwcWage">Monthly Basic + DA you pay (₹)</label><input type="number" id="mwcWage" inputmode="numeric" min="0" placeholder="e.g. 18500" /></div>
       <div><button type="button" class="mwc-go" id="mwcGo" disabled>Check</button></div>
     </div>
@@ -91,7 +91,7 @@
 
     <div class="pt-wrap">
       <div class="search-filter-row">
-        <input class="pt-search" type="text" id="mwSearch" placeholder="🔍  Search state..." oninput="mwFilterStates(this.value)">
+        <input class="pt-search" type="text" id="mwSearch" aria-label="Search state" placeholder="🔍  Search state..." oninput="mwFilterStates(this.value)">
       </div>
       <div class="state-grid" id="mwStateGrid"></div>
       <div id="mwDetailPanel"></div>
@@ -128,7 +128,7 @@
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
 
-<script src="/js/components.js?v=22"></script>
+<script src="/js/components.js?v=23"></script>
 <script src="/js/main.js?v=11"></script>
 <script src="/js/minwage-hub.js?v=1"></script>
 <script>renderNavbar('resources');renderFooter();renderWhatsApp();</script>

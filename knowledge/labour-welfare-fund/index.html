@@ -26,7 +26,7 @@
   <link rel="canonical" href="https://www.leapbusiness.in/knowledge/labour-welfare-fund/" />
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=15" />
+  <link rel="stylesheet" href="/css/style.css?v=16" />
   <link rel="stylesheet" href="/css/knowledge.css?v=2" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -67,7 +67,7 @@
 
     <div class="pt-wrap">
       <div class="search-filter-row">
-        <input class="pt-search" type="text" id="lwfSearch" placeholder="🔍  Search state..." oninput="lwfFilterStates(this.value)">
+        <input class="pt-search" type="text" id="lwfSearch" aria-label="Search state" placeholder="🔍  Search state..." oninput="lwfFilterStates(this.value)">
         <div class="filter-pills">
           <button class="fpill lwf-pill on" onclick="lwfSetFilter('all',this)">All States</button>
           <button class="fpill lwf-pill" onclick="lwfSetFilter('applicable',this)">LWF Applicable</button>
@@ -105,9 +105,9 @@
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
 
-<script src="/js/components.js?v=22"></script>
+<script src="/js/components.js?v=23"></script>
 <script src="/js/main.js?v=11"></script>
-<script src="/js/lwf-data.js?v=1"></script>
+<script src="/js/lwf-data.js?v=2"></script>
 <script>
 renderNavbar('resources');renderFooter();renderWhatsApp();
 

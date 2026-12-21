@@ -26,7 +26,7 @@
   <link rel="canonical" href="https://www.leapbusiness.in/calculators/ctc/" />
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=15" />
+  <link rel="stylesheet" href="/css/style.css?v=16" />
   <link rel="stylesheet" href="/css/calculators.css?v=3" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -67,8 +67,8 @@
           <button type="button" class="ctc-toggle-btn active" id="ctc-dir-ctc" onclick="setCtcDirection('ctc')">CTC &rarr; Take-Home</button>
           <button type="button" class="ctc-toggle-btn" id="ctc-dir-th" onclick="setCtcDirection('th')">Take-Home &rarr; CTC</button>
         </div>
-        <div class="form-group"><label id="ctc-amount-label">Monthly CTC (&#8377;)</label><input type="number" id="ctc-amount" value="50000" /></div>
-        <div class="form-group"><label>State (for Minimum Wages, Professional Tax &amp; LWF)</label>
+        <div class="form-group"><label for="ctc-amount" id="ctc-amount-label">Monthly CTC (&#8377;)</label><input type="number" id="ctc-amount" value="50000" /></div>
+        <div class="form-group"><label for="ctc-state">State (for Minimum Wages, Professional Tax &amp; LWF)</label>
           <select id="ctc-state" onchange="ctcLookupMinWage()">
             <option value="MH">Maharashtra</option>
             <option value="KA">Karnataka</option>
@@ -80,8 +80,8 @@
             <option value="MP">Madhya Pradesh</option>
           </select>
         </div>
-        <div class="form-group"><label>Gender (for Professional Tax, where applicable)</label><select id="ctc-gender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
-        <div class="form-group"><label>Basic + DA calculation method</label>
+        <div class="form-group"><label for="ctc-gender">Gender (for Professional Tax, where applicable)</label><select id="ctc-gender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+        <div class="form-group"><label for="ctc-basicmode">Basic + DA calculation method</label>
           <select id="ctc-basicmode" onchange="ctcBasicModeChange()">
             <option value="manual" selected>Manual % (enter your own structure)</option>
             <option value="esicfree">ESIC-Free Basic (50% of gross, min &#8377;21,500)</option>
@@ -90,12 +90,12 @@
           <p id="ctc-basicmode-note" style="font-size:12.5px;color:var(--text-secondary);margin-top:6px"></p>
         </div>
         <div class="grid-2" style="gap:16px">
-          <div class="form-group" id="ctc-basicpct-wrap"><label>Basic + DA (% of Gross)</label><input type="number" id="ctc-basicpct" value="50" min="1" max="100" /><p style="font-size:12px;color:var(--text-secondary);margin-top:6px">Typically 50% of gross, or the Minimum Wage if that's higher. Use Minimum-Wage mode above to apply this automatically.</p></div>
-          <div class="form-group" id="ctc-hrapct-wrap"><label>HRA (% of Basic)</label><input type="number" id="ctc-hrapct" value="50" min="5" max="50" /><p style="font-size:12px;color:var(--text-secondary);margin-top:6px">Typically 5% to 50% of Basic.</p></div>
+          <div class="form-group" id="ctc-basicpct-wrap"><label for="ctc-basicpct">Basic + DA (% of Gross)</label><input type="number" id="ctc-basicpct" value="50" min="1" max="100" /><p style="font-size:12px;color:var(--text-secondary);margin-top:6px">Typically 50% of gross, or the Minimum Wage if that's higher. Use Minimum-Wage mode above to apply this automatically.</p></div>
+          <div class="form-group" id="ctc-hrapct-wrap"><label for="ctc-hrapct">HRA (% of Basic)</label><input type="number" id="ctc-hrapct" value="50" min="5" max="50" /><p style="font-size:12px;color:var(--text-secondary);margin-top:6px">Typically 5% to 50% of Basic.</p></div>
         </div>
-        <div class="form-group"><label>Communication Allowance, Monthly (&#8377;, if any)</label><input type="number" id="ctc-comm" value="0" /></div>
-        <div class="form-group"><label>Conveyance / Fuel Allowance, Monthly (&#8377;, if any)</label><input type="number" id="ctc-conv" value="0" /></div>
-        <div class="form-group"><label>Class of Employment (for Minimum Wages)</label>
+        <div class="form-group"><label for="ctc-comm">Communication Allowance, Monthly (&#8377;, if any)</label><input type="number" id="ctc-comm" value="0" /></div>
+        <div class="form-group"><label for="ctc-conv">Conveyance / Fuel Allowance, Monthly (&#8377;, if any)</label><input type="number" id="ctc-conv" value="0" /></div>
+        <div class="form-group"><label for="ctc-class">Class of Employment (for Minimum Wages)</label>
           <select id="ctc-class" onchange="ctcLookupMinWage()">
             <option value="">Not specified</option>
             <option value="unskilled">Unskilled</option>
@@ -104,7 +104,7 @@
             <option value="highlyskilled">Highly Skilled</option>
           </select>
         </div>
-        <div class="form-group"><label>Minimum Wage for this employee's state, zone &amp; skill category (&#8377;/month, optional)</label><input type="number" id="ctc-minwage" min="0" placeholder="e.g. 12,000" /></div>
+        <div class="form-group"><label for="ctc-minwage">Minimum Wage for this employee's state, zone &amp; skill category (&#8377;/month, optional)</label><input type="number" id="ctc-minwage" min="0" placeholder="e.g. 12,000" /></div>
         <p id="ctc-minwage-hint" style="font-size:12.5px;color:var(--text-secondary);margin-top:-10px;margin-bottom:4px"></p>
         <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">Special Allowance is the balancing figure. Basic + DA must be at or above the Minimum Wage for the employee's state, zone and skill category. Choosing a state and a Class of Employment fills in the Minimum Wage automatically once LEAP's <a href="/knowledge/minimum-wages/" target="_blank" style="color:var(--primary);font-weight:600">Minimum Wages Hub</a> has that state's rates; until then, or if it's left blank, enter the figure manually to have it checked, or leave the check blank to skip it.</p>
         <div style="display:flex;gap:12px;margin-top:20px">
@@ -156,7 +156,7 @@
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
-<script src="/js/components.js?v=22"></script>
+<script src="/js/components.js?v=23"></script>
 <script src="/js/main.js?v=11"></script>
 <script src="/js/minwage-data.js?v=4"></script>
 <script src="/js/tools.js?v=29"></script>

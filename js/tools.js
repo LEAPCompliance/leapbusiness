@@ -813,7 +813,7 @@ function onGratCause() {
 }
 
 function resetGratuity() {
-  document.querySelector('input[name="gr-regime"][value="act"]').checked = true;
+  document.querySelector('input[name="gr-regime"][value="code"]').checked = true;
   document.querySelector('input[name="gr-type"][value="perm"]').checked = true;
   document.querySelector('input[name="gr-cause"][value="resign"]').checked = true;
   document.getElementById('grat-wages').value = 50000;
@@ -1051,7 +1051,7 @@ function calcMaternity() {
   if (daysWork < MAT_MIN_DAYS) {
     el.innerHTML = `<div class="calc-alert"><span class="calc-alert-icon">⚠</span><div>
       <h5>Not eligible for maternity benefit</h5>
-      <p>${daysWork} day(s) actually worked is below the minimum of ${MAT_MIN_DAYS} days in the 12 months immediately preceding the expected date of delivery, required by Section 5(2) of the Maternity Benefit Act, 1961.</p>
+      <p>${daysWork} day(s) actually worked is below the minimum of ${MAT_MIN_DAYS} days in the 12 months immediately preceding the expected date of delivery, required by the Code on Social Security, 2020, which carried over Section 5(2) of the Maternity Benefit Act, 1961.</p>
     </div></div>`;
     return;
   }
@@ -1080,7 +1080,7 @@ function calcMaternity() {
       <h5>Source provisions</h5>
       <p>
         ${scen.label}<br>
-        Eligibility: Section 5(2), Maternity Benefit Act, 1961.<br>
+        Eligibility: Code on Social Security, 2020, Chapter VI (formerly Section 5(2), Maternity Benefit Act, 1961).<br>
         Cash benefit: Section 5(1) and Section 6.<br>
         Medical bonus: Section 8 (₹3,500, may be increased by Central Government notification).<br>
         Nursing breaks: Section 11 (till child attains 15 months).

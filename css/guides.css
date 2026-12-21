@@ -1,0 +1,23 @@
+.gd-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:4px 0 20px}
+.gd-bar select{padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius);font:inherit;font-size:15px;min-width:220px}
+.gd-bar .btn{padding:8px 16px;font-size:14px;margin-left:auto}
+.gd-intro{font-size:15.5px;line-height:1.75;color:var(--text-secondary);max-width:820px;margin-bottom:8px}
+.cc-h,.gd-h{font-family:'Playfair Display',serif;color:var(--primary);font-size:21px;margin:30px 0 12px}
+.cc-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}
+.cc-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14.5px;table-layout:fixed}
+.cc-table th:nth-child(2){width:42%}.cc-table th:nth-child(3){width:28%}
+.cc-table th{background:var(--primary);color:#fff;text-align:left;padding:11px 14px;font-weight:600}
+.cc-table td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;line-height:1.55;color:var(--text-secondary)}
+.cc-table td:first-child{color:var(--primary);font-weight:600;width:30%}
+.cc-table a{color:var(--secondary);font-weight:600;white-space:nowrap}
+.cc-note,.cc-none,.gd-src{font-size:14px;line-height:1.7;color:var(--text-secondary);margin-top:18px}
+.cc-note a,.gd-src a,.gd-intro a{color:var(--primary);font-weight:600}
+.gd-list{list-style:none;padding:0;margin:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+.gd-list li{border-top:1px solid var(--border)}
+.gd-list li:first-child{border-top:0}
+.gd-list label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;font-size:15px;line-height:1.6;color:var(--text-primary);cursor:pointer}
+.gd-list input{margin-top:5px;width:17px;height:17px;flex-shrink:0;accent-color:var(--primary)}
+.gd-cta{margin-top:34px;padding:26px;text-align:center;background:var(--secondary-faint);border-radius:var(--radius-lg)}
+.gd-cta p{font-size:17px;font-weight:600;color:var(--primary);margin-bottom:14px}
+.gd-cta .btn{margin:4px}
+@media print{#navbar-placeholder,#footer-placeholder,#whatsapp-placeholder,.gd-bar .btn,.gd-cta,.kb-related-grid,.section-divider,nav,footer{display:none!important}.kb-hero{padding:10px 0!important}.cc-table{min-width:0}}

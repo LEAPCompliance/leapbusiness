@@ -169,6 +169,13 @@ ul { list-style: none; }
 }
 
 .nav-links { display: flex; align-items: center; gap: 4px; position: absolute; left: 50%; transform: translateX(-50%); }
+/* Keep menu labels and their arrows on one line at every width (absolute centring otherwise squeezes the box). */
+.nav-links { width: max-content; }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1100px) { .nav-links { gap: 2px; } .nav-links a { padding: 8px 10px; font-size: 13.5px; } }
+@media (max-width: 920px) { .nav-links { left: auto; right: 0; transform: none; } }
+/* Tools and About Us dropdowns open towards the left so they stay on screen. */
+@media (max-width: 1280px) { .nav-links > li:nth-last-child(-n+2) > .dropdown-menu { left: auto; right: 0; } }
 .nav-links a {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
