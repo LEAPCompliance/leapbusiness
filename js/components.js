@@ -39,6 +39,7 @@ function renderNavbar(activePage) {
                 <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a>
                 <a href="/knowledge/professional-tax/">Professional Tax</a>
                 <a href="/knowledge/minimum-wages/">Minimum Wages</a>
+                <a href="/knowledge/working-hours-overtime/">Working Hours &amp; Overtime</a>
                 <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
               </div>
               <div>
@@ -118,6 +119,7 @@ function renderNavbar(activePage) {
           <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a>
           <a href="/knowledge/professional-tax/">Professional Tax</a>
           <a href="/knowledge/minimum-wages/">Minimum Wages</a>
+          <a href="/knowledge/working-hours-overtime/">Working Hours &amp; Overtime</a>
           <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
           <div class="mobile-accordion-heading">Compliance</div>
           <a href="/labour-codes.html">Labour Codes 2026</a>
