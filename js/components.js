@@ -9,12 +9,12 @@ function renderNavbar(activePage) {
     <div class="container">
       <div class="nav-inner">
 
-        <a href="/index.html" class="nav-logo">
+        <a href="/" class="nav-logo">
           <img src="/assets/logo.png" alt="LEAP Business Solutions" class="nav-logo-img" />
         </a>
 
         <ul class="nav-links">
-          <li><a href="/index.html"            ${activePage==='home'    ?'class="active"':''}>Home</a></li>
+          <li><a href="/"            ${activePage==='home'    ?'class="active"':''}>Home</a></li>
           <li class="nav-dropdown">
             <a href="/services.html"           ${activePage==='services'||activePage==='registrations'?'class="active"':''}>Our Services</a>
             <div class="dropdown-menu">
@@ -34,13 +34,11 @@ function renderNavbar(activePage) {
             <div class="dropdown-menu dropdown-mega">
               <div>
                 <div class="dropdown-heading">Reference Hubs</div>
-                <a href="/notifications/">Gazette Notifications</a>
-                <a href="/coming-soon.html?item=Registers %26 Forms">Registers &amp; Forms</a>
+                <a href="/notifications/">Gazette Notifications</a>
                 <a href="/knowledge.html">Knowledge Hub</a>
                 <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a>
                 <a href="/knowledge/professional-tax/">Professional Tax</a>
-                <a href="/knowledge/minimum-wages/">Minimum Wages</a>
-                <a href="/coming-soon.html?item=Working Hours %26 Overtime">Working Hours &amp; Overtime</a>
+                <a href="/knowledge/minimum-wages/">Minimum Wages</a>
                 <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
               </div>
               <div>
@@ -94,7 +92,7 @@ function renderNavbar(activePage) {
     </div>
 
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-      <a href="/index.html">Home</a>
+      <a href="/">Home</a>
 
       <details class="mobile-accordion">
         <summary>Our Services</summary>
@@ -115,13 +113,11 @@ function renderNavbar(activePage) {
         <summary>Resources</summary>
         <div class="mobile-accordion-body">
           <div class="mobile-accordion-heading">Reference Hubs</div>
-          <a href="/notifications/">Gazette Notifications</a>
-          <a href="/coming-soon.html?item=Registers %26 Forms">Registers &amp; Forms</a>
+          <a href="/notifications/">Gazette Notifications</a>
           <a href="/knowledge.html">Knowledge Hub</a>
           <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a>
           <a href="/knowledge/professional-tax/">Professional Tax</a>
-          <a href="/knowledge/minimum-wages/">Minimum Wages</a>
-          <a href="/coming-soon.html?item=Working Hours %26 Overtime">Working Hours &amp; Overtime</a>
+          <a href="/knowledge/minimum-wages/">Minimum Wages</a>
           <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
           <div class="mobile-accordion-heading">Compliance</div>
           <a href="/labour-codes.html">Labour Codes 2026</a>
@@ -202,7 +198,7 @@ function renderFooter() {
       <div class="footer-grid">
 
         <div class="footer-brand">
-          <a href="/index.html">
+          <a href="/">
             <img src="/assets/logo.png" alt="LEAP Business Solutions" class="footer-logo-img" />
           </a>
           <p>Your trusted partner for comprehensive Labour Law Compliance across India. Based in Mumbai, serving businesses pan-India since 2022.</p>
@@ -228,7 +224,7 @@ function renderFooter() {
 
         <div class="footer-col">
           <h5>Company</h5>
-          <a href="/index.html">Home</a>
+          <a href="/">Home</a>
           <a href="/about.html">About Us</a>
           <a href="/blog.html">Resources &amp; Blog</a>
           <a href="/faq.html">FAQs</a>

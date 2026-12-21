@@ -44,7 +44,7 @@
 <section class="page-hero">
   <div class="container">
     <div class="page-hero-content">
-      <div class="breadcrumb"><a href="/index.html">Home</a> <span>›</span> <a href="/tools/">Tools</a> <span>›</span> <span>EPF Wage Ceiling 2026 - Impact Calculator</span></div>
+      <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/tools/">Tools</a> <span>›</span> <span>EPF Wage Ceiling 2026 - Impact Calculator</span></div>
       <h1 class="page-hero-title">EPF Wage Ceiling 2026 - Impact Calculator</h1>
       <p class="page-hero-desc">The ceiling moves from ₹15,000 to ₹25,000 from 17 September 2026. Work out contributions for the changeover month, or upload a salary file and run PF for every employee at once.</p>
       <div class="wc-share">
@@ -169,6 +169,7 @@
         <div class="wc-print-bar" id="wc-print-bar-1" hidden>
           <input type="text" class="wc-prep-name" placeholder="Prepared for (optional)" aria-label="Prepared for" maxlength="80" />
           <button type="button" class="btn btn-outline-dark" onclick="WageCeilingUI.printTool('contribution','wc-print-bar-1')">Print or save as PDF</button>
+          <p class="wc-next-step" style="flex-basis:100%;margin:6px 0 0;font-size:14px;color:var(--text-secondary)"><b style="color:var(--primary)">Want this checked against your actual payroll?</b> <a href="/contact.html" style="color:var(--secondary-text);text-decoration:underline;font-weight:600" onclick="if(window.gtag)gtag('event','cta_click',{location:'epf_result'})">Book a free compliance review</a> or <a href="https://wa.me/917977213501?text=Hi%20LEAP%2C%20please%20check%20my%20EPF%20wage%20ceiling%20result." target="_blank" rel="noopener" style="color:var(--secondary-text);text-decoration:underline;font-weight:600">WhatsApp us</a>.</p>
         </div>
       </div>
     </div>
@@ -481,7 +482,7 @@
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
-<script src="/js/components.js?v=23"></script>
+<script src="/js/components.js?v=24"></script>
 <script src="/js/main.js?v=11"></script>
 <script src="/js/wage-ceiling.js?v=14"></script>
 <script>renderNavbar('tools');renderFooter();renderWhatsApp();</script>
