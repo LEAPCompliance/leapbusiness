@@ -255,5 +255,17 @@ const NOTIFICATIONS = [
     linkLabel: "Read Full Update",
     downloadUrl: "/assets/notifications/epfo-wage-ceiling-25000-2026.pdf",
     source: "PIB Delhi, Ministry of Labour & Employment"
+  },
+  {
+    title: "Maharashtra Brings Professional Tax Due Dates Forward to the 15th",
+    tag: "Professional Tax",
+    region: "Maharashtra",
+    releasedDate: "2026-02-28",
+    effectiveDate: null,
+    excerpt: "Maharashtra has amended Rule 11(3) of its Professional Tax Rules. Monthly returns and payments that were due on the last date are now due on the 15th day, and the annual date moves from 31 March to 15 March.",
+    link: "/knowledge/professional-tax/",
+    linkLabel: "Professional Tax Reference",
+    downloadUrl: "/assets/notifications/maharashtra-pt-due-dates-notification-28feb2026.pdf",
+    source: "Maharashtra Finance Department, Notification No. 2026/C.R.4/Taxation-3 dated 28 February 2026"
   }
 ];
