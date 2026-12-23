@@ -39,104 +39,119 @@
   }
   function isLive(name) { return !!(IDX && IDX.states[name]); }
 
-  /* ---------------------------------------------------------- grid + board */
-  function buildGrid() {
-    var grid = $('mwStateGrid');
-    var names = ALL.slice(0, -1).sort().concat(ALL.slice(-1));
-    var live = 0;
-    grid.innerHTML = '';
-    names.forEach(function (name) {
-      var on = isLive(name);
-      if (on) live++;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'state-btn mw-state-btn' + (on ? ' is-verified' : ' na');
-      b.dataset.name = name;
-      var s = IDX.states[name];
-      b.textContent = name + (on ? '' : '  ·  verifying');
-      if (on && s.live < s.all) b.title = s.live + ' of ' + s.all + ' industries live';
-      b.addEventListener('click', function () { selectState(name); });
-      grid.appendChild(b);
+  /* ---------------------------------------------------------- rates register */
+  var view = { state: '', data: null, ind: 0, sort: null, dir: 1 };
+  function sorted() { return ALL.slice(0, -1).sort().concat(ALL.slice(-1)); }
+  function label(name) { return name === 'Central Sphere (Scheduled Employments)' ? 'Central Sphere' : name; }
+
+  function buildStates() {
+    var names = sorted().filter(isLive);
+    $('mw-states').innerHTML = names.map(function (n) {
+      return '<a href="?state=' + IDX.states[n].slug + '" data-name="' + esc(n) + '">' + esc(label(n)) + '</a>';
+    }).join('');
+    $('mw-states').addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      e.preventDefault();
+      selectState(a.dataset.name);
     });
-    var chip = $('mwCoverageChip');
-    if (chip) chip.textContent = live + ' of ' + names.length + ' live';
-    var bt = $('mwBoardTitle'), bb = $('mwBoardBar'), bn = $('mwBoardNote');
-    if (bt) bt.textContent = live + ' of ' + names.length + ' states and UTs live';
-    if (bb) setTimeout(function () { bb.style.width = Math.max(3, Math.round(live / names.length * 100)) + '%'; }, 60);
-    var partial = Object.keys(IDX.states).filter(function (k) { return IDX.states[k].live < IDX.states[k].all; }).length;
-    if (bn) bn.textContent = (partial ? partial + ' of them are live for some industries only, and the rest of those industries are still being checked. ' : '') + 'Rates are shown with their effective-from date and stay valid until the state revises them.';
+    var rest = sorted().filter(function (n) { return !isLive(n); }).map(label);
+    if (rest.length) $('mw-states').insertAdjacentHTML('afterend', '<p class="rg-updated">Not published yet: ' + esc(rest.join(', ')) + '.</p>');
+    $('mw-stats').innerHTML = '<div><dt>States and UTs</dt><dd>' + names.length + '</dd></div><div><dt>Data as on</dt><dd>' + esc(fmtDate(IDX.asOf)) + '</dd></div>';
   }
 
-  window.mwFilterStates = function (q) {
-    q = (q || '').toLowerCase();
-    [].forEach.call(document.querySelectorAll('.mw-state-btn'), function (btn) {
-      btn.style.display = btn.dataset.name.toLowerCase().indexOf(q) > -1 ? '' : 'none';
-    });
-  };
-
-  /* ---------------------------------------------------------- detail panel */
-  function rowHtml(r, showHra) {
-    return '<tr><td>' + esc(r.l) + '</td><td>' + (r.b != null ? money(r.b) : '–') + '</td><td>' + (r.v != null ? money(r.v) : '–') + '</td>' +
-      (showHra ? '<td>' + (r.h ? money(r.h) : '–') + '</td>' : '') +
-      '<td>' + money2(r.d) + (r.xd ? '*' : '') + '</td><td class="mw-total">' + money(r.t) + '</td></tr>';
-  }
-
-  function renderIndustry(state, data, idx) {
-    var ind = data.industries[idx];
-    var showHra = ind.rows.some(function (r) { return r.h; });
-    var meta = '<div class="meta-grid" style="margin-bottom:16px">' +
-      '<div class="meta-tile"><div class="meta-lbl">Effective from</div><div class="meta-val" style="font-weight:600">' + esc(fmtDate(ind.wef) || 'See notification') + '</div></div>' +
-      '<div class="meta-tile"><div class="meta-lbl">Valid as on</div><div class="meta-val" style="font-weight:600">' + esc(fmtDate(ind.asOf || data.asOf)) + '</div></div>' +
-      '<div class="meta-tile" style="grid-column:1/-1"><div class="meta-lbl">' + (ind.official ? 'Source' : 'Basis') + '</div><div class="meta-val" style="font-weight:400">' +
-      (ind.official ? esc(ind.source) : 'Latest revision on file. A minimum wage stays in force until the state revises it, however long ago it took effect.') + '</div></div></div>';
-    var head = '<tr><th>Category, zone or designation</th><th>Basic /month</th><th>VDA /month</th>' + (showHra ? '<th>HRA /month</th>' : '') + '<th>Total /day</th><th>Total /month' + (showHra ? ' (incl. HRA)' : '') + '</th></tr>';
-    var filter = ind.rows.length > 15 ? '<input type="search" class="mw-tfilter" id="mwTFilter" placeholder="Filter these ' + ind.rows.length + ' rows">' : '';
-    var derived = ind.rows.some(function (r) { return r.xd; });
-    var html = meta +
-      (ind.note ? '<div class="slab-note">📌 ' + esc(ind.note) + '</div>' : '') +
-      filter +
-      '<div style="overflow-x:auto"><table class="slab-table mw-table"><thead>' + head + '</thead><tbody id="mwTBody">' + ind.rows.map(function (r) { return rowHtml(r, showHra); }).join('') + '</tbody></table></div>' +
-      (showHra && ind.hraNote ? '<p class="mw-fn">🏠 ' + esc(ind.hraNote) + '</p>' : '') +
-      (derived ? '<p class="mw-fn">* Per-day figures marked with an asterisk are worked out as the monthly total ÷ ' + DAYS + ' working days, where the notification does not state one.</p>' : '') +
-      (ind.file ? '<div style="margin-top:14px;text-align:center"><a href="' + esc(ind.file) + '" class="btn btn-outline-dark" download>📄 ' + esc(ind.fileLabel || 'Download the official notification') + '</a></div>' : '');
-    $('mwIndBody').innerHTML = html;
-    var f = $('mwTFilter');
-    if (f) f.addEventListener('input', function () {
-      var q = f.value.toLowerCase();
-      [].forEach.call($('mwTBody').rows, function (tr) { tr.style.display = tr.cells[0].textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none'; });
-    });
-  }
-
-  function selectState(name, noScroll) {
-    [].forEach.call(document.querySelectorAll('.mw-state-btn'), function (b) { b.classList.toggle('active', b.dataset.name === name); });
-    var panel = $('mwDetailPanel');
-    if (!isLive(name)) {
-      panel.innerHTML = '<div class="detail-panel"><div class="dp-header"><div class="dp-title">' + esc(name) + '</div><span class="badge-mode" style="background:#fffbeb;color:#92400e">🔧 Being verified</span></div>' +
-        '<p style="font-size:14px;color:var(--text-mid);line-height:1.6">We publish a state only after its figures have passed our checks, and <strong>' + esc(name) + '</strong> is still in that queue. Nothing is shown until then.</p>' +
-        '<div class="mw-ask">💼 <strong>Need this state’s minimum wage now?</strong> <a href="https://wa.me/917977213501?text=' + encodeURIComponent('Hi LEAP, I need the current minimum wage for ' + name + '.') + '" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we will confirm it from the notification.</div></div>';
-      if (!noScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      return;
-    }
-    panel.innerHTML = '<div class="detail-panel"><p style="color:var(--text-mid)">Loading ' + esc(name) + '...</p></div>';
+  function selectState(name, noUrl) {
+    if (!isLive(name)) return;
     loadState(name).then(function (data) {
+      view.state = name; view.data = data; view.ind = 0; view.sort = null;
+      [].forEach.call($('mw-states').children, function (a) {
+        if (a.dataset.name === name) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
       var s = IDX.states[name];
-      var partial = s.live < s.all;
-      var opts = data.industries.map(function (i, k) { return '<option value="' + k + '">' + esc(i.name) + '</option>'; }).join('');
-      panel.innerHTML = '<div class="detail-panel">' +
-        '<div class="dp-header"><div class="dp-title">' + esc(name) + '</div><div class="dp-badges"><span class="badge-applicable">✓ Verified by LEAP</span>' +
-        (partial ? ' <span class="badge-mode" style="background:#fffbeb;color:#92400e">' + s.live + ' of ' + s.all + ' industries live</span>' : '') + '</div></div>' +
-        '<div class="mw-indsel"><label for="mwInd">Industry or scheduled employment</label><select id="mwInd">' + opts + '</select></div>' +
-        '<div id="mwIndBody"></div>' +
-        (partial ? '<p class="mw-fn">The other industries for this state are still being checked and are not shown.</p>' : '') +
-        '<p class="mw-fn">Minimum wages vary by scheduled employment and area. Use the industry that matches the establishment, and confirm against the notification before relying on a figure.</p>' +
-        '<div class="mw-ask">💼 <strong>Need help checking your salary structure against this?</strong> <a href="https://wa.me/917977213501?text=' + encodeURIComponent('Hi LEAP, please check our salary structure against the minimum wage for ' + name + '.') + '" target="_blank" rel="noopener">Talk to us on WhatsApp</a></div></div>';
-      $('mwInd').addEventListener('change', function () { renderIndustry(name, data, parseInt(this.value, 10)); });
-      renderIndustry(name, data, 0);
-      if (!noScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      $('mw-ind').innerHTML = data.industries.map(function (i, k) { return '<option value="' + k + '">' + esc(i.name) + '</option>'; }).join('');
+      $('mw-q').value = '';
+      render();
+      if (s.live < s.all) $('mw-count').textContent += '. ' + s.live + ' of ' + s.all + ' scheduled employments published for this state.';
+      if (!noUrl && history.replaceState) history.replaceState(null, '', '?state=' + s.slug);
       ga('state_select', { tool_name: 'minimum-wages', state_name: name });
     });
   }
   window.mwSelectState = selectState;
+
+  var COLS = [['l', 'Category, zone or designation'], ['b', 'Basic / month'], ['v', 'VDA / month'], ['h', 'HRA / month'], ['d', 'Total / day'], ['t', 'Total / month']];
+  function shownRows(ind) {
+    var q = $('mw-q').value.trim().toLowerCase();
+    var rows = ind.rows.filter(function (r) { return !q || r.l.toLowerCase().indexOf(q) > -1; });
+    if (view.sort) {
+      var k = view.sort;
+      rows = rows.slice().sort(function (x, y) {
+        return view.dir * (k === 'l' ? x.l.localeCompare(y.l, undefined, { numeric: true }) : (x[k] || 0) - (y[k] || 0));
+      });
+    }
+    return rows;
+  }
+  function cell(r, k) {
+    if (k === 'l') return '<th scope="row">' + esc(r.l) + '</th>';
+    if (k === 'd') return '<td>' + money2(r.d) + (r.xd ? '*' : '') + '</td>';
+    if (k === 't') return '<td><strong>' + money(r.t) + '</strong></td>';
+    return '<td>' + (r[k] != null && (k !== 'h' || r[k]) ? money(r[k]) : '–') + '</td>';
+  }
+  function cols(ind) {
+    var hra = ind.rows.some(function (r) { return r.h; });
+    return COLS.filter(function (c) { return c[0] !== 'h' || hra; });
+  }
+
+  function render() {
+    var data = view.data, ind = data.industries[view.ind], c = cols(ind), rows = shownRows(ind);
+    $('mw-title').textContent = 'Minimum wages in ' + label(view.state) + ': ' + ind.name;
+    $('mw-info').innerHTML = '<div class="rg-scroll" style="margin-top:14px"><table class="rg-grid rg-kv"><tbody>' +
+      '<tr><th scope="row">Effective from</th><td>' + esc(fmtDate(ind.wef) || 'See notification') + ' (checked as on ' + esc(fmtDate(ind.asOf || data.asOf)) + ')</td></tr>' +
+      '<tr><th scope="row">' + (ind.official ? 'Source' : 'Basis') + '</th><td>' + (ind.official ? esc(ind.source) : 'Latest revision on file. A minimum wage stays in force until the state revises it.') +
+      (ind.file ? ' <a class="rg-pdf" href="' + esc(ind.file) + '" target="_blank" rel="noopener">Official notification (PDF)</a>' : '') + '</td></tr>' +
+      (ind.note ? '<tr><th scope="row">Note</th><td>' + esc(ind.note) + '</td></tr>' : '') +
+      (ind.hraNote ? '<tr><th scope="row">HRA</th><td>' + esc(ind.hraNote) + '</td></tr>' : '') +
+      '</tbody></table></div>';
+    $('mw-count').textContent = rows.length + ' of ' + ind.rows.length + ' rates';
+    $('mw-table').innerHTML = !rows.length ? '<p class="rg-empty">No category matches that search.</p>' :
+      '<div class="rg-scroll"><table class="rg-grid mw-rates"><thead><tr>' + c.map(function (x) {
+        var on = view.sort === x[0];
+        return '<th' + (on ? ' aria-sort="' + (view.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-k="' + x[0] + '">' + x[1] + (on ? (view.dir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>';
+      }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + c.map(function (x) { return cell(r, x[0]); }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+      (rows.some(function (r) { return r.xd; }) ? '<p class="rg-updated">* Per day is worked out as the monthly total ÷ ' + DAYS + ' working days, where the notification does not state one.</p>' : '');
+  }
+
+  function downloadCsv() {
+    if (!view.data) return;
+    var ind = view.data.industries[view.ind], c = cols(ind);
+    function q(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var lines = [q('Minimum wages in ' + label(view.state) + ': ' + ind.name), q('Effective from ' + (fmtDate(ind.wef) || 'see notification') + '. Source: www.leapbusiness.in. Confirm against the state notification.'),
+      c.map(function (x) { return q(x[1]); }).join(',')];
+    shownRows(ind).forEach(function (r) { lines.push(c.map(function (x) { return q(r[x[0]]); }).join(',')); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }));
+    a.download = 'minimum-wages-' + IDX.states[view.state].slug + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    ga('download_csv', { tool_name: 'minimum-wages', state_name: view.state });
+  }
+
+  function showTab(t) {
+    ['rates', 'check', 'law'].forEach(function (k) { $('tab-' + k).hidden = k !== t; });
+    [].forEach.call($('mw-tabs').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === t)); });
+  }
+  function initRates() {
+    $('mw-ind').addEventListener('change', function () { view.ind = parseInt(this.value, 10); view.sort = null; $('mw-q').value = ''; render(); });
+    $('mw-q').addEventListener('input', render);
+    $('mw-csv').addEventListener('click', downloadCsv);
+    $('mw-table').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]');
+      if (!b) return;
+      view.dir = view.sort === b.dataset.k ? -view.dir : 1;
+      view.sort = b.dataset.k;
+      render();
+    });
+    $('mw-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+  }
 
   /* ---------------------------------------------------------- wage check */
   var elState, elIndWrap, elInd, elClsWrap, elCls, elClsFilter, elWage, elGo, elNote, elRes;
@@ -146,7 +161,7 @@
     var names = ALL.slice(0, -1).sort().concat(ALL.slice(-1));
     var ver = names.filter(isLive), rest = names.filter(function (n) { return !isLive(n); });
     var h = '<option value="">Choose a state</option>';
-    h += '<optgroup label="Verified by LEAP">' + ver.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</optgroup>';
+    h += '<optgroup label="Published">' + ver.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</optgroup>';
     if (rest.length) h += '<optgroup label="Being verified">' + rest.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</optgroup>';
     elState.innerHTML = h;
   }
@@ -221,7 +236,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy this', text); });
       else window.prompt('Copy this', text);
     });
-    $('mwcTable').addEventListener('click', function () { selectState(cur.state); });
+    $('mwcTable').addEventListener('click', function () { selectState(cur.state); showTab('rates'); $('mw-tabs').scrollIntoView(); });
   }
 
   function initCheck() {
@@ -240,11 +255,13 @@
   }
 
   loadIndex().then(function () {
-    buildGrid();
+    buildStates();
+    initRates();
     initCheck();
-    selectState('Maharashtra', true);
+    var slug = new URLSearchParams(location.search).get('state');
+    var start = Object.keys(IDX.states).filter(function (n) { return IDX.states[n].slug === slug; })[0];
+    selectState(start || 'Maharashtra', true);
   }).catch(function () {
-    var g = $('mwStateGrid');
-    if (g) g.innerHTML = '<p style="color:var(--text-mid)">The rates could not be loaded. Please refresh the page, or contact us.</p>';
+    $('mw-title').textContent = 'The rates could not be loaded. Please refresh the page, or contact us.';
   });
 })();

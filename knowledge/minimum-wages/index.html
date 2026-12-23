@@ -28,7 +28,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css?v=16" />
   <link rel="stylesheet" href="/css/knowledge.css?v=2" />
-  <link rel="stylesheet" href="/css/minwage.css?v=2" />
+  <link rel="stylesheet" href="/css/minwage.css?v=3" />
+  <link rel="stylesheet" href="/css/register.css?v=6" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.leapbusiness.in/"},
@@ -40,16 +41,39 @@
 <body>
 <div id="navbar-placeholder"></div>
 
-<div class="kb-hero">
-  <div class="kb-hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/knowledge.html">Knowledge Hub</a> <span>›</span> <span>Minimum Wages</span></div>
-    <div class="kb-hero-badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.010M12 12h.010M15 12h.010M9 16h.010M12 16h.010M15 16h.010"/></svg> Free Compliance Reference</div>
-    <h1>Minimum <span>Wages</span></h1>
-    <p>State-wise Minimum Wage by skill category and zone, with the official Basic + VDA breakdown, added as each state is verified.</p>
+<header class="rg-head">
+  <div class="container">
+    <div class="rg-crumb"><a href="/">Home</a> / <a href="/knowledge.html">Knowledge Hub</a> / <span>Minimum Wages</span></div>
+    <h1>Minimum Wages in India, State-wise</h1>
+    <p>Basic, VDA, per-day and monthly minimum wages by scheduled employment, skill category and zone, with the date each rate took effect.</p>
+    <dl class="rg-stats" id="mw-stats"></dl>
   </div>
-</div>
+</header>
 
-<div class="kb-page">
+<main class="rg-main">
+  <div class="container">
+    <div class="rg-tabs" id="mw-tabs" role="group" aria-label="Sections">
+      <button type="button" data-tab="rates" aria-pressed="true">Wage rates</button>
+      <button type="button" data-tab="check" aria-pressed="false">Check what you pay</button>
+      <button type="button" data-tab="law" aria-pressed="false">Law and penalties</button>
+    </div>
+
+    <section id="tab-rates">
+      <nav class="rg-states" id="mw-states" aria-label="Choose a state"></nav>
+      <h2 class="rg-h2" id="mw-title" aria-live="polite">Loading rates...</h2>
+      <div class="rg-bar">
+        <label class="rg-field rg-grow"><span>Scheduled employment</span><select id="mw-ind"></select></label>
+        <label class="rg-field rg-grow"><span>Find category or zone</span><input type="search" id="mw-q" placeholder="e.g. skilled, zone I, driver"></label>
+        <button type="button" class="rg-clear" id="mw-csv">Download CSV</button>
+        <button type="button" class="rg-clear" onclick="window.print()">Print</button>
+      </div>
+      <div id="mw-info"></div>
+      <div class="rg-count" id="mw-count"></div>
+      <div id="mw-table"></div>
+      <p class="rg-note"><strong>Before you act:</strong> minimum wages differ by scheduled employment and area, and most states revise the VDA every six months. Confirm the figure against the state notification for your establishment before fixing salaries. General information, not legal advice.</p>
+    </section>
+
+    <section id="tab-check" hidden>
   <section class="mwc" aria-labelledby="mwcTitle">
     <div class="mwc-eyebrow">Quick check</div>
     <h2 id="mwcTitle">Are you paying at least the minimum?</h2>
@@ -65,42 +89,28 @@
     <div class="mwc-result" id="mwcResult" hidden aria-live="polite"></div>
   </section>
 
-  <div class="mw-board">
-    <div class="mw-board-main">
-      <strong id="mwBoardTitle">Coverage</strong>
-      <div class="mw-bar" aria-hidden="true"><span id="mwBoardBar"></span></div>
-      <p id="mwBoardNote">Rates are shown with their effective-from date and stay valid until the state revises them.</p>
-    </div>
-    <div class="mw-legend"><span><i class="mw-dot v"></i>Verified by LEAP</span><span><i class="mw-dot p"></i>Being verified</span></div>
-  </div>
+    </section>
 
-  <div class="tool-card">
-    <div class="tool-card-header">
-      <div class="tool-header-left">
-        <div class="tool-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.010M12 12h.010M15 12h.010M9 16h.010M12 16h.010M15 16h.010"/></svg></div>
-        <div>
-          <div class="tool-title">Minimum Wages &mdash; PAN-India Reference</div>
-          <div class="tool-desc">State-wise Minimum Wage by industry and category, with the effective-from date, ready to check against your own pay.</div>
-        </div>
-      </div>
-      <div class="tool-meta">
-        <span class="chip chip-gold" id="mwCoverageChip">verified</span>
-        <span class="chip chip-navy">Free Tool</span>
-      </div>
-    </div>
-
-    <div class="pt-wrap">
-      <div class="search-filter-row">
-        <input class="pt-search" type="text" id="mwSearch" aria-label="Search state" placeholder="🔍  Search state..." oninput="mwFilterStates(this.value)">
-      </div>
-      <div class="state-grid" id="mwStateGrid"></div>
-      <div id="mwDetailPanel"></div>
-    </div>
-  </div>
-
-  <div style="margin-top:14px;padding:12px 14px;background:var(--off-white);border-radius:8px;border:1px solid var(--border);font-size:12.5px;color:var(--text-mid)">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.500 6-10.500a6 6 0 1 0-12 0C6 15.500 12 21 12 21zM12 12.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg> Minimum Wages apply in every state &mdash; unlike Professional Tax or LWF there is no "not applicable" state. Rates are also revised roughly every six months (the VDA adjustment) and can differ by zone or area within a state, so always confirm the figure against the current notification for the specific district before relying on it for payroll.
-  </div>
+    <section id="tab-law" hidden>
+      <h2 class="rg-h2">What the Code on Wages, 2019 requires</h2>
+      <div class="rg-scroll"><table class="rg-grid rg-kv"><tbody>
+        <tr><th scope="row">Who must be paid</th><td>No employer shall pay any employee less than the minimum rate notified by the appropriate Government. <em>Section 5</em></td></tr>
+        <tr><th scope="row">How rates are set</th><td>For time work or piece work, by the hour, day or month. Mainly by skill (unskilled, semi-skilled, skilled, highly skilled), geographical area, or both. <em>Section 6</em></td></tr>
+        <tr><th scope="row">What a rate may consist of</th><td>Basic wage with a cost of living allowance (VDA); basic with or without that allowance plus the cash value of authorised concessions; or an all-inclusive rate. <em>Section 7</em></td></tr>
+        <tr><th scope="row">Revision</th><td>Reviewed or revised ordinarily at intervals not exceeding five years. <em>Section 8(4)</em></td></tr>
+        <tr><th scope="row">Floor wage</th><td>Fixed by the Central Government. A state’s minimum wage cannot be lower than it, and an existing higher rate cannot be reduced. <em>Section 9</em></td></tr>
+        <tr><th scope="row">Claims</th><td>Heard by the notified authority, which may also order compensation of up to ten times the claim. <em>Section 45</em></td></tr>
+      </tbody></table></div>
+      <h2 class="rg-h2">Penalties, Section 54</h2>
+      <div class="rg-scroll"><table class="rg-grid"><thead><tr><th>Offence</th><th>Punishment</th></tr></thead><tbody>
+        <tr><th scope="row">Paying less than the amount due</th><td>Fine up to ₹50,000</td></tr>
+        <tr><th scope="row">The same again within five years</th><td>Imprisonment up to three months, or fine up to ₹1,00,000, or both</td></tr>
+        <tr><th scope="row">Any other contravention of the Code or rules</th><td>Fine up to ₹20,000</td></tr>
+        <tr><th scope="row">The same again within five years</th><td>Imprisonment up to one month, or fine up to ₹40,000, or both</td></tr>
+        <tr><th scope="row">Records not maintained, or improperly maintained</th><td>Fine up to ₹10,000</td></tr>
+      </tbody></table></div>
+      <p class="rg-note">Summarised from the Code on Wages, 2019 (Act 29 of 2019). Read the Act for the exact wording and conditions. <a href="/labour-codes.html#state-status">State-wise status of the Labour Code rules</a>.</p>
+    </section>
 
   <div class="section-divider"><span>More free reference tools</span></div>
   <div class="kb-related-grid">
@@ -123,14 +133,16 @@
       <span class="kb-related-badge" style="background:var(--gold-pale);color:#0d4a63">Free Tool</span>
     </a>
   </div>
-</div>
+
+  </div>
+</main>
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
 
 <script src="/js/components.js?v=25"></script>
 <script src="/js/main.js?v=11"></script>
-<script src="/js/minwage-hub.js?v=2"></script>
+<script src="/js/minwage-hub.js?v=3"></script>
 <script>renderNavbar('resources');renderFooter();renderWhatsApp();</script>
 </body>
 </html>

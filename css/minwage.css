@@ -87,3 +87,12 @@
 .mw-fn { font-size: 11.5px; color: #5B6770; margin: 8px 0 0; line-height: 1.6; }
 .mw-ask { margin-top: 14px; padding: 12px 14px; background: rgba(50,153,194,.1); border: 1px solid rgba(50,153,194,.3); border-radius: 8px; font-size: 12.5px; color: #0d4a63; }
 .mw-ask a { color: #0d4a63; font-weight: 700; text-decoration: underline; }
+
+/* rates register */
+#tab-rates .rg-clear { align-self: flex-end; }
+.mw-rates th button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+.mw-rates td { white-space: nowrap; }
+.mw-rates tbody th { font-weight: 500; color: var(--text-primary); min-width: 220px; }
+.mw-rates tbody tr:nth-child(even) { background: #f8fafb; }
+#mw-info .rg-pdf { margin-left: 8px; }
+@media print { #mw-states, #mw-tabs, .rg-bar, .kb-related-grid, .section-divider, #navbar-placeholder, #footer-placeholder, #whatsapp-placeholder, nav { display: none !important; } .rg-head { padding-top: 0; } }
