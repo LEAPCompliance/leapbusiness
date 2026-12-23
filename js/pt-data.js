@@ -15,53 +15,16 @@ const PT_DATA = {
   "returnDue": "—",
   "employerAmt": "₹1,250/- per branch",
   "employerDue": "30th Sep & 31st Mar",
-  "slabNote": "Half-yearly income based slabs",
+  "slabNote": "Half-yearly income slabs, revised from 1 October 2024",
+  "note": "Slabs revised from 1 October 2024 by G.O.(Rt.) No. 1149/2024/LSGD dated 27 June 2024. See the <a href='https://ksad.kerala.gov.in/wp-content/uploads/2024/11/ProfessionTax.pdf' target='_blank' rel='noopener'>Kerala State Audit Department note (PDF)</a>.",
   "slabs": [
-   [
-    "1",
-    "Up to ₹11,999",
-    "Nil"
-   ],
-   [
-    "2",
-    "₹12,000 – ₹17,999",
-    "₹120"
-   ],
-   [
-    "3",
-    "₹18,000 – ₹29,999",
-    "₹180"
-   ],
-   [
-    "4",
-    "₹30,000 – ₹44,999",
-    "₹300"
-   ],
-   [
-    "5",
-    "₹45,000 – ₹59,999",
-    "₹450"
-   ],
-   [
-    "6",
-    "₹60,000 – ₹74,999",
-    "₹600"
-   ],
-   [
-    "7",
-    "₹75,000 – ₹99,999",
-    "₹750"
-   ],
-   [
-    "8",
-    "₹1,00,000 – ₹1,24,999",
-    "₹1,000"
-   ],
-   [
-    "9",
-    "Above ₹1,25,000",
-    "₹1,250"
-   ]
+   ["1","Up to ₹11,999","Nil"],
+   ["2","₹12,000 – ₹17,999","₹320"],
+   ["3","₹18,000 – ₹29,999","₹450"],
+   ["4","₹30,000 – ₹44,999","₹600"],
+   ["5","₹45,000 – ₹99,999","₹750"],
+   ["6","₹1,00,000 – ₹1,24,999","₹1,000"],
+   ["7","₹1,25,000 & above","₹1,250"]
   ],
   "slabCols": [
    "S.No",
@@ -71,42 +34,7 @@ const PT_DATA = {
   "calc": {
    "basis": "halfyearly",
    "slabs": [
-    [
-     11999,
-     0
-    ],
-    [
-     17999,
-     120
-    ],
-    [
-     29999,
-     180
-    ],
-    [
-     44999,
-     300
-    ],
-    [
-     59999,
-     450
-    ],
-    [
-     74999,
-     600
-    ],
-    [
-     99999,
-     750
-    ],
-    [
-     124999,
-     1000
-    ],
-    [
-     null,
-     1250
-    ]
+    [11999, 0], [17999, 320], [29999, 450], [44999, 600], [99999, 750], [124999, 1000], [null, 1250]
    ],
    "act": "Kerala Municipality Act, 1994 (Section 245) read with the Kerala Panchayat Raj Act, 1994."
   }

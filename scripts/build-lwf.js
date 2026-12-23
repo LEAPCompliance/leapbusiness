@@ -1,6 +1,7 @@
 /* Builds /knowledge/labour-welfare-fund/ and one page per LWF state from js/lwf-data.js.
    Run after changing LWF data:  node scripts/build-lwf.js  */
 const fs = require('fs');
+const page = require('./lib-page');
 const DATA = new Function(fs.readFileSync('js/lwf-data.js', 'utf8') + ';return LWF_DATA')();
 const UPDATED = '23 December 2026';
 const BASE = '/knowledge/labour-welfare-fund/';
@@ -45,65 +46,6 @@ const freq = s => DATA[s].periodicity.startsWith('Monthly deduction') ? 'Monthly
 const group = s => /^Monthly/.test(DATA[s].periodicity) ? 'Monthly' : DATA[s].periodicity;
 const amounts = (s, k) => [...new Set(DATA[s].contributions.map(c => c[k]))].join(' / ');
 const dates = (s, k) => DATA[s].contributions.map(c => c[k]).join(', ');
-
-function page({ path, title, desc, crumbs, head, body, script }) {
-  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: 'https://www.leapbusiness.in' + c[1] })) };
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MVF2MKYVWJ"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-MVF2MKYVWJ');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(desc)}" />
-  <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(desc)}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.leapbusiness.in${path}" />
-  <meta property="og:site_name" content="LEAP Business Solutions" />
-  <meta property="og:image" content="https://www.leapbusiness.in/assets/og-image.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://www.leapbusiness.in${path}" />
-  <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=16" />
-  <link rel="stylesheet" href="/css/register.css?v=3" />
-  <script type="application/ld+json">${JSON.stringify(ld)}</script>
-</head>
-<body>
-<div id="navbar-placeholder"></div>
-
-<header class="rg-head">
-  <div class="container">
-    <div class="rg-crumb">${crumbs.slice(0, -1).map(c => `<a href="${c[1]}">${esc(c[0])}</a> / `).join('')}<span>${esc(crumbs[crumbs.length - 1][0])}</span></div>
-${head}
-  </div>
-</header>
-
-<main class="rg-main">
-  <div class="container">
-${body}
-  </div>
-</main>
-
-<div id="footer-placeholder"></div>
-<div id="whatsapp-placeholder"></div>
-<script src="/js/components.js?v=25"></script>
-<script>renderNavbar('resources');renderFooter();renderWhatsApp();</script>
-<script src="/js/main.js?v=11"></script>
-${script || ''}</body>
-</html>
-`;
-  const dir = path.slice(1);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(dir + 'index.html', html);
-}
 
 const crumbs = [['Home', '/'], ['Knowledge Hub', '/knowledge.html'], ['Labour Welfare Fund', BASE]];
 const switcher = current => `<nav class="rg-states" aria-label="LWF states">${states.map(s => `<a href="${BASE}${slug(s)}/"${s === current ? ' aria-current="page"' : ''}>${esc(s)}</a>`).join('')}</nav>`;
