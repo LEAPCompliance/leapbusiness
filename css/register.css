@@ -107,10 +107,12 @@ button.cal-day:hover, button.cal-day[aria-pressed="true"] { background: #eef5fa;
 .cal-esic { border-color: #3299C2; }
 .cal-professional-tax { border-color: #b7791f; }
 .cal-labour-welfare-fund { border-color: #2f855a; }
+.cal-posh { border-color: #97266d; }
+.cal-returns { border-color: #4a5568; }
 @media (max-width: 760px) {
   .cal-month { margin-right: 0; width: 100%; justify-content: space-between; }
   .cal-day { min-height: 56px; padding: 3px; }
   .cal-item, .cal-day em { font-size: 0; height: 4px; padding: 0; border-left: 0; border-top: 3px solid var(--primary); }
-  .cal-item.cal-esic { border-color: #3299C2; } .cal-item.cal-professional-tax { border-color: #b7791f; } .cal-item.cal-labour-welfare-fund { border-color: #2f855a; }
+  .cal-item.cal-esic { border-color: #3299C2; } .cal-item.cal-professional-tax { border-color: #b7791f; } .cal-item.cal-labour-welfare-fund { border-color: #2f855a; } .cal-item.cal-posh { border-color: #97266d; } .cal-item.cal-returns { border-color: #4a5568; }
 }
 @media print { .cal-bar, .rg-tabs, #navbar-placeholder, #footer-placeholder, #whatsapp-placeholder, nav { display: none !important; } .rg-head { padding-top: 0; } }

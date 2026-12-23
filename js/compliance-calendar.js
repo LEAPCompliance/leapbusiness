@@ -7,7 +7,7 @@
   if (!$('cal-grid') || typeof PT_DATA === 'undefined' || typeof LWF_DATA === 'undefined') return;
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const LAWS = ['PF', 'ESIC', 'Professional Tax', 'Labour Welfare Fund'];
+  const LAWS = ['PF', 'ESIC', 'Professional Tax', 'Labour Welfare Fund', 'POSH', 'Returns'];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const states = Object.keys(PT_DATA).filter(s => PT_DATA[s].applicable)
@@ -38,6 +38,14 @@
   }
   add('PF', '', 'PF return (ECR) and payment for last month’s wages', '15th of every month', 'Code on Social Security, 2020 and EPF Scheme, 2026', '/pf-esic-compliance.html');
   add('ESIC', '', 'ESIC contribution for last month', '15th of every month', 'Code on Social Security, 2020', '/pf-esic-compliance.html');
+  /* Returns. Sources checked 23 December 2026: Social Security (Central) Rules, 2026 (rules 53 and 56),
+     OSH (Central) Rules, 2026 (rule 74), Maharashtra Shops Rules, 2018 (rule 27), Karnataka eKarmika portal. */
+  add('POSH', '', 'POSH annual report to the employer and District Officer (usual date; confirm your district’s)', '31st January', 'POSH Act, 2013, Section 21', '/posh-compliance.html');
+  add('Returns', '', 'Unified annual return under the Labour Codes, Form XVII / XXIII (central rules; check your state’s form)', 'Last day of Feb', 'OSH (Central) Rules, 2026, rule 74; Social Security (Central) Rules, 2026, rule 53', '/labour-codes.html');
+  add('Returns', '', 'Employment Information Return, Form XXVI, for the year to 31 March', '30th April', 'Social Security (Central) Rules, 2026, rule 56(6)', '/labour-codes.html');
+  add('Returns', '', 'Quarterly ER-I return (old format; file if your employment exchange still asks)', '30th April & 30th July & 30th October & 30th January', 'Employment Exchanges Act, 1959, repealed by the Code on Social Security, 2020', '/labour-codes.html');
+  add('Returns', 'Maharashtra', 'Shops and Establishments annual return, Form R', 'Last day of Feb', 'Maharashtra Shops and Establishments Rules, 2018, rule 27', '/establishment-compliance.html');
+  add('Returns', 'Karnataka', 'Shops and Commercial Establishments annual return, Form U', '31st January', 'Karnataka Shops and Commercial Establishments Rules (eKarmika portal)', 'https://www.ekarmika.karnataka.gov.in/ekarmika/static/Default.aspx');
   states.forEach(s => {
     const pt = PT_DATA[s], lwf = LWF_DATA[s];
     if (pt && pt.applicable) {
@@ -118,9 +126,11 @@
     $('cal-list').innerHTML = `<h3 class="rg-h2">${view === 'calendar' && picked ? 'Due on ' + picked + ' ' + MONTHS[month] : 'All due dates in ' + MONTHS[month]}</h3>` + table(shown);
     const state = $('cal-state').value;
     const open = undated.filter(u => (!law || u.law === law) && (!state || u.state === state));
-    const posh = law ? '' : '<li><strong>POSH annual report:</strong> after 31 December, by the date your District Officer sets (<a href="/posh-compliance.html">POSH Act, 2013, Section 21</a>).</li><li><strong>Companies only:</strong> POSH complaint figures go in the Board’s Report (Companies (Accounts) Rules, 2014, Rule 8(5)(x)).</li>';
+    const event = (!law || law === 'Returns' ? '<li><strong>Vacancies (20 or more employees):</strong> report in Form XXV at least 15 days before the last date for applications, and the result within 30 days of selection (Social Security (Central) Rules, 2026, rule 56).</li>' : '') +
+      (!law || law === 'POSH' ? '<li><strong>Companies only:</strong> POSH complaint figures go in the Board’s Report (Companies (Accounts) Rules, 2014, Rule 8(5)(x)).</li>' : '') +
+      (!law || law === 'Returns' ? '<li><strong>Other states’ Shops and Establishments returns:</strong> not listed yet. We add a state only after checking its rules.</li>' : '');
     const notes = state && PT_DATA[state] && PT_DATA[state].dueNote && (!law || law === 'Professional Tax') ? `<li><strong>${esc(state)} PT:</strong> ${esc(PT_DATA[state].dueNote)}</li>` : '';
-    const extra = posh + notes + open.map(u => `<li><strong>${esc(u.state)}:</strong> ${esc(u.what)}: ${esc(u.when)} (<a href="${u.link}">details</a>).</li>`).join('');
+    const extra = event + notes + open.map(u => `<li><strong>${esc(u.state)}:</strong> ${esc(u.what)}: ${esc(u.when)} (<a href="${u.link}">details</a>).</li>`).join('');
     $('cal-undated').innerHTML = extra ? `<h3 class="rg-h2">Also keep in mind (no fixed day)</h3><ul class="rg-steps">${extra}</ul>` : '';
   }
 
