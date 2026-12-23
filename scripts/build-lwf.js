@@ -73,7 +73,7 @@ function page({ path, title, desc, crumbs, head, body, script }) {
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css?v=16" />
-  <link rel="stylesheet" href="/css/register.css?v=2" />
+  <link rel="stylesheet" href="/css/register.css?v=3" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -106,54 +106,47 @@ ${script || ''}</body>
 }
 
 const crumbs = [['Home', '/'], ['Knowledge Hub', '/knowledge.html'], ['Labour Welfare Fund', BASE]];
-const switcher = current => `<label class="rg-field rg-switch"><span>Go to state</span><select onchange="if(this.value)location.href=this.value"><option value="">Select a state</option>${states.map(s => `<option value="${BASE}${slug(s)}/"${s === current ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></label>`;
+const switcher = current => `<nav class="rg-states" aria-label="LWF states">${states.map(s => `<a href="${BASE}${slug(s)}/"${s === current ? ' aria-current="page"' : ''}>${esc(s)}</a>`).join('')}</nav>`;
 
 /* ---------- hub ---------- */
 page({
   path: BASE,
   title: 'Labour Welfare Fund (LWF) State-wise Rates and Due Dates | LEAP',
-  desc: 'State-wise Labour Welfare Fund: employee and employer contribution, due dates, applicability and the governing Act for 16 states and UTs.',
+  desc: 'Which states levy Labour Welfare Fund and which do not, with employee and employer contribution, due dates and the governing Act for each.',
   crumbs,
   head: `    <h1>Labour Welfare Fund: State-wise Register</h1>
-    <p>Contribution, due dates and the governing law for every state and Union Territory that levies LWF. Open a state for its Act, Rules and notification references.</p>
-    <dl class="rg-stats"><div><dt>States and UTs with LWF</dt><dd>${states.length}</dd></div><div><dt>Without LWF</dt><dd>${none.length}</dd></div><div><dt>Last updated</dt><dd>${UPDATED}</dd></div></dl>`,
-  body: `    <div class="rg-tabs" id="lw-tabs" role="group" aria-label="Filter by frequency">
+    <p>First check whether your state levies LWF. Then see the contribution and due dates, or open the state for its Act, Rules and coverage.</p>
+    <div class="rg-updated">Last updated ${UPDATED}</div>`,
+  body: `    <div class="rg-split">
+      <section class="rg-panel rg-yes" aria-labelledby="lw-yes">
+        <h2 id="lw-yes">LWF applicable <b>${states.length}</b></h2>
+        <ul>${states.map(s => `<li><a href="${BASE}${slug(s)}/">${esc(s)}</a></li>`).join('')}</ul>
+      </section>
+      <section class="rg-panel rg-no" aria-labelledby="lw-no">
+        <h2 id="lw-no">LWF not applicable <b>${none.length}</b></h2>
+        <ul>${none.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+      </section>
+    </div>
+    <h2 class="rg-h2" id="rates">Rates and due dates in applicable states</h2>
+    <div class="rg-tabs" id="lw-tabs" role="group" aria-label="Filter by frequency">
       <button type="button" data-f="" aria-pressed="true">All <b>${states.length}</b></button>
       ${['Monthly', 'Half-Yearly', 'Annual'].map(g => `<button type="button" data-f="${g}" aria-pressed="false">${g} <b>${states.filter(s => group(s) === g).length}</b></button>`).join('\n      ')}
     </div>
-    <div class="rg-bar">
-      <label class="rg-field rg-grow"><span>Search</span><input type="search" id="lw-q" placeholder="State or Act" autocomplete="off" /></label>
-      ${switcher('')}
-    </div>
-    <div class="rg-count" id="lw-count" aria-live="polite">Showing ${states.length} states and UTs. Amounts are per employee, per contribution period.</div>
     <div class="rg-scroll"><table class="rg-grid">
       <thead><tr><th>State and governing Act</th><th>Frequency</th><th>Employee</th><th>Employer</th><th>Deduct on</th><th>Pay by</th></tr></thead>
       <tbody id="lw-body">
 ${states.map(s => `        <tr data-group="${group(s)}"><th scope="row"><a href="${BASE}${slug(s)}/">${esc(s)}</a><small>${esc(LAW[s][0])}</small></th><td>${freq(s)}</td><td>${amounts(s, 'empContrib')}</td><td>${amounts(s, 'emplrContrib')}</td><td>${dates(s, 'deductionDate')}</td><td>${dates(s, 'submissionDate')}</td></tr>`).join('\n')}
       </tbody>
     </table></div>
-    <h2 class="rg-h2">No Labour Welfare Fund</h2>
-    <p class="rg-plain">${none.map(esc).join(', ')}.</p>
-    <p class="rg-note"><strong>Before you act:</strong> check the Act, Rules and latest notification of the state. Applicability also depends on the type of establishment and the employee's role and wages.</p>`,
+    <p class="rg-note"><strong>Before you act:</strong> amounts are per employee, per contribution period. Check the Act, Rules and latest notification of the state. Coverage also depends on the type of establishment and the employee's role and wages.</p>`,
   script: `<script>
 (function () {
-  let f = '';
-  const q = document.getElementById('lw-q'), rows = [...document.querySelectorAll('#lw-body tr')];
-  function apply() {
-    const t = q.value.trim().toLowerCase(); let n = 0;
-    rows.forEach(r => {
-      const ok = (!f || r.dataset.group === f) && r.querySelector('th').textContent.toLowerCase().includes(t);
-      r.hidden = !ok; if (ok) n++;
-    });
-    document.getElementById('lw-count').textContent = 'Showing ' + n + ' states and UTs. Amounts are per employee, per contribution period.';
-  }
-  document.getElementById('lw-tabs').addEventListener('click', e => {
+  const tabs = document.getElementById('lw-tabs');
+  tabs.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    f = b.dataset.f;
-    document.querySelectorAll('#lw-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    apply();
+    document.querySelectorAll('#lw-body tr').forEach(r => { r.hidden = !!b.dataset.f && r.dataset.group !== b.dataset.f; });
+    tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
-  q.addEventListener('input', apply);
 })();
 </script>
 `
@@ -171,7 +164,7 @@ states.forEach(s => {
     head: `    <h1>${esc(s)} Labour Welfare Fund</h1>
     <p>Contribution, due dates, coverage and legal basis.</p>
     <dl class="rg-stats"><div><dt>Employee</dt><dd>${amounts(s, 'empContrib')}</dd></div><div><dt>Employer</dt><dd>${amounts(s, 'emplrContrib')}</dd></div><div><dt>Frequency</dt><dd>${freq(s)}</dd></div><div><dt>Last updated</dt><dd>${UPDATED}</dd></div></dl>`,
-    body: `    <div class="rg-bar">${switcher(s)}</div>
+    body: `    ${switcher(s)}
     <h2 class="rg-h2">The law that applies</h2>
     <div class="rg-scroll"><table class="rg-grid rg-kv"><tbody>
       <tr><th scope="row">Act</th><td>${esc(act)}</td></tr>
