@@ -20,7 +20,8 @@
 .h .tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
 .h .tool-l{position:sticky;top:104px}
 .h section[id],.h div[id=review]{scroll-margin-top:64px}
-.h .tool-l h2 em{font-style:normal;color:var(--blue);border-bottom:5px solid var(--sun);white-space:nowrap}
+.h .tool-l h2{line-height:1.2}
+.h .tool-l h2 em{font-style:normal;color:var(--blue);border-bottom:4px solid var(--sun);white-space:nowrap}
 .h .tool-l label,.h .lab{display:block;font-weight:600;margin:34px 0 12px}
 .h .tool input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer;margin:0}
 .h .ends{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
