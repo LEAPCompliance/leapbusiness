@@ -5,6 +5,16 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    title: "EPFO Extends VISHWAS 2026 Scheme up to 28 June 2027",
+    tag: "PF / EPFO",
+    region: "Central",
+    releasedDate: "2026-12-23",
+    effectiveDate: null,
+    excerpt: "EPFO has extended the validity of VISHWAS, 2026, notified by G.S.R. 525(E) dated 29 June 2026, by six months, up to 28 June 2027. Field offices are asked to follow up with establishments that have pending litigation or finalised but unpaid Section 14B damages orders, and applications returned for correction can be resubmitted. See the scheme notification for eligibility and settlement terms.",
+    downloadUrl: "/assets/notifications/epfo-vishwas-2026-extension-23dec2026.pdf",
+    source: "Employees' Provident Fund Organisation, Head Office, No. Compliance/Vishwas 2026/E-954704/2093 dated 23 December 2026"
+  },
+  {
     title: "Maharashtra Notifies 24 Public Holidays for 2027",
     tag: "Holidays",
     region: "Maharashtra",
