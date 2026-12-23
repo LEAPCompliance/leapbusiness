@@ -40,7 +40,7 @@ const CTC_STATES = {
   TN: { name: 'Tamil Nadu', pt: ptTamilNaduMonthly, lwfEE: 20 / 12, lwfER: 40 / 12, lwfFreq: 'annual', febNote: null, halfYearly: true },
   TS: { name: 'Telangana', pt: ptTelanganaAP, lwfEE: 2 / 12, lwfER: 5 / 12, lwfFreq: 'annual', febNote: null },
   AP: { name: 'Andhra Pradesh', pt: ptTelanganaAP, lwfEE: 30 / 12, lwfER: 70 / 12, lwfFreq: 'annual', febNote: null },
-  MP: { name: 'Madhya Pradesh', pt: (g) => (g <= 18750 ? 0 : 208), lwfEE: 10 / 6, lwfER: 20 / 6, lwfFreq: 'half-yearly (Jun & Dec)', febNote: 'Madhya Pradesh charges ₹212 in February (vs ₹208 other months) to reach the ₹2,500 annual cap.' },
+  MP: { name: 'Madhya Pradesh', pt: (g) => (g <= 18750 ? 0 : 208), lwfEE: 10 / 6, lwfER: 50 / 6, lwfFreq: 'half-yearly (Jun & Dec)', febNote: 'Madhya Pradesh charges ₹212 in February (vs ₹208 other months) to reach the ₹2,500 annual cap.' },
 };
 
 function maharashtraPTState(gross, female) {
