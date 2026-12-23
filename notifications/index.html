@@ -10,10 +10,10 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gazette Notifications | Labour Law &amp; Compliance Updates | LEAP Business Solutions</title>
-  <meta name="description" content="Gazette notifications, circulars and statutory updates on PF, ESIC, Professional Tax, LWF and the Labour Codes, with the original PDFs." />
+  <title>Labour Law Gazette Notifications: PF, ESIC, PT, LWF and Wages | LEAP</title>
+  <meta name="description" content="Register of labour law gazette notifications and circulars for Indian employers, with issuing authority, reference number, effective date and PDF." />
   <meta property="og:title" content="Gazette Notifications | LEAP" />
-  <meta property="og:description" content="Gazette notifications, circulars and statutory updates on PF, ESIC, Professional Tax, LWF and the Labour Codes, with the original PDFs." />
+  <meta property="og:description" content="Register of labour law gazette notifications and circulars for Indian employers, with issuing authority, reference number, effective date and PDF." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.leapbusiness.in/notifications/" />
   <meta property="og:site_name" content="LEAP Business Solutions" />
@@ -26,6 +26,7 @@
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css?v=16" />
+  <link rel="stylesheet" href="/css/register.css?v=1" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.leapbusiness.in/"},
@@ -36,35 +37,41 @@
 <body>
 <div id="navbar-placeholder"></div>
 
-<section class="page-hero">
+<header class="rg-head">
   <div class="container">
-    <div class="page-hero-content">
-      <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <span>Gazette Notifications</span></div>
-      <h1 class="page-hero-title">Gazette Notifications</h1>
-      <p class="page-hero-desc">Official gazette notifications, circulars, and statutory updates affecting Indian employers, curated as we come across them.</p>
-    </div>
+    <div class="rg-crumb"><a href="/">Home</a> / <span>Gazette Notifications</span></div>
+    <h1>Gazette Notification Register</h1>
+    <p>Labour law notifications and circulars for Indian employers, each with its issuing authority and reference.</p>
+    <dl class="rg-stats" id="rg-stats"></dl>
   </div>
-</section>
+</header>
 
-<section class="section-pad">
-  <div class="container" style="max-width:800px">
-    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:32px">
-      <select id="notif-tag-filter" aria-label="Filter by topic" style="flex:1;min-width:180px;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;color:var(--primary);background:#fff">
-        <option value="all">All Categories</option>
-      </select>
-      <select id="notif-region-filter" aria-label="Filter by region" style="flex:1;min-width:180px;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;color:var(--primary);background:#fff">
-        <option value="all">Central &amp; All States</option>
-      </select>
+<main class="rg-main">
+  <div class="container">
+    <div class="rg-tabs" id="rg-tabs" role="group" aria-label="Filter by topic"></div>
+    <form class="rg-bar" id="rg-bar" onsubmit="return false">
+      <label class="rg-field rg-grow"><span>Search</span><input type="search" id="rg-q" placeholder="Subject, reference number or authority" autocomplete="off" /></label>
+      <label class="rg-field"><span>Jurisdiction</span><select id="rg-region"><option value="">Central and all states</option></select></label>
+      <label class="rg-field"><span>Released from</span><input type="date" id="rg-from" /></label>
+      <label class="rg-field"><span>Released to</span><input type="date" id="rg-to" /></label>
+      <button type="button" class="rg-clear" id="rg-clear">Clear</button>
+    </form>
+    <div class="rg-count" id="rg-count" aria-live="polite"></div>
+    <div class="rg-table" id="rg-table">
+      <div class="rg-th" aria-hidden="true"><span>Released</span><span>Jurisdiction</span><span>Subject and legal reference</span><span>Effective</span><span>Document</span></div>
+      <div id="rg-rows"></div>
     </div>
-    <div id="notifications-list"></div>
+    <noscript><p>Please turn on JavaScript to see the notification register.</p></noscript>
+    <p class="rg-note"><strong>Before you act:</strong> summaries are LEAP's plain-language notes and are not the legal text. Read the document and confirm it against the official gazette for any later amendment. Entries marked Draft are not in force.</p>
   </div>
-</section>
+</main>
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
 <script src="/js/components.js?v=25"></script>
 <script>renderNavbar('resources');renderFooter();renderWhatsApp();</script>
-<script src="/js/notifications-data.js?v=8"></script>
+<script src="/js/notifications-data.js?v=9"></script>
+<script src="/js/notifications-register.js?v=1"></script>
 <script src="/js/main.js?v=11"></script>
 </body>
 </html>

@@ -351,5 +351,29 @@ const NOTIFICATIONS = [
     linkLabel: "Professional Tax Reference",
     downloadUrl: "/assets/notifications/maharashtra-pt-due-dates-notification-28feb2026.pdf",
     source: "Maharashtra Finance Department, Notification No. 2026/C.R.4/Taxation-3 dated 28 February 2026"
+  },
+  {
+    title: "Madhya Pradesh Raises Employer Contribution to the Labour Welfare Fund",
+    tag: "LWF",
+    region: "Madhya Pradesh",
+    releasedDate: "2026-01-30",
+    effectiveDate: "2026-01-30",
+    excerpt: "The employer contribution goes from ₹30 to ₹50 and the employer minimum from ₹1,500 to ₹2,500, under section 9 of the Madhya Pradesh Shram Kalyan Nidhi Adhiniyam, 1982.",
+    link: "/knowledge/labour-welfare-fund/",
+    linkLabel: "Open LWF rates",
+    downloadUrl: "/assets/notifications/madhya-pradesh-lwf-amendment-2026.pdf",
+    source: "Labour Department, Government of Madhya Pradesh, Notification No. LAB-8-0003-2025-Sec-1-XVI(LAB) dated 28 January 2026, Madhya Pradesh Gazette dated 30 January 2026",
+  },
+  {
+    title: "West Bengal Fixes Employer Contribution to the Labour Welfare Fund at ₹30",
+    tag: "LWF",
+    region: "West Bengal",
+    releasedDate: "2024-12-02",
+    effectiveDate: "2024-01-01",
+    excerpt: "The employer contribution is ₹30 and the employee contribution stays ₹3 for each half-year ending 30 June and 31 December. It applies from 1 January 2024.",
+    link: "/knowledge/labour-welfare-fund/",
+    linkLabel: "Open LWF rates",
+    downloadUrl: "/assets/notifications/west-bengal-lwf-rates-2024.pdf",
+    source: "Labour Department, Government of West Bengal, Notification No. Labr/576641/2024/(LC-LW/MW) dated 19 November 2024, Kolkata Gazette Extraordinary dated 2 December 2024",
   }
 ];
