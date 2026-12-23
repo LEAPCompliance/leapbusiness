@@ -12,7 +12,7 @@ function page({ path, title, desc, crumbs, head, body, script }) {
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-MVF2MKYVWJ');
+    if (['localhost','127.0.0.1','[::1]'].indexOf(location.hostname) > -1) window['ga-disable-G-MVF2MKYVWJ'] = true; gtag('config', 'G-MVF2MKYVWJ');
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
