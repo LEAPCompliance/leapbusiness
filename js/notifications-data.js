@@ -17,6 +17,18 @@ const NOTIFICATIONS = [
     source: "General Administration Department, Government of Maharashtra, Notification No. Sarvasu-1126/C.R.146/Japuk (29), 21 December 2026"
   },
   {
+    title: "Draft: Himachal Pradesh Code on Wages Rules, 2026",
+    tag: "Labour Codes",
+    region: "Himachal Pradesh",
+    releasedDate: "2026-12-18",
+    effectiveDate: null,
+    excerpt: "This is a draft and is not in force. Himachal Pradesh proposes an eight-hour normal working day, a wage slip on or before payment of wages, and three registers in Forms I, IV and IX. Objections and suggestions can be sent to the Directorate of Labour and Employment, Shimla within 45 days of publication.",
+    link: "/labour-codes.html",
+    linkLabel: "Labour Codes Guide",
+    downloadUrl: "/assets/notifications/himachal-pradesh-draft-code-on-wages-rules-2026.pdf",
+    source: "Rajpatra Himachal Pradesh, 18 December 2026, Notification No. LEP/A003/13/2025 dated 17 December 2026"
+  },
+  {
     title: "Holiday Lists for 2027: 20 States and UTs in One Table",
     tag: "Holidays",
     region: "Multiple States",
@@ -26,6 +38,18 @@ const NOTIFICATIONS = [
     link: "/knowledge/holidays-2027/",
     linkLabel: "Open Holiday List 2027",
     source: "Official notifications of the governments concerned, July to December 2026"
+  },
+  {
+    title: "Rajasthan Revises Its 2027 Bank Holiday List",
+    tag: "Holidays",
+    region: "Rajasthan",
+    releasedDate: "2026-12-15",
+    effectiveDate: "2027-01-01",
+    excerpt: "The Finance Department has declared 15 public holidays for 2027 under the Negotiable Instruments Act, 1881. This order replaces the one dated 14 December 2026. 1 April is the annual bank closing day. State Government offices follow a separate list.",
+    link: "/knowledge/holidays-2027/",
+    linkLabel: "Open Holiday List 2027",
+    downloadUrl: "/assets/notifications/holidays-2027/rajasthan-bank-holidays-2027.pdf",
+    source: "Finance (Ways and Means) Department, Government of Rajasthan, No. F.16(1)Vi.Ma./2024 dated 15 December 2026"
   },
   {
     title: "Chandigarh Notifies Final Rules under Three Labour Codes",
@@ -51,6 +75,18 @@ const NOTIFICATIONS = [
       }
     ],
     source: "Chandigarh Administration Gazette Nos. 149, 151 and 153, December 2026"
+  },
+  {
+    title: "Tripura Revises Minimum Wages from 1 October 2026",
+    tag: "Minimum Wages",
+    region: "Tripura",
+    releasedDate: "2026-12-14",
+    effectiveDate: "2026-10-01",
+    excerpt: "Tripura has raised the Variable Dearness Allowance for 12 scheduled employments. In Shops and Establishments the monthly minimum is now ₹9,959 for skilled, ₹8,905 for semi-skilled and ₹8,118 for unskilled workers. The rates apply from 1 October 2026, so check whether a difference is payable for the months already paid.",
+    link: "/knowledge/minimum-wages/",
+    linkLabel: "See Minimum Wages",
+    downloads: [{"url": "/assets/notifications/tripura-shops-vda-oct2026.pdf", "label": "Shops and Establishments"}, {"url": "/assets/notifications/tripura-minimum-wages-vda-oct2026.pdf", "label": "Other Employments"}],
+    source: "Labour Department, Government of Tripura, notifications dated 8 December 2026, Tripura Gazette, December 2026"
   },
   {
     title: "Gurugram Asks All Organisations for the 2026 POSH Annual Report",
@@ -89,6 +125,18 @@ const NOTIFICATIONS = [
     source: "Circular of the Commissioner of Labour, Karnataka, dated 10 December 2026"
   },
   {
+    title: "Delhi Names the Authorities under the Industrial Relations Code",
+    tag: "Labour Codes",
+    region: "Delhi",
+    releasedDate: "2026-12-08",
+    effectiveDate: "2026-12-08",
+    excerpt: "Delhi has named the officers who will act under the Industrial Relations Code, 2020. The Labour Commissioner is the Registrar of Trade Unions. Additional, Joint and Deputy Labour Commissioners certify standing orders, and Inspecting Officers can also act as Conciliation Officers.",
+    link: "/labour-codes.html",
+    linkLabel: "Labour Codes Guide",
+    downloadUrl: "/assets/notifications/delhi-ir-code-authorities-dec2026.pdf",
+    source: "Delhi Gazette, Extraordinary, Part IV, No. 373 dated 8 December 2026"
+  },
+  {
     title: "Delhi Notifies Industrial Relations Rules, 2026",
     tag: "Labour Codes",
     region: "Delhi",
@@ -111,6 +159,30 @@ const NOTIFICATIONS = [
     linkLabel: "Read Full Update",
     downloadUrl: "/assets/notifications/draft-fci-scheme-epfo-esic-gsr1034-4dec2026.pdf",
     source: "Gazette of India G.S.R. 1034(E), Ministry of Labour & Employment, 4 December 2026"
+  },
+  {
+    title: "Apprenticeship Rules Amended: New Trades Added",
+    tag: "Apprenticeship",
+    region: "Central",
+    releasedDate: "2026-12-03",
+    effectiveDate: "2026-12-03",
+    excerpt: "The Apprenticeship (Amendment) Rules, 2026 update the list of trades in Schedule I of the Apprenticeship Rules, 1992. New trades include Finance Assistant, Industrial Internet of Things Technician, Artificial Intelligence Programming Assistant and Drone Technician-cum-Operator. Entries for many existing trades are also revised.",
+    link: "/contact.html",
+    linkLabel: "Need Help with Apprentices?",
+    downloadUrl: "/assets/notifications/apprenticeship-amendment-rules-2026.pdf",
+    source: "Ministry of Skill Development and Entrepreneurship, G.S.R. 1029(E) dated 3 December 2026"
+  },
+  {
+    title: "Jharkhand Notifies Public Holidays for 2027",
+    tag: "Holidays",
+    region: "Jharkhand",
+    releasedDate: "2026-12-02",
+    effectiveDate: "2027-01-01",
+    excerpt: "Jharkhand has declared 23 holidays for 2027 under the Negotiable Instruments Act, 1881 and 18 more by executive order for State Government and revenue offices. They include Sarhul on 9 April, Karma Puja on 11 September and Chhath Puja on 4 and 5 November. 1 April is a holiday for banks only.",
+    link: "/knowledge/holidays-2027/",
+    linkLabel: "Open Holiday List 2027",
+    downloadUrl: "/assets/notifications/holidays-2027/jharkhand-holidays-2027.pdf",
+    source: "Jharkhand Gazette Extraordinary No. 571 dated 2 December 2026"
   },
   {
     title: "Draft: New Inspection Scheme for Central Labour Commissioner Establishments",

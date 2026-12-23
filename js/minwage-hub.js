@@ -86,7 +86,7 @@
     var showHra = ind.rows.some(function (r) { return r.h; });
     var meta = '<div class="meta-grid" style="margin-bottom:16px">' +
       '<div class="meta-tile"><div class="meta-lbl">Effective from</div><div class="meta-val" style="font-weight:600">' + esc(fmtDate(ind.wef) || 'See notification') + '</div></div>' +
-      '<div class="meta-tile"><div class="meta-lbl">Valid as on</div><div class="meta-val" style="font-weight:600">' + esc(fmtDate(data.asOf)) + '</div></div>' +
+      '<div class="meta-tile"><div class="meta-lbl">Valid as on</div><div class="meta-val" style="font-weight:600">' + esc(fmtDate(ind.asOf || data.asOf)) + '</div></div>' +
       '<div class="meta-tile" style="grid-column:1/-1"><div class="meta-lbl">' + (ind.official ? 'Source' : 'Basis') + '</div><div class="meta-val" style="font-weight:400">' +
       (ind.official ? esc(ind.source) : 'Latest revision on file. A minimum wage stays in force until the state revises it, however long ago it took effect.') + '</div></div></div>';
     var head = '<tr><th>Category, zone or designation</th><th>Basic /month</th><th>VDA /month</th>' + (showHra ? '<th>HRA /month</th>' : '') + '<th>Total /day</th><th>Total /month' + (showHra ? ' (incl. HRA)' : '') + '</th></tr>';
@@ -198,7 +198,7 @@
       (row.h ? '<div class="mwc-tile"><span>HRA</span><b>' + money(row.h) + '</b></div>' : '') +
       '<div class="mwc-tile total"><span>Minimum / month</span><b>' + money(total) + '</b></div>' +
       '<div class="mwc-tile"><span>Per day</span><b>' + money2(row.d) + (row.xd ? '*' : '') + '</b></div>';
-    var src = '<div class="mwc-src">Effective from ' + esc(fmtDate(ind.wef) || 'the date in the notification') + ', valid as on ' + esc(fmtDate(cur.asOf)) + '. ' +
+    var src = '<div class="mwc-src">Effective from ' + esc(fmtDate(ind.wef) || 'the date in the notification') + ', valid as on ' + esc(fmtDate(ind.asOf || cur.asOf)) + '. ' +
       (ind.official ? esc(ind.source) + '. ' : 'Latest revision on file; it stays in force until the state revises it. ') +
       (ind.file ? '<a href="' + esc(ind.file) + '" target="_blank" rel="noopener">Open the official notification</a>. ' : '') +
       'Compared on monthly Basic + DA' + (row.h ? ' with the mandatory HRA included' : '') + (row.xd ? '. * Per day is the monthly total ÷ ' + DAYS + ' working days' : '') + '. Check the notification for your exact scheduled employment and area.</div>';
