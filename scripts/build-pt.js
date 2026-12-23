@@ -151,6 +151,9 @@ ${d.note ? `    <h2 class="rg-h2">Notification reference</h2>
   });
 });
 
+/* Act names, shared with the compliance calendar */
+fs.writeFileSync('js/pt-law.js', 'const PT_LAW = ' + JSON.stringify(Object.fromEntries(states.map(s => [s, LAW[s][0]]))) + ';\n');
+
 /* ---------- sitemap ---------- */
 let map = fs.readFileSync('sitemap.xml', 'utf8');
 const nl = /\r\n/.test(map) ? '\r\n' : '\n';

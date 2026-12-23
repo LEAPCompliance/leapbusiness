@@ -26,8 +26,7 @@
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css?v=16" />
-  <link rel="stylesheet" href="/css/knowledge.css?v=2" />
-  <link rel="stylesheet" href="/css/guides.css?v=1" />
+  <link rel="stylesheet" href="/css/register.css?v=4" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.leapbusiness.in/"}, {"@type": "ListItem", "position": 2, "name": "Knowledge Hub", "item": "https://www.leapbusiness.in/knowledge.html"}, {"@type": "ListItem", "position": 3, "name": "Compliance Calendar", "item": "https://www.leapbusiness.in/knowledge/compliance-calendar/"}]}
   </script>
@@ -35,45 +34,41 @@
 <body>
 <div id="navbar-placeholder"></div>
 
-<div class="kb-hero">
-  <div class="kb-hero-inner">
-    <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/knowledge.html">Knowledge Hub</a> <span>›</span> <span>Compliance Calendar</span></div>
-    <h1>Compliance <span>Calendar</span></h1>
-    <p>The recurring labour law due dates for your state, in one place.</p>
+<header class="rg-head">
+  <div class="container">
+    <div class="rg-crumb"><a href="/">Home</a> / <a href="/knowledge.html">Knowledge Hub</a> / <span>Compliance Calendar</span></div>
+    <h1>Labour Law Compliance Calendar</h1>
+    <p>PF, ESIC, Professional Tax, Labour Welfare Fund and POSH due dates, month by month, for your state or all states.</p>
+    <div class="rg-updated">Last updated 23 December 2026</div>
   </div>
-</div>
+</header>
 
-<div class="kb-page">
-  <p class="gd-intro">Pick a state to see the recurring labour law due dates for an establishment there: PF and ESIC every month, Professional Tax and Labour Welfare Fund as that state sets them, and the POSH annual report. The dates come from the same reference data as our <a href="/knowledge/professional-tax/">Professional Tax</a> and <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a> pages.</p>
-  <div class="gd-bar">
-    <select id="ccState" aria-label="State"></select>
-    <button type="button" class="btn btn-outline-dark" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg> Print</button>
+<main class="rg-main">
+  <div class="container">
+    <div class="cal-bar">
+      <div class="cal-month">
+        <button type="button" id="cal-prev" aria-label="Previous month">&lsaquo;</button>
+        <h2 id="cal-title" aria-live="polite"></h2>
+        <button type="button" id="cal-next" aria-label="Next month">&rsaquo;</button>
+      </div>
+      <div class="cal-view" role="group" aria-label="View">
+        <button type="button" data-view="calendar">Calendar</button>
+        <button type="button" data-view="table">Table</button>
+      </div>
+      <label class="rg-field"><span>State</span><select id="cal-state"></select></label>
+      <div class="cal-actions">
+        <button type="button" id="cal-ics">Add to my calendar</button>
+        <button type="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+    <div class="rg-tabs" id="cal-laws" role="group" aria-label="Filter by law"></div>
+    <div id="cal-grid"></div>
+    <div id="cal-list"></div>
+    <div id="cal-undated"></div>
+    <noscript><p>Please switch on JavaScript to see the calendar. PF (ECR) and ESIC contributions are due on the 15th of the following month.</p></noscript>
+    <p class="rg-note"><strong>Before you act:</strong> when a due date falls on a holiday, check the portal or the department's notice. Registers, annual returns and other filings under the Labour Codes depend on each state's rules; see the <a href="/labour-codes.html#state-status">state-wise status</a>. General information, not legal advice.</p>
   </div>
-  <div id="ccRoot"><noscript>Please switch on JavaScript to see the calendar.</noscript></div>
-  <p class="gd-src">Prepared by LEAP Business Solutions. Last updated 21 December 2026. General information, not legal advice.</p>
-
-  <div class="gd-cta">
-    <p>Want us to run this for your business?</p>
-    <a href="tel:+917977213501" class="btn btn-primary">+91 79772 13501</a>
-    <a href="/contact.html" class="btn btn-outline-dark">Book a free 30-minute review</a>
-  </div>
-
-  <div class="section-divider"><span>More free reference tools</span></div>
-  <div class="kb-related-grid">
-    <a href="/knowledge/professional-tax/" class="kb-related-card">
-      <div class="kb-related-title">Professional Tax</div>
-      <div class="kb-related-desc">State-wise slabs, registration and due dates.</div>
-    </a>
-    <a href="/knowledge/labour-welfare-fund/" class="kb-related-card">
-      <div class="kb-related-title">Labour Welfare Fund</div>
-      <div class="kb-related-desc">State-wise contributions and due dates.</div>
-    </a>
-    <a href="/knowledge/holidays-2027/" class="kb-related-card">
-      <div class="kb-related-title">Holiday List 2027</div>
-      <div class="kb-related-desc">Public holidays from official notifications.</div>
-    </a>
-  </div>
-</div>
+</main>
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
@@ -82,6 +77,8 @@
 <script src="/js/main.js?v=11"></script>
 <script src="/js/pt-data.js?v=4"></script>
 <script src="/js/lwf-data.js?v=4"></script>
-<script src="/js/compliance-calendar.js?v=2"></script>
+<script src="/js/pt-law.js?v=1"></script>
+<script src="/js/lwf-law.js?v=1"></script>
+<script src="/js/compliance-calendar.js?v=3"></script>
 </body>
 </html>
