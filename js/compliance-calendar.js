@@ -31,6 +31,12 @@
   }
 
   const rules = [], undated = [];
+  /* Short names for the month grid: first matching start of the full description */
+  const SHORT = [['PF return', 'PF Payment'], ['ESIC contribution', 'ESIC Payment'], ['Pay PT deducted', 'PT Payment'], ['File PT return', 'PT Return'],
+    ['Pay employer', 'Employer PT Payment'], ['Deduct LWF', 'LWF Deduction'], ['Pay LWF', 'LWF Payment'], ['POSH annual', 'POSH Annual Report'],
+    ['Unified annual', 'Labour Code Annual Return'], ['Employment Information', 'Employment Return (XXVI)'], ['Quarterly ER-I', 'ER-I Quarterly Return'],
+    ['Shops and', 'Shops Annual Return']];
+  const short = what => (SHORT.find(x => what.startsWith(x[0])) || [, what])[1];
   function add(law, state, what, text, legal, link) {
     const found = parse(text);
     if (!found.length) { if (text && text !== '—') undated.push({ law, state, what, when: text, link }); return; }
@@ -51,7 +57,7 @@
     if (pt && pt.applicable) {
       const law = (typeof PT_LAW !== 'undefined' && PT_LAW[s]) || s + ' Professional Tax Act', link = '/knowledge/professional-tax/' + slug(s) + '/';
       add('Professional Tax', s, 'Pay PT deducted from employees', pt.empDue, law, link);
-      if (pt.returnDue !== pt.empDue) add('Professional Tax', s, 'File PT return', pt.returnDue, law, link);
+      add('Professional Tax', s, 'File PT return', pt.returnDue, law, link);
       add('Professional Tax', s, 'Pay employer’s own PT (enrolment)', pt.employerDue, law, link);
     }
     if (lwf && lwf.applicable) {
@@ -100,6 +106,13 @@
       `<tr><th scope="row">${e.day} ${MONTHS[month].slice(0, 3)}</th><td>${chip(e.law)} ${esc(e.what)}</td><td>${whoCell(e)}</td><td>${legalCell(e)}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
+  /* "Maharashtra PT Payment" for one state; the action with its states listed below when shared */
+  function label(e) {
+    const names = e.items.map(i => i.state).filter(Boolean), one = names.length === 1;
+    const sub = names.length < 2 ? '' : `<small>${names.length > 4 ? names.length + ' states: click to see' : esc(names.join(', '))}</small>`;
+    return `<span class="cal-item cal-${slug(e.law)}">${esc((one ? names[0] + ' ' : '') + short(e.what))}${sub}</span>`;
+  }
+
   function grid(list) {
     const size = new Date(year, month + 1, 0).getDate(), lead = (new Date(year, month, 1).getDay() + 6) % 7;
     let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div class="cal-dow">${d}</div>`).join('');
@@ -107,7 +120,7 @@
     for (let d = 1; d <= size; d++) {
       const today = d === now.getDate() && month === now.getMonth() && year === now.getFullYear();
       const items = list.filter(e => e.day === d);
-      const inner = `<b>${d}</b>${items.slice(0, 3).map(e => `<span class="cal-item cal-${slug(e.law)}">${esc(e.law === 'Professional Tax' ? 'PT' : e.law === 'Labour Welfare Fund' ? 'LWF' : e.law)}: ${esc(e.what)}</span>`).join('')}${items.length > 3 ? `<em>+${items.length - 3} more</em>` : ''}`;
+      const inner = `<b>${d}</b>${items.map(label).join('')}`;
       cells += items.length
         ? `<button type="button" class="cal-day${today ? ' today' : ''}" data-day="${d}" aria-pressed="${picked === d}">${inner}</button>`
         : `<div class="cal-day${today ? ' today' : ''}">${inner}</div>`;

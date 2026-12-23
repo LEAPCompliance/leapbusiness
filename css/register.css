@@ -102,7 +102,8 @@ button.cal-day:hover, button.cal-day[aria-pressed="true"] { background: #eef5fa;
 .cal-day.today b { background: var(--primary); color: #fff; border-radius: 3px; align-self: flex-start; padding: 0 6px; }
 .cal-day em { font-style: normal; font-weight: 600; color: var(--primary); }
 .cal-blank { background: var(--background-light); }
-.cal-item { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--primary); background: var(--background-light); padding: 1px 5px; }
+.cal-item { display: block; line-height: 1.35; font-weight: 600; border-left: 3px solid var(--primary); background: var(--background-light); padding: 3px 6px; overflow-wrap: break-word; }
+.cal-item small { display: block; font-size: 11px; font-weight: 400; color: var(--text-secondary); }
 .cal-tag { display: inline-block; font-size: 11px; font-weight: 700; border-left: 3px solid var(--primary); background: var(--background-light); padding: 0 6px; margin-right: 4px; white-space: nowrap; }
 .cal-esic { border-color: #3299C2; }
 .cal-professional-tax { border-color: #b7791f; }
@@ -112,7 +113,8 @@ button.cal-day:hover, button.cal-day[aria-pressed="true"] { background: #eef5fa;
 @media (max-width: 760px) {
   .cal-month { margin-right: 0; width: 100%; justify-content: space-between; }
   .cal-day { min-height: 56px; padding: 3px; }
-  .cal-item, .cal-day em { font-size: 0; height: 4px; padding: 0; border-left: 0; border-top: 3px solid var(--primary); }
+  .cal-item { font-size: 0; height: 4px; padding: 0; border-left: 0; border-top: 3px solid var(--primary); }
+  .cal-item small { display: none; }
   .cal-item.cal-esic { border-color: #3299C2; } .cal-item.cal-professional-tax { border-color: #b7791f; } .cal-item.cal-labour-welfare-fund { border-color: #2f855a; } .cal-item.cal-posh { border-color: #97266d; } .cal-item.cal-returns { border-color: #4a5568; }
 }
 @media print { .cal-bar, .rg-tabs, #navbar-placeholder, #footer-placeholder, #whatsapp-placeholder, nav { display: none !important; } .rg-head { padding-top: 0; } }
