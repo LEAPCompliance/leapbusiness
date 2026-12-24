@@ -102,7 +102,8 @@
         done.querySelector('h2').textContent = 'Thank you, ' + val('name').split(/\s+/)[0] + '. We have your message.';
         done.querySelector('p').textContent = 'We will contact you on ' + val('phone') + '. We work Monday to Saturday, 9 AM to 7 PM.';
         form.hidden = true; note.querySelector('.hint').hidden = true;
-        note.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+        note.querySelectorAll('[data-go]').forEach(function (b) { b.removeAttribute('role'); b.removeAttribute('tabindex'); });
+        note.querySelector('.ln').classList.add('off');
         done.hidden = false; done.focus({ preventScroll: true });
         window.scrollTo({ top: window.scrollY + done.getBoundingClientRect().top - 120, behavior: 'smooth' });
       })
@@ -125,11 +126,14 @@
   bk.addEventListener('click', function () { toEnd = false; show(at - 1, true); });
   note.addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]');
-    if (!b) return;
+    if (!b || form.hidden) return;
     var i = index(b.dataset.go);
     if (i > seen) i = seen;
     toEnd = seen === steps.length - 1;
     show(i, true);
+  });
+  note.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.go) { e.preventDefault(); e.target.click(); }
   });
   fill(); show(0, false);
 })();
