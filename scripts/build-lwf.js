@@ -56,7 +56,7 @@ page({
   title: 'Labour Welfare Fund (LWF) State-wise Rates and Due Dates | LEAP',
   desc: 'Which states levy Labour Welfare Fund and which do not, with employee and employer contribution, due dates and the governing Act for each.',
   crumbs,
-  head: `    <h1>Labour Welfare Fund: State-wise Rates and Due Dates</h1>
+  head: `    <h1>Labour Welfare Fund: <span style="white-space:nowrap">State-wise</span> Rates and Due Dates</h1>
     <p>First check whether your state levies LWF. Then see the contribution and due dates, or open the state for its Act, Rules and coverage.</p>
     <div class="rg-updated">Last updated ${UPDATED}</div>`,
   body: `    <div class="rg-split">

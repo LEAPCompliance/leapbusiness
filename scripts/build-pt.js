@@ -66,7 +66,7 @@ page({
   title: 'Professional Tax Slab Rates State-wise and Due Dates | LEAP',
   desc: 'Which states levy Professional Tax and which do not, with salary slabs, payment due dates, registration and the governing Act for each.',
   crumbs,
-  head: `    <h1>Professional Tax: State-wise Slabs and Due Dates</h1>
+  head: `    <h1>Professional Tax: <span style="white-space:nowrap">State-wise</span> Slabs and Due Dates</h1>
     <p>First check whether your state levies Professional Tax. Then see where the tax starts and when to pay, or open the state for its slabs, Act and Rules.</p>
     <div class="rg-updated">Last updated ${UPDATED}</div>`,
   body: `    <div class="rg-split">
