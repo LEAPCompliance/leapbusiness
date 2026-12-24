@@ -2,7 +2,7 @@
 const fs = require('fs');
 const esc = s => String(s).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function page({ path, title, desc, crumbs, head, body, script }) {
+function page({ path, title, desc, crumbs, head, body, script, extraHead, image, ogType }) {
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: 'https://www.leapbusiness.in' + c[1] })) };
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -20,17 +20,18 @@ function page({ path, title, desc, crumbs, head, body, script }) {
   <meta name="description" content="${esc(desc)}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${ogType || 'website'}" />
   <meta property="og:url" content="https://www.leapbusiness.in${path}" />
   <meta property="og:site_name" content="LEAP Business Solutions" />
-  <meta property="og:image" content="https://www.leapbusiness.in/assets/og-image.jpg" />
+  <meta property="og:image" content="https://www.leapbusiness.in${image || '/assets/og-image.jpg'}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://www.leapbusiness.in${path}" />
   <link rel="icon" href="/assets/favicon.png?v=2" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/style.css?v=16" />
-  <link rel="stylesheet" href="/css/register.css?v=3" />
+  <link rel="stylesheet" href="/css/style.css?v=17" />
+  <link rel="stylesheet" href="/css/register.css?v=4" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
+${extraHead || ''}  <link rel="stylesheet" href="/css/theme.css?v=1" />
 </head>
 <body>
 <div id="navbar-placeholder"></div>
@@ -50,9 +51,9 @@ ${body}
 
 <div id="footer-placeholder"></div>
 <div id="whatsapp-placeholder"></div>
-<script src="/js/components.js?v=25"></script>
+<script src="/js/components.js?v=26"></script>
 <script>renderNavbar('resources');renderFooter();renderWhatsApp();</script>
-<script src="/js/main.js?v=11"></script>
+<script src="/js/main.js?v=12"></script>
 ${script || ''}</body>
 </html>
 `;

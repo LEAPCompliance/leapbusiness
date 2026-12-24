@@ -2,10 +2,31 @@
    LEAP Business Solutions – Gazette Notifications data
    Add a new object to the top of this array for each new
    notification. Newest first. Dates in YYYY-MM-DD.
+   Then run:  python scripts/notification-previews.py
+              node scripts/build-notifications.js
+   Never change a slug once it is live.
    ============================================ */
 const NOTIFICATIONS = [
   {
+    slug: "andaman-nicobar-public-holidays-2027",
+    title: "Andaman and Nicobar Islands Notify 18 Public Holidays for 2027",
+    points: ["18 public holidays are declared under section 25 of the Negotiable Instruments Act, 1881, by Notification No. 327/2026.", "They include Pongal on 15 January, Holi on 23 March, Diwali on 29 October and Chhath Puja on 4 November.", "Independence Day and Milad-un-Nabi both fall on Sunday 15 August 2027.", "Notification No. 328/2026 lets each Government servant take any two restricted holidays from a list of 33.", "Id-ul-Fitr, Id-ul-Zuha, Muharram and Milad-un-Nabi can change depending on the appearance of the moon."],
+    todo: ["Use the list as a reference when you fix the 2027 holiday calendar for your Andaman and Nicobar location.", "Private establishments follow the holidays required under the law that applies to them, so this list does not apply to every employer automatically."],
+    tag: "Holidays",
+    region: "Andaman and Nicobar Islands",
+    releasedDate: "2026-12-23",
+    effectiveDate: "2027-01-01",
+    excerpt: "The Andaman and Nicobar Administration has declared 18 public holidays for 2027. A second notification lists 33 restricted holidays, from which each Government servant can take any two.",
+    link: "/knowledge/holidays-2027/#andaman-and-nicobar-islands",
+    linkLabel: "Compare with other states",
+    downloadUrl: "/assets/notifications/holidays-2027/andaman-nicobar-holidays-2027.pdf",
+    source: "Secretariat, Andaman and Nicobar Administration, Notification Nos. 327/2026 and 328/2026, F. No. M-13/18/2022-GA-Section-Sectt, dated 22 December 2026"
+  },
+  {
+    slug: "epfo-vishwas-2026-extension",
     title: "EPFO Extends VISHWAS 2026 Scheme up to 28 June 2027",
+    points: ["The validity of VISHWAS, 2026 is extended for a further six months, up to 28 June 2027, under Para B(3) of the Scheme.", "EPFO offices are to follow up with establishments that have pending litigation, or finalised but unpaid Section 14B orders.", "Pending applications are to be processed quickly, and approved ones taken through to completed settlements.", "Applications returned for correction can be resubmitted once the deficiencies are removed."],
+    todo: ["List any Section 14B damages orders that are unpaid or under dispute.", "Read the scheme notification, G.S.R. 525(E) dated 29 June 2026, for eligibility and settlement terms before applying.", "If an application was returned, correct it and submit it again within the extended period."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-12-23",
@@ -15,7 +36,10 @@ const NOTIFICATIONS = [
     source: "Employees' Provident Fund Organisation, Head Office, No. Compliance/Vishwas 2026/E-954704/2093 dated 23 December 2026"
   },
   {
+    slug: "maharashtra-public-holidays-2027",
     title: "Maharashtra Notifies 24 Public Holidays for 2027",
+    points: ["24 public holidays are declared under section 25 of the Negotiable Instruments Act, 1881.", "Independence Day, Parsi New Year and Id-e-Milad all fall on Sunday 15 August 2027.", "1 April 2027 is a holiday for banks only.", "Bhaubeej on 31 October is added by a separate notification for State Government offices, State undertakings and local bodies only."],
+    todo: ["Use the list as a reference when you fix your 2027 holiday calendar.", "Private establishments follow the holidays required under the law that applies to them, so this list does not apply to every employer automatically."],
     tag: "Holidays",
     region: "Maharashtra",
     releasedDate: "2026-12-21",
@@ -27,7 +51,10 @@ const NOTIFICATIONS = [
     source: "General Administration Department, Government of Maharashtra, Notification No. Sarvasu-1126/C.R.146/Japuk (29), 21 December 2026"
   },
   {
+    slug: "himachal-pradesh-draft-code-on-wages-rules-2026",
     title: "Draft: Himachal Pradesh Code on Wages Rules, 2026",
+    points: ["A normal working day would be eight hours, plus rest intervals of up to one hour in total. The day should not spread over more than twelve hours.", "The daily minimum wage would be divided by 8 for the hourly rate and multiplied by 26 for the monthly rate.", "Minimum wages would be fixed separately for tribal and non-tribal areas, and for unskilled, semi-skilled, skilled and highly skilled work.", "Variable Dearness Allowance would be revised from 1 April and 1 October every year.", "If authorised deductions cross 50% of wages, the balance would be carried forward to later months."],
+    todo: ["Nothing changes until the final rules are published.", "To comment, write to the Directorate of Labour and Employment, Shimla within 45 days of publication in the e-Gazette."],
     tag: "Labour Codes",
     region: "Himachal Pradesh",
     releasedDate: "2026-12-18",
@@ -39,7 +66,10 @@ const NOTIFICATIONS = [
     source: "Rajpatra Himachal Pradesh, 18 December 2026, Notification No. LEP/A003/13/2025 dated 17 December 2026"
   },
   {
+    slug: "holiday-lists-2027-all-states",
     title: "Holiday Lists for 2027: 20 States and UTs in One Table",
+    points: ["The table covers general holidays, restricted or optional holidays, local holidays and bank-only holidays.", "Each state keeps its own names and notes, taken from its own notification.", "The official PDF for each state is linked from the table."],
+    todo: ["Choose your state in the table and compare it with your holiday policy for 2027."],
     tag: "Holidays",
     region: "Multiple States",
     releasedDate: "2026-12-16",
@@ -50,7 +80,10 @@ const NOTIFICATIONS = [
     source: "Official notifications of the governments concerned, July to December 2026"
   },
   {
+    slug: "rajasthan-bank-holidays-2027",
     title: "Rajasthan Revises Its 2027 Bank Holiday List",
+    points: ["15 public holidays are declared for 2027 under the Negotiable Instruments Act, 1881.", "This order replaces the one dated 14 December 2026.", "1 April 2027 is the annual bank closing day.", "State Government offices follow a separate list, issued on 4 December 2026."],
+    todo: ["If you saved the 14 December list, replace it with this one.", "Plan salary and challan payments around the bank holidays."],
     tag: "Holidays",
     region: "Rajasthan",
     releasedDate: "2026-12-15",
@@ -62,7 +95,10 @@ const NOTIFICATIONS = [
     source: "Finance (Ways and Means) Department, Government of Rajasthan, No. F.16(1)Vi.Ma./2024 dated 15 December 2026"
   },
   {
+    slug: "chandigarh-labour-code-rules-2026",
     title: "Chandigarh Notifies Final Rules under Three Labour Codes",
+    points: ["Wages Rules: weekly working hours cannot exceed 48, and the weekly rest day is ordinarily Sunday.", "Wages Rules: wage slips are to be issued in Form V on or before payment of wages. Registers are kept in Form I and Form IV and preserved for five years.", "Wages Rules: if authorised deductions cross 50% of wages, the excess is recovered in later months.", "OSH Rules: overtime cannot exceed 144 hours in a quarter, and no worker can work overtime for more than seven days at a stretch.", "Social Security Rules: a gratuity nomination is due within 30 days of completing one year of service."],
+    todo: ["Move registers and wage slips to the new forms for your Chandigarh location.", "Check that overtime settings in payroll follow the 144-hour limit.", "Collect gratuity nominations from employees who have completed one year."],
     tag: "Labour Codes",
     region: "Chandigarh",
     releasedDate: "2026-12-15",
@@ -87,7 +123,10 @@ const NOTIFICATIONS = [
     source: "Chandigarh Administration Gazette Nos. 149, 151 and 153, December 2026"
   },
   {
+    slug: "tripura-minimum-wages-october-2026",
     title: "Tripura Revises Minimum Wages from 1 October 2026",
+    points: ["The revised VDA is payable from 1 October 2026. It is based on a 36-point rise in the average Consumer Price Index.", "Monthly rates are divided by 26 to arrive at the daily rate.", "Overtime is payable at double the ordinary rate of minimum wages.", "Rates for the other scheduled employments are in the second document."],
+    todo: ["Compare October, November and December 2026 wages with the new rates, and pay any difference.", "Update the VDA in payroll for Tripura."],
     tag: "Minimum Wages",
     region: "Tripura",
     releasedDate: "2026-12-14",
@@ -99,7 +138,10 @@ const NOTIFICATIONS = [
     source: "Labour Department, Government of Tripura, notifications dated 8 December 2026, Tripura Gazette, December 2026"
   },
   {
+    slug: "gurugram-posh-annual-report-2026",
     title: "Gurugram Asks All Organisations for the 2026 POSH Annual Report",
+    points: ["The report covers 1 January to 31 December 2026.", "It asks for complaints received, complaints disposed of, cases pending for more than 90 days, awareness programmes held and action taken.", "The checklist also asks about the policy, displayed notices, the Internal Committee and its training.", "The letter does not give a last date."],
+    todo: ["Check that every office with 10 or more workers has a valid Internal Committee.", "File a nil report if there were no complaints.", "Keep proof of submission to the District Officer."],
     tag: "POSH",
     region: "Haryana",
     releasedDate: "2026-12-14",
@@ -111,7 +153,10 @@ const NOTIFICATIONS = [
     source: "D.O. Nos. 122 and 123, Additional Deputy Commissioner, Gurugram"
   },
   {
+    slug: "esic-grievance-redressal-sop-2026",
     title: "ESIC Sets a 15-Day Limit for Resolving Grievances",
+    points: ["Grievances and appeals have the same timeline: 15 days, and not more than 21 days in exceptional circumstances.", "Each office is to name a Grievance Redressal Officer and display the name, designation, contact number and email at a prominent place and on the ESIC website.", "If a grievance cannot be settled in time, the complainant is to get an interim reply with the likely date.", "Complaints can be lodged on the ESIC website, on CPGRAMS, by email, by post, through a complaint box or in person."],
+    todo: ["Keep the registration number and date of every ESIC grievance you file.", "If there is no reply after 15 days, ask for the interim reply or file an appeal."],
     tag: "ESIC",
     region: "Central",
     releasedDate: "2026-12-11",
@@ -123,7 +168,10 @@ const NOTIFICATIONS = [
     source: "ESIC Headquarters, No. PG-01/41/2022-PG dated 11 December 2026"
   },
   {
+    slug: "karnataka-shops-registration-renewal-removed", seoTitle: "Karnataka Shops Act Renewal Removed: Official Circular",
     title: "Karnataka Removes Renewal of Shops and Establishments Registration",
+    points: ["Registrations issued before, on or after 4 September 2026 stay valid until the establishment stops business or closes.", "Labour Inspectors are not to issue notices asking for renewal.", "The e-Karmika portal is being changed so that validity is extended where a renewal was pending.", "New registrations, changes in registered details and closure still have to be reported."],
+    todo: ["Keep the certificate and a copy of the circular at each Karnataka location.", "Do not pay a renewal fee."],
     tag: "Shops & Establishments",
     region: "Karnataka",
     releasedDate: "2026-12-10",
@@ -135,7 +183,10 @@ const NOTIFICATIONS = [
     source: "Circular of the Commissioner of Labour, Karnataka, dated 10 December 2026"
   },
   {
+    slug: "delhi-industrial-relations-code-authorities",
     title: "Delhi Names the Authorities under the Industrial Relations Code",
+    points: ["Registrar of Trade Unions: Labour Commissioner.", "Certifying Officers for standing orders: Additional, Joint and Deputy Labour Commissioners.", "Conciliation Officers: Labour Commissioner, Additional, Joint and Deputy Labour Commissioners, and Inspecting Officers.", "Recovery of dues from employers, and enquiries for imposing penalties: Joint and Deputy Labour Commissioners.", "Compounding of offences: Additional Labour Commissioner."],
+    todo: ["Address standing orders, dispute and recovery matters in Delhi to the officer named here.", "The Labour Commissioner assigns areas to these officers, so confirm which officer covers your location."],
     tag: "Labour Codes",
     region: "Delhi",
     releasedDate: "2026-12-08",
@@ -147,7 +198,10 @@ const NOTIFICATIONS = [
     source: "Delhi Gazette, Extraordinary, Part IV, No. 373 dated 8 December 2026"
   },
   {
+    slug: "delhi-industrial-relations-rules-2026",
     title: "Delhi Notifies Industrial Relations Rules, 2026",
+    points: ["Industrial establishments with 20 or more workers need a Grievance Redressal Committee of up to ten members, with equal employer and worker representation.", "A Works Committee, where ordered, cannot have more than twenty members.", "A change in service conditions listed in the Third Schedule to the Code needs notice to the affected workers in Form XI.", "Notice of retrenchment goes to the Labour Department in Form XXI. Notice of closure is due at least 60 days before the intended date.", "If you adopt the Central model standing orders, you have to inform the certifying officer of the date."],
+    todo: ["Set up the Grievance Redressal Committee if you have 20 or more workers in Delhi.", "Review your standing orders and tell the certifying officer if you adopt the model ones."],
     tag: "Labour Codes",
     region: "Delhi",
     releasedDate: "2026-12-08",
@@ -159,7 +213,10 @@ const NOTIFICATIONS = [
     source: "Delhi Gazette, Extraordinary, Part IV, No. 371 dated 8 December 2026"
   },
   {
+    slug: "draft-inspection-scheme-epfo-esic-2026",
     title: "Draft: New Inspection Scheme for EPFO and ESIC",
+    points: ["Inspections would begin online on the Shram Suvidha Portal. No reply, or an incomplete one, would lead to a physical visit.", "The same establishment would not get a random inspection again for two years.", "The risk score would look at defaults, changes in headcount and contributions, complaints and low contributory days.", "Inspection reports would be uploaded within two working days of completing the inspection."],
+    todo: ["This is a draft, so nothing applies yet.", "Keep the email and mobile number on your EPFO, ESIC and Shram Suvidha accounts current.", "Send comments within 45 days of publication."],
     tag: "Inspections",
     region: "Central",
     releasedDate: "2026-12-04",
@@ -171,7 +228,10 @@ const NOTIFICATIONS = [
     source: "Gazette of India G.S.R. 1034(E), Ministry of Labour & Employment, 4 December 2026"
   },
   {
+    slug: "apprenticeship-amendment-rules-2026",
     title: "Apprenticeship Rules Amended: New Trades Added",
+    points: ["The amendment changes Schedule I of the Apprenticeship Rules, 1992, which lists the designated trades.", "A new Banking and Financial Service group adds Finance Assistant.", "A New Age group adds Industrial Internet of Things Technician, Artificial Intelligence Programming Assistant and Drone Technician.", "Other additions include Aeronautical Structure and Equipment Fitter, Electrician-Power Distribution and Wood Work Technician.", "The rules came into force on publication in the Official Gazette."],
+    todo: ["If you engage apprentices, check the new list for trades that match your work.", "Confirm the training period and entry qualification for each trade in the Schedule."],
     tag: "Apprenticeship",
     region: "Central",
     releasedDate: "2026-12-03",
@@ -183,7 +243,10 @@ const NOTIFICATIONS = [
     source: "Ministry of Skill Development and Entrepreneurship, G.S.R. 1029(E) dated 3 December 2026"
   },
   {
+    slug: "jharkhand-public-holidays-2027",
     title: "Jharkhand Notifies Public Holidays for 2027",
+    points: ["23 holidays are declared under the Negotiable Instruments Act, 1881.", "18 more are declared by executive order for State Government and revenue offices.", "1 April 2027 is a holiday for banks only.", "Holidays that fall on a Sunday are listed separately in the order."],
+    todo: ["Check which of the two lists applies before you use it for your office.", "The order is in Hindi. The names in our table are our translation."],
     tag: "Holidays",
     region: "Jharkhand",
     releasedDate: "2026-12-02",
@@ -195,7 +258,10 @@ const NOTIFICATIONS = [
     source: "Jharkhand Gazette Extraordinary No. 571 dated 2 December 2026"
   },
   {
+    slug: "draft-inspection-scheme-clc-central-2026", seoTitle: "Draft Labour Inspection Scheme 2026 for CLC (Central)",
     title: "Draft: New Inspection Scheme for Central Labour Commissioner Establishments",
+    points: ["It covers establishments where the Central Government is the appropriate government.", "The same establishment would not get a random inspection again for one year.", "An improvement notice would give 30 days to fix a gap, and the Regional Head could allow 15 more.", "The risk score would use 14 factors, including contract and migrant workers, wage delay complaints, accidents and past violations."],
+    todo: ["This is a draft, so nothing applies yet.", "Clear pending dues and returns, since they would feed the risk score.", "Send comments within 45 days of publication."],
     tag: "Inspections",
     region: "Central",
     releasedDate: "2026-12-02",
@@ -207,7 +273,10 @@ const NOTIFICATIONS = [
     source: "Gazette of India G.S.R. 1026(E), Ministry of Labour & Employment, 2 December 2026"
   },
   {
+    slug: "maharashtra-industrial-relations-social-security-rules-2026", seoTitle: "Maharashtra Industrial Relations, Social Security Rules 2026",
     title: "Maharashtra Notifies Final Industrial Relations and Social Security Rules",
+    points: ["Both sets of rules came into force on 1 December 2026, the date of publication.", "The Industrial Relations Rules replace state rules on trade unions, industrial disputes and standing orders.", "The Social Security Rules replace state rules on maternity benefit, gratuity, employees' compensation, employees' insurance courts and unorganised workers."],
+    todo: ["Review standing orders and works committee arrangements if the Industrial Relations Code covers you.", "Switch to the forms in the new rules for gratuity and maternity matters."],
     tag: "Labour Codes",
     region: "Maharashtra",
     releasedDate: "2026-12-01",
@@ -228,7 +297,10 @@ const NOTIFICATIONS = [
     source: "Maharashtra Government Gazette, Extraordinary, Part I-L, Nos. 102 and 103 dated 1 December 2026"
   },
   {
+    slug: "epfo-cbt-240-withdrawal-changes", seoTitle: "EPFO 240th CBT: PF Withdrawal Changes Approved",
     title: "EPFO Board Approves Easier Withdrawals and a Systematic Withdrawal Plan",
+    points: ["Minimum balance to be kept: 25% today, 10% as approved.", "Wait for final withdrawal after leaving work: 12 months today, 2 months as approved.", "Retiring members could take their PF in monthly, quarterly or half-yearly instalments.", "The Board also approved a six-month window to renew expired EDLI exemptions."],
+    todo: ["Tell employees that the current rules continue until the amended Scheme is notified.", "Nobody should resign or delay a claim because of this announcement."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-11-19",
@@ -240,7 +312,10 @@ const NOTIFICATIONS = [
     source: "PIB Delhi, Ministry of Labour & Employment, 19 November 2026"
   },
   {
+    slug: "epfo-bank-account-attachment-guidelines",
     title: "EPFO Bars Blanket Freezing of Bank Accounts",
+    points: ["An order must state the account number or PAN, or the property, with the amount and the legal provision used.", "Payments and recoveries already made must be credited first, so that only the balance is attached.", "Transactions above the attached amount are not to be restricted.", "The order must say that it stands withdrawn once the attached amount is paid."],
+    todo: ["If you get an order, compare the amount with your challans and write to the Recovery Officer with proof.", "Ask your bank to block only the stated amount."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-11-18",
@@ -252,7 +327,10 @@ const NOTIFICATIONS = [
     source: "EPFO Head Office Circular dated 18 November 2026"
   },
   {
+    slug: "maharashtra-wages-rules-2026",
     title: "Maharashtra Notifies Final Wages Rules, 2026",
+    points: ["A normal working day is 8 hours and weekly hours cannot exceed 48 (rule 5).", "Registers come down to three: Form I, Form IV and Form IX, kept for five years (rule 40).", "Wage slips must reach employees on or before the day wages are paid (rule 41).", "Deductions above 50% of wages are carried forward to later months (rule 11).", "An employee gets 7 days to reply before a fine or a deduction for loss (rules 14 to 16)."],
+    todo: ["Move your registers to the new formats.", "Check overtime, weekly-off and deduction settings in payroll.", "Collect wage nominations in Form VII."],
     tag: "Labour Codes",
     region: "Maharashtra",
     releasedDate: "2026-11-05",
@@ -264,7 +342,10 @@ const NOTIFICATIONS = [
     source: "Maharashtra Government Gazette, Extraordinary, Part I-L, No. 98 dated 5 November 2026"
   },
   {
+    slug: "pmvbry-second-instalment-pf-account", seoTitle: "PMVBRY Second Instalment: PF Account and 777-Day Lock-in",
     title: "PMVBRY: Second Instalment Goes to the PF Account with a 777-Day Lock-in",
+    points: ["The second instalment is credited to the beneficiary's PF account through a dedicated ledger.", "A minimum lock-in of 777 days applies.", "After the lock-in, the amount is paid into the member's bank account.", "EPFO will handle the credit and accounts, with funds released to it monthly."],
+    todo: ["Tell eligible new employees that the second instalment will not reach their bank account immediately.", "Keep Aadhaar, UAN and bank details correct for employees covered by the scheme."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-10-19",
@@ -276,7 +357,10 @@ const NOTIFICATIONS = [
     source: "Office Memorandum No. G-20025/13/2021-SS-II(part) dated 19 October 2026, Ministry of Labour & Employment"
   },
   {
+    slug: "epfo-ecr-september-2026-due-date-extended", seoTitle: "September 2026 ECR Due Date Extended to 31 October 2026",
     title: "EPFO Extends September 2026 ECR Filing and Remittance Due Date to 31 October 2026",
+    points: ["The due date for the September 2026 wage month moved from 15 October 2026 to 31 October 2026.", "It covers both ECR filing and payment of contributions.", "EPFO cited the payroll changes employers had to make after the wage ceiling was revised in the middle of the month.", "The extension is for September 2026 only."],
+    todo: ["This date has passed. Use this page as a record if you are asked why September 2026 was filed after 15 October.", "Later months follow the normal due date."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-10-13",
@@ -288,7 +372,10 @@ const NOTIFICATIONS = [
     source: "EPFO Head Office, Compliance Division, Circular No. Compliance/AnnAcPlan/2022-23/RationalizationofECR-Part(1)/e-704368 dated 13 October 2026"
   },
   {
+    slug: "epfo-wage-ceiling-48-question-faq",
     title: "EPFO Circulates 48-Question FAQ on the Wage Ceiling Revision",
+    points: ["Employees with wages up to ₹25,000 a month have to be members of EPF, EPS and EDLI, subject to the scheme conditions.", "September 2026 is split into 16 days under the old ceiling and 14 days under the new one.", "The FAQ works through a ₹20,000 employee under three different membership positions."],
+    todo: ["Use the FAQ to check your September 2026 working.", "Search all 48 answers on our Govt. FAQs page."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-09-30",
@@ -300,7 +387,10 @@ const NOTIFICATIONS = [
     source: "EPFO Regional Office, Mumbai (Bandra), Note No. MH/BAN/Co-Ord/2026-27/182 dated 30 September 2026"
   },
   {
+    slug: "eps-amendment-2026-gsr-847",
     title: "EPS Amended: Some EPF-Only Members Now Qualify for Pension Too",
+    points: ["A new clause (iii) is added to Paragraph 7(1) of the Employees' Pension Scheme, 2026.", "It covers a person who is a member of the EPF Scheme but not of the Pension Scheme.", "Their wages on the date the new ceiling was notified must be at or below that ceiling, which is ₹25,000.", "It is in force from 17 September 2026."],
+    todo: ["List EPF members who are not in EPS and had wages up to ₹25,000 on 17 September 2026.", "Check that pension contributions for them start from that date."],
     tag: "EPS / Pension",
     region: "Central",
     releasedDate: "2026-09-25",
@@ -312,7 +402,10 @@ const NOTIFICATIONS = [
     source: "Gazette of India G.S.R. 847(E), Ministry of Labour & Employment"
   },
   {
+    slug: "epfo-wage-ceiling-25000-notification",
     title: "EPFO Wage Ceiling Officially Notified at ₹25,000",
+    points: ["The wage ceiling for Chapter III of the Code on Social Security, 2020 is ₹25,000 a month.", "It applies from 17 September 2026, the date of publication.", "It replaces S.O. 2702(E) dated 29 May 2026."],
+    todo: ["Enrol employees who now come under mandatory coverage.", "Check that contributions are worked out on wages up to ₹25,000 from 17 September 2026."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-09-17",
@@ -327,7 +420,10 @@ const NOTIFICATIONS = [
     source: "Gazette of India S.O. 5109(E); EPFO Regional Office Thane South (Ghatkopar)"
   },
   {
+    slug: "west-bengal-professional-tax-october-2026",
     title: "West Bengal Revises Professional Tax Slabs from 1 October 2026",
+    points: ["Up to ₹20,000 a month: nil.", "Above ₹20,000 up to ₹30,000: ₹100. Above ₹30,000 up to ₹50,000: ₹140.", "Above ₹50,000 up to ₹1,00,000: ₹170. Above ₹1,00,000: ₹208.", "Rates for self-employed people, traders and the fixed-rate list change from 1 April 2027."],
+    todo: ["Update the West Bengal slabs in payroll from October 2026.", "Recheck deductions made since October and adjust any excess."],
     tag: "Professional Tax",
     region: "West Bengal",
     releasedDate: "2026-09-16",
@@ -339,7 +435,10 @@ const NOTIFICATIONS = [
     source: "Kolkata Gazette, Notification No. 1607-F.T. dated 16 September 2026"
   },
   {
+    slug: "cabinet-approves-epfo-wage-ceiling-25000",
     title: "Cabinet Approves EPFO Wage Ceiling Hike to ₹25,000",
+    points: ["The Cabinet approved the change on 16 September 2026. The ceiling had been ₹15,000 since September 2014.", "More than 51 lakh additional employees are expected to come under mandatory coverage.", "The approval extends provident fund, pension and EDLI insurance protection to employees in the ₹15,000 to ₹25,000 band."],
+    todo: ["The change was formally notified the next day. Use the gazette notification S.O. 5109(E) as your legal reference."],
     tag: "PF / EPFO",
     region: "Central",
     releasedDate: "2026-09-16",
@@ -351,7 +450,10 @@ const NOTIFICATIONS = [
     source: "PIB Delhi, Ministry of Labour & Employment"
   },
   {
+    slug: "maharashtra-professional-tax-due-date-15th", seoTitle: "Maharashtra Professional Tax Due Date Is Now the 15th",
     title: "Maharashtra Brings Professional Tax Due Dates Forward to the 15th",
+    points: ["In rule 11(3)(a), \"31st of March\" becomes \"15th of March\".", "In rule 11(3)(c), \"last date\" becomes \"15th day\".", "The examples in the rule move too: 31 May becomes 15 May, and 30 June becomes 15 June."],
+    todo: ["Change the Maharashtra PT date in your compliance calendar to the 15th.", "Employers who pay once a year should plan for 15 March."],
     tag: "Professional Tax",
     region: "Maharashtra",
     releasedDate: "2026-02-28",
@@ -363,7 +465,10 @@ const NOTIFICATIONS = [
     source: "Maharashtra Finance Department, Notification No. 2026/C.R.4/Taxation-3 dated 28 February 2026"
   },
   {
+    slug: "madhya-pradesh-lwf-contribution-2026", seoTitle: "Madhya Pradesh LWF Employer Contribution Raised to ₹50",
     title: "Madhya Pradesh Raises Employer Contribution to the Labour Welfare Fund",
+    points: ["In section 9(2), \"thirty rupees\" becomes \"fifty rupees\".", "In the proviso, \"one thousand five hundred rupees\" becomes \"two thousand five hundred rupees\".", "It came into force on publication in the Madhya Pradesh Gazette, 30 January 2026."],
+    todo: ["Update the employer LWF contribution for Madhya Pradesh in payroll.", "Check that the total paid is not below the new minimum."],
     tag: "LWF",
     region: "Madhya Pradesh",
     releasedDate: "2026-01-30",
@@ -375,7 +480,10 @@ const NOTIFICATIONS = [
     source: "Labour Department, Government of Madhya Pradesh, Notification No. LAB-8-0003-2025-Sec-1-XVI(LAB) dated 28 January 2026, Madhya Pradesh Gazette dated 30 January 2026",
   },
   {
+    slug: "west-bengal-lwf-contribution-rates", seoTitle: "West Bengal LWF Contribution: ₹30 Employer, ₹3 Employee",
     title: "West Bengal Fixes Employer Contribution to the Labour Welfare Fund at ₹30",
+    points: ["Employer contribution: ₹30 for each employee on the register.", "Employee contribution: ₹3, unchanged.", "Contributions are payable every six months, ending 30 June and 31 December.", "The rates are deemed to be in force from 1 January 2024."],
+    todo: ["Check that West Bengal LWF has been paid at ₹30 and ₹3 since the half-year ending 30 June 2024."],
     tag: "LWF",
     region: "West Bengal",
     releasedDate: "2024-12-02",

@@ -118,3 +118,51 @@ button.cal-day:hover, button.cal-day[aria-pressed="true"] { background: #eef5fa;
   .cal-item.cal-esic { border-color: #3299C2; } .cal-item.cal-professional-tax { border-color: #b7791f; } .cal-item.cal-labour-welfare-fund { border-color: #2f855a; } .cal-item.cal-posh { border-color: #97266d; } .cal-item.cal-returns { border-color: #4a5568; }
 }
 @media print { .cal-bar, .rg-tabs, #navbar-placeholder, #footer-placeholder, #whatsapp-placeholder, nav { display: none !important; } .rg-head { padding-top: 0; } }
+
+/* notification register rows and single notification pages */
+.rg-row[hidden] { display: none; }
+h2.rg-title { margin: 0; font: 600 15.5px/1.4 'Inter', sans-serif; letter-spacing: 0; }
+.rg-title a { color: var(--primary); }
+.rg-title a:hover { text-decoration: underline; }
+.rg-sum { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); margin: 4px 0 8px; max-width: 700px; }
+.rg-more { font-weight: 600; font-size: 13px; color: var(--primary); white-space: nowrap; display: inline-block; padding: 4px 0; }
+.rg-more:hover { text-decoration: underline; }
+.rg-head .nt-meta { margin-bottom: 0; }
+.nt-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; padding-top: 18px; }
+.nt-main { min-width: 0; }
+.nt-lead { font-size: 17px; line-height: 1.7; color: var(--text-primary); max-width: 720px; }
+.nt-main .rg-h2, .rg-main > .container > .rg-h2 { font-size: 20px; margin: 34px 0 12px; }
+.nt-list { list-style: none; padding: 0; margin: 0; max-width: 720px; }
+.nt-list li { position: relative; padding: 8px 0 8px 20px; font-size: 15px; line-height: 1.65; }
+.nt-list li::before { content: ''; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; background: #FDB515; }
+.nt-next { margin-top: 18px; font-weight: 600; }
+.nt-next a { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+.nt-side { position: sticky; top: 96px; }
+.nt-facts { margin: 0; border-top: 3px solid #0D3B66; }
+.nt-facts div { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.nt-facts dt { font-size: 12.5px; color: var(--text-secondary); }
+.nt-facts dd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.5; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.nt-help { margin-top: 22px; padding: 18px; background: var(--background-light); font-size: 14px; line-height: 1.6; }
+.nt-help p { margin: 4px 0 14px; }
+.nt-doc { border: 1px solid var(--border); margin-bottom: 22px; }
+.nt-doc-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.nt-doc-bar span { display: block; font-size: 13px; color: var(--text-secondary); }
+.nt-pages { display: grid; gap: 18px; padding: 18px; background: #E9EEF3; max-height: 900px; overflow-y: auto; }
+.nt-pages figure { margin: 0 auto; width: 100%; max-width: 720px; }
+.nt-pages img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 4px rgba(13, 59, 102, .2); }
+.nt-pages figcaption { font-size: 12.5px; color: #44566a; text-align: center; padding-top: 6px; }
+.nt-rel { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.nt-rel li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.nt-rel a { font-weight: 600; color: var(--primary); }
+.nt-rel a:hover { text-decoration: underline; }
+.nt-rel span { font-size: 13px; color: var(--text-secondary); }
+.nt-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 30px 0 18px; }
+.nt-pager a { font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--primary); }
+.nt-pager a:hover { text-decoration: underline; }
+.nt-pager a span { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-secondary); }
+.nt-older { text-align: right; }
+@media (max-width: 860px) {
+  .nt-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .nt-side { position: static; }
+  .nt-pages { padding: 10px; max-height: 620px; }
+}
