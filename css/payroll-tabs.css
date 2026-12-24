@@ -196,7 +196,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; margin-bottom: 14px; border-radius: 50%;
   background: var(--primary); color: var(--white);
-  font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+  font-family: Archivo,sans-serif; font-size: 16px; font-weight: 700;
 }
 .ps-step h4 { font-size: 16px; margin-bottom: 6px; }
 .ps-step p { font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); }

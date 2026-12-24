@@ -24,7 +24,7 @@
 .kb-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(50,153,194,0.08) 0%, transparent 65%); pointer-events: none; }
 .kb-hero-inner { max-width: 720px; margin: auto; position: relative; z-index: 1; }
 .kb-hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(50,153,194,0.15); border: 1px solid rgba(50,153,194,0.3); border-radius: 20px; padding: 5px 14px; font-size: 11.5px; font-weight: 600; color: var(--gold-light); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
-.kb-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 42px); color: var(--white); font-weight: 400; line-height: 1.2; margin-bottom: 14px; }
+.kb-hero h1 { font-family: Archivo,sans-serif; font-size: clamp(28px, 5vw, 42px); color: var(--white); font-weight: 400; line-height: 1.2; margin-bottom: 14px; }
 .kb-hero h1 span { color: var(--gold); }
 .kb-hero p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; max-width: 560px; margin: 0 auto 0; font-family: 'Inter', sans-serif; }
 .kb-hero .breadcrumb { position: relative; z-index: 1; justify-content: center; margin-bottom: 18px; }

@@ -57,7 +57,7 @@ function threshold(s) {
 const group = s => ({ Monthly: 'Monthly', Quarterly: 'Quarterly' }[DATA[s].empPeriodicity] || 'Half-yearly or annual');
 const nil = v => (!v || v === '—' ? 'Not listed' : v);
 
-const crumbs = [['Home', '/'], ['Knowledge Hub', '/knowledge.html'], ['Professional Tax', BASE]];
+const crumbs = [['Home', '/'], ['Knowledge Hub', '/knowledge'], ['Professional Tax', BASE]];
 const switcher = current => `<nav class="rg-states" aria-label="Professional Tax states">${states.map(s => `<a href="${BASE}${slug(s)}/"${s === current ? ' aria-current="page"' : ''}>${esc(s)}</a>`).join('')}</nav>`;
 
 /* ---------- hub ---------- */
@@ -146,7 +146,7 @@ ${d.note ? `    <h2 class="rg-h2">Notification reference</h2>
       <tr><th scope="row">Registration certificate (RC)</th><td>${d.rc}</td></tr>
       <tr><th scope="row">Enrolment certificate (EC)</th><td>${d.ec}</td></tr>
     </tbody></table></div>
-    <p class="rg-plain" style="margin-top:14px"><a href="${BASE}">All states</a> · <a href="/calculators/professional-tax/">PT calculator</a> · <a href="/contact.html">Ask LEAP to handle PT for you</a></p>
+    <p class="rg-plain" style="margin-top:14px"><a href="${BASE}">All states</a> · <a href="/calculators/professional-tax/">PT calculator</a> · <a href="/contact">Ask LEAP to handle PT for you</a></p>
     <p class="rg-note"><strong>Before you act:</strong> confirm the position against the Act, Rules and latest notification in the official gazette.</p>`
   });
 });

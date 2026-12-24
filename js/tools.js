@@ -324,7 +324,7 @@ function calcTakeHome() {
       • LWF for ${st.name} is a ${st.lwfFreq} contribution, shown here as an averaged monthly provision; applicable only to employees below managerial/supervisory level, subject to each state's own threshold.<br>
       • Gratuity is a books provision — actually payable only after 5 years' continuous service (1 year for fixed-term employees under the new Labour Codes).<br>
       • Income-tax (TDS) is not modelled here — consult a tax professional for a personalised computation.<br>
-      • These are indicative estimates for general awareness — <a href="contact.html" style="color:var(--primary);font-weight:600">contact LEAP</a> to get your exact CTC structure finalised.
+      • These are indicative estimates for general awareness — <a href="/contact" style="color:var(--primary);font-weight:600">contact LEAP</a> to get your exact CTC structure finalised.
     </div>
   ` + ctcScenarioCompareHtml(gross, p);
 }

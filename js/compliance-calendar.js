@@ -42,15 +42,15 @@
     if (!found.length) { if (text && text !== '—') undated.push({ law, state, what, when: text, link }); return; }
     found.forEach(r => rules.push({ law, state, what, legal, link, months: r.months, day: r.day }));
   }
-  add('PF', '', 'PF return (ECR) and payment for last month’s wages', '15th of every month', 'Code on Social Security, 2020 and EPF Scheme, 2026', '/pf-esic-compliance.html');
-  add('ESIC', '', 'ESIC contribution for last month', '15th of every month', 'Code on Social Security, 2020', '/pf-esic-compliance.html');
+  add('PF', '', 'PF return (ECR) and payment for last month’s wages', '15th of every month', 'Code on Social Security, 2020 and EPF Scheme, 2026', '/pf-esic-compliance');
+  add('ESIC', '', 'ESIC contribution for last month', '15th of every month', 'Code on Social Security, 2020', '/pf-esic-compliance');
   /* Returns. Sources checked 23 December 2026: Social Security (Central) Rules, 2026 (rules 53 and 56),
      OSH (Central) Rules, 2026 (rule 74), Maharashtra Shops Rules, 2018 (rule 27), Karnataka eKarmika portal. */
-  add('POSH', '', 'POSH annual report to the employer and District Officer (usual date; confirm your district’s)', '31st January', 'POSH Act, 2013, Section 21', '/posh-compliance.html');
-  add('Returns', '', 'Unified annual return under the Labour Codes, Form XVII / XXIII (central rules; check your state’s form)', 'Last day of Feb', 'OSH (Central) Rules, 2026, rule 74; Social Security (Central) Rules, 2026, rule 53', '/labour-codes.html');
-  add('Returns', '', 'Employment Information Return, Form XXVI, for the year to 31 March', '30th April', 'Social Security (Central) Rules, 2026, rule 56(6)', '/labour-codes.html');
-  add('Returns', '', 'Quarterly ER-I return (old format; file if your employment exchange still asks)', '30th April & 30th July & 30th October & 30th January', 'Employment Exchanges Act, 1959, repealed by the Code on Social Security, 2020', '/labour-codes.html');
-  add('Returns', 'Maharashtra', 'Shops and Establishments annual return, Form R', 'Last day of Feb', 'Maharashtra Shops and Establishments Rules, 2018, rule 27', '/establishment-compliance.html');
+  add('POSH', '', 'POSH annual report to the employer and District Officer (usual date; confirm your district’s)', '31st January', 'POSH Act, 2013, Section 21', '/posh-compliance');
+  add('Returns', '', 'Unified annual return under the Labour Codes, Form XVII / XXIII (central rules; check your state’s form)', 'Last day of Feb', 'OSH (Central) Rules, 2026, rule 74; Social Security (Central) Rules, 2026, rule 53', '/labour-codes');
+  add('Returns', '', 'Employment Information Return, Form XXVI, for the year to 31 March', '30th April', 'Social Security (Central) Rules, 2026, rule 56(6)', '/labour-codes');
+  add('Returns', '', 'Quarterly ER-I return (old format; file if your employment exchange still asks)', '30th April & 30th July & 30th October & 30th January', 'Employment Exchanges Act, 1959, repealed by the Code on Social Security, 2020', '/labour-codes');
+  add('Returns', 'Maharashtra', 'Shops and Establishments annual return, Form R', 'Last day of Feb', 'Maharashtra Shops and Establishments Rules, 2018, rule 27', '/establishment-compliance');
   add('Returns', 'Karnataka', 'Shops and Commercial Establishments annual return, Form U', '31st January', 'Karnataka Shops and Commercial Establishments Rules (eKarmika portal)', 'https://www.ekarmika.karnataka.gov.in/ekarmika/static/Default.aspx');
   states.forEach(s => {
     const pt = PT_DATA[s], lwf = LWF_DATA[s];

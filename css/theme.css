@@ -1,0 +1,109 @@
+/* Site theme (Dec 2026): brings inner pages in line with the new homepage.
+   Loaded last on every page except home, about and contact. */
+:root{--ink:#0B2239;--deep:#05294F;--sky:#E9F2F9;--sun:#FFB81C;--line:#CFDBE6;--border:#CFDBE6;--text-secondary:#4C5E70;--tint:#E9F2F9;--background-light:#F3F7FB;--radius:6px;--radius-lg:6px;--shadow:none;--shadow-lg:none}
+h1,h2,h3,h4,.section-title,.service-name,.page-hero-title{font-family:Archivo,sans-serif;font-stretch:108%;letter-spacing:-.015em;color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* page header: navy, left aligned, big type */
+.page-hero,.kb-hero,.rg-head{background:var(--deep);border:0;color:#fff;text-align:left}
+.page-hero{padding:124px 0 56px}
+.page-hero-content{text-align:left}
+.page-hero h1,.page-hero-title,.kb-hero h1,.rg-head h1{color:#fff;font-weight:750;font-stretch:112%;letter-spacing:-.025em;line-height:1.05;font-size:clamp(2.1rem,4.4vw,3.7rem);max-width:19em;margin-bottom:16px}
+.kb-hero h1 span{color:inherit}
+.page-hero-desc,.page-hero p,.kb-hero p,.rg-head p{color:#D6E4F1;font-size:1.1rem;line-height:1.6;max-width:42em;margin-left:0;margin-right:0}
+.breadcrumb,.rg-crumb{justify-content:flex-start;color:#B9CDE0}
+.breadcrumb a,.rg-crumb a,.kb-hero .breadcrumb a{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+.breadcrumb a:hover,.rg-crumb a:hover{color:var(--sun)}
+.kb-hero-inner{max-width:1180px;padding:0 24px}
+.kb-hero{padding-left:0;padding-right:0;padding-bottom:52px}
+.kb-hero-badge{display:none}
+.page-hero .wc-share-btn{background:transparent;color:#fff;border-color:#7FA0BF}
+.page-hero .wc-share-btn:hover{background:#fff;color:var(--deep)}
+
+/* sections */
+.tag:has(+ .section-title),.tag:has(+ h2),.tag:has(+ h1){display:none}
+.section-title{font-weight:750;font-stretch:112%;letter-spacing:-.025em;line-height:1.08;font-size:clamp(1.8rem,3.4vw,2.9rem);max-width:20em}
+.section-sub{font-size:1.08rem;max-width:42em}
+.text-center{text-align:left}
+.text-center .section-sub,.text-center .section-title{margin-left:0;margin-right:0}
+
+/* buttons */
+.btn{border-radius:6px}
+.btn-primary{background:var(--sun);border-color:var(--sun);color:var(--deep);font-weight:700}
+.btn-primary:hover{background:#FFC84D;border-color:#FFC84D;color:var(--deep);transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-outline-dark{border-color:var(--deep);color:var(--deep)}
+.btn-outline-dark:hover{background:var(--deep)}
+
+/* cards become ruled lists */
+.service-card,.why-item{background:none;border:0;border-top:3px solid var(--deep);border-radius:0;padding:20px 0 12px;box-shadow:none}
+.service-card:hover,.why-item:hover{box-shadow:none;transform:none;border-color:var(--sun)}
+.service-card .service-icon,.why-item-icon{display:none}
+.service-name,.why-item-title{font-family:Archivo,sans-serif;font-weight:700;font-size:1.3rem;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+.service-desc,.why-item-desc{font-size:1rem;line-height:1.6;color:var(--text-secondary)}
+.service-link{color:#1A4F78;font-weight:600}
+a.service-card:hover .service-name{color:#1A4F78}
+.services-grid,.why-list{column-gap:48px;row-gap:36px}
+
+.sv-steps{gap:32px}
+.sv-step{background:none;border:0;border-top:3px solid var(--deep);border-radius:0;padding:20px 0 0}
+.sv-step::before{width:auto;height:auto;background:none;color:#1A4F78;font:750 2.6rem/1 Archivo,sans-serif;margin-bottom:14px}
+.sv-step b{font-size:1.15rem;color:var(--ink)}
+.sv-step p,.sv-col li{font-size:1rem}
+.sv-two{gap:48px}
+.sv-col{background:none;border:0;border-top:3px solid var(--deep);border-radius:0;padding:22px 0 0}
+.sv-col li::before{background:var(--sun);border-radius:0;top:10px}
+.sv-note{margin-left:0;background:var(--sky);border:0}
+.sv-src{margin-left:0;text-align:left}
+.sv-cta{justify-content:flex-start}
+.sv-table th,.lc-table th,.art th{background:var(--deep)}
+
+/* questions */
+.faq-list{margin-left:0;max-width:860px}
+.faq-item,.faq-item.open{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin-bottom:0}
+.faq-q{padding-left:0;padding-right:0;font-size:1.08rem;color:var(--ink)}
+.faq-q:hover{background:none;color:#1A4F78}
+.faq-icon,.faq-item.open .faq-icon{background:none;color:#1A4F78;font-size:1.6rem;border-radius:0}
+.faq-a-inner{padding-left:0;padding-right:0;font-size:1rem}
+
+/* dark band */
+.audit-cta{background:var(--deep)}
+.audit-cta .audit-title,.audit-cta h2{color:#fff}
+.audit-cta .audit-desc{color:#D6E4F1}
+.audit-box{background:none;border:0}
+.audit-free-tag{display:none}
+.audit-phone{background:var(--sun);color:var(--deep);border-radius:6px}
+
+/* blog and hubs */
+.blog-card,.kb-hub-card,.calc-hub-card{border-radius:6px;box-shadow:none}
+.blog-card:hover,.kb-hub-card:hover,.calc-hub-card:hover{border-color:#1A4F78;box-shadow:none;transform:none}
+.blog-cat{text-transform:none;letter-spacing:0;font-size:.85rem}
+.bl-feature,.calc-hub-feature{background:var(--deep);border-radius:6px}
+
+footer{background:var(--deep)}
+
+@media(max-width:768px){
+.page-hero{padding:104px 0 40px}
+.kb-hero{padding-top:104px;padding-bottom:36px}
+.services-grid,.why-list{row-gap:28px}
+}
+
+/* dark panels keep light text */
+.reg-hero,.reg-hero-card h3{color:#fff}
+body .reg-hero{background:#0D3B66}
+.updated-badge{background:none;padding:0;color:#D6E4F1}
+.kb-hub-card .tool-icon{display:none}
+.page-hero-inner .breadcrumb{margin-bottom:14px}
+.cta-card h3,.contact-card h3,.logo-text strong{color:#fff}
+.page-hero .art-by,.rg-head .rg-updated{color:#D6E4F1!important}
+.page-hero .art-by a{color:#fff!important;text-decoration:underline;text-underline-offset:.2em}
+.btn[style*="25D366"],.btn-wa,.art-wa,.jn-btn.wa{color:var(--deep)!important}
+.doc-section a,.section-num{color:#1A4F78}
+.doc-section p a,.doc-section li a,.doc-section a{color:#1A4F78!important}
+/* wide calculator tables scroll inside their card on phones */
+.calc-grid>*,.calc-card{min-width:0}
+@media(max-width:768px){.calc-card .wage-table{display:block;overflow-x:auto;max-width:100%}}
+/* privacy, terms, disclaimer */
+.page-hero:has(>.eyebrow){padding:72px max(24px,calc(50% - 390px)) 56px}
+.page-hero>.eyebrow{display:none}
+.page-hero>.meta,.page-hero>.meta span{color:#D6E4F1}

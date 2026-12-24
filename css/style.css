@@ -4,7 +4,7 @@
    Fonts: Playfair Display + Inter
    ============================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* ── Your Brand Colors ── */
@@ -55,7 +55,7 @@ body {
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Playfair Display', serif;
+  font-family: Archivo,sans-serif;
   line-height: 1.25;
   color: var(--primary);
 }
@@ -388,7 +388,7 @@ ul { list-style: none; }
   border-top: 1px solid rgba(255,255,255,0.14);
 }
 .stat-item { text-align: left; }
-.stat-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--white); line-height: 1; }
+.stat-num { font-family: Archivo,sans-serif; font-size: 32px; font-weight: 700; color: var(--white); line-height: 1; }
 .stat-label { font-family: 'Inter', sans-serif; font-size: 13px; color: rgba(255,255,255,0.52); margin-top: 4px; }
 
 /* ── WHAT WE OFFER strip ── */
@@ -414,7 +414,7 @@ ul { list-style: none; }
   padding: 32px;
   backdrop-filter: blur(12px);
 }
-.hero-card-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 8px; }
+.hero-card-title { font-family: Archivo,sans-serif; font-size: 20px; color: var(--white); margin-bottom: 8px; }
 .hero-card-sub { font-family: 'Inter', sans-serif; font-size: 14px; color: rgba(255,255,255,0.52); margin-bottom: 28px; }
 .compliance-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
 .pill {
@@ -495,7 +495,7 @@ ul { list-style: none; }
   transition: var(--transition);
 }
 .service-card:hover .service-icon { background: var(--primary); border-color: var(--primary); }
-.service-name { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--primary); margin-bottom: 10px; }
+.service-name { font-family: Archivo,sans-serif; font-size: 19px; color: var(--primary); margin-bottom: 10px; }
 .service-desc { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
 .service-link { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--secondary); display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
 .service-link:hover { gap: 10px; color: var(--primary); }
@@ -526,7 +526,7 @@ ul { list-style: none; }
   min-width: 260px;
 }
 .audit-free-tag { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 8px; }
-.audit-time { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white); margin-bottom: 4px; }
+.audit-time { font-family: Archivo,sans-serif; font-size: 28px; color: var(--white); margin-bottom: 4px; }
 .audit-sub { font-family: 'Inter', sans-serif; font-size: 13px; color: rgba(255,255,255,0.50); margin-bottom: 24px; }
 .audit-phone {
   display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -553,7 +553,7 @@ ul { list-style: none; }
   padding: 24px 20px;
 }
 .why-item-icon { font-size: 28px; margin-bottom: 12px; }
-.why-item-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--primary); margin-bottom: 6px; }
+.why-item-title { font-family: Archivo,sans-serif; font-size: 16px; color: var(--primary); margin-bottom: 6px; }
 .why-item-desc { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
 .why-visual {
   position: relative;
@@ -564,7 +564,7 @@ ul { list-style: none; }
 }
 .why-visual-bg { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E"); }
 .compliance-map { position: relative; z-index: 1; }
-.map-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 24px; text-align: center; }
+.map-title { font-family: Archivo,sans-serif; font-size: 20px; color: var(--white); margin-bottom: 24px; text-align: center; }
 .states-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .state-tag {
   background: rgba(255,255,255,0.09);
@@ -586,7 +586,7 @@ ul { list-style: none; }
   padding: 20px 24px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.checklist-header h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--white); }
+.checklist-header h4 { font-family: Archivo,sans-serif; font-size: 16px; color: var(--white); }
 .checklist-badge { font-family: 'Inter', sans-serif; font-size: 11px; background: var(--secondary); color: var(--white); padding: 4px 10px; border-radius: 40px; font-weight: 700; }
 .checklist-body { padding: 24px; }
 .check-item {
@@ -662,7 +662,7 @@ ul { list-style: none; }
 .blog-thumb { height: 180px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 48px; }
 .blog-body { padding: 24px; }
 .blog-cat { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--secondary); margin-bottom: 10px; }
-.blog-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--primary); margin-bottom: 10px; line-height: 1.3; }
+.blog-title { font-family: Archivo,sans-serif; font-size: 18px; color: var(--primary); margin-bottom: 10px; line-height: 1.3; }
 .blog-excerpt { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
 .blog-meta { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
 
@@ -670,7 +670,7 @@ ul { list-style: none; }
 footer { background: var(--primary); color: rgba(255,255,255,0.68); padding: 64px 0 0; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; margin-bottom: 48px; }
 .footer-brand p { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.7; margin-top: 16px; }
-.footer-col h5 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--white); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.11); }
+.footer-col h5 { font-family: Archivo,sans-serif; font-size: 15px; color: var(--white); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.11); }
 .footer-col a { display: block; font-family: 'Inter', sans-serif; font-size: 14px; color: rgba(255,255,255,0.60); padding: 5px 0; transition: var(--transition); }
 .footer-col a:hover { color: rgba(255,255,255,0.95); padding-left: 4px; }
 .footer-social { display: flex; gap: 12px; margin-top: 20px; }
@@ -772,7 +772,7 @@ footer { background: var(--primary); color: rgba(255,255,255,0.68); padding: 64p
 }
 .stat-box-icon { font-size: 30px; margin-bottom: 18px; line-height: 1; }
 .stat-box-num {
-  font-family: 'Playfair Display', serif;
+  font-family: Archivo,sans-serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--primary);
@@ -830,7 +830,7 @@ footer { background: var(--primary); color: rgba(255,255,255,0.68); padding: 64p
   border-radius: var(--radius);
   font-family: 'Inter', sans-serif;
 }
-.about-img-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; }
+.about-img-badge strong { display: block; font-family: Archivo,sans-serif; font-size: 28px; color: #fff; }
 .about-img-badge span { font-size: 13px; color: rgba(255,255,255,0.72); }
 
 /* ── ANIMATIONS ── */

@@ -218,7 +218,7 @@ function initNotifications() {
           <span style="font-size:12px;color:var(--text-secondary);font-family:'Inter',sans-serif">Released: ${formatDate(n.releasedDate)}${n.effectiveDate ? ` · Effective: ${formatDate(n.effectiveDate)}` : ''}</span>
         </div>
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary);margin-bottom:8px;font-family:'Inter',sans-serif">${n.tag}</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:19px;color:var(--primary);margin-bottom:10px">${n.title}</h3>
+        <h3 style="font-family:Archivo,sans-serif;font-size:19px;color:var(--primary);margin-bottom:10px">${n.title}</h3>
         <p style="font-size:14px;line-height:1.7;color:var(--text-secondary);margin-bottom:16px;font-family:'Inter',sans-serif">${n.excerpt}</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a href="${n.link}" class="btn btn-primary" style="font-size:14px;padding:9px 18px">${n.linkLabel} →</a>

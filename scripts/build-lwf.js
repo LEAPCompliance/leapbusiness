@@ -47,7 +47,7 @@ const group = s => /^Monthly/.test(DATA[s].periodicity) ? 'Monthly' : DATA[s].pe
 const amounts = (s, k) => [...new Set(DATA[s].contributions.map(c => c[k]))].join(' / ');
 const dates = (s, k) => DATA[s].contributions.map(c => c[k]).join(', ');
 
-const crumbs = [['Home', '/'], ['Knowledge Hub', '/knowledge.html'], ['Labour Welfare Fund', BASE]];
+const crumbs = [['Home', '/'], ['Knowledge Hub', '/knowledge'], ['Labour Welfare Fund', BASE]];
 const switcher = current => `<nav class="rg-states" aria-label="LWF states">${states.map(s => `<a href="${BASE}${slug(s)}/"${s === current ? ' aria-current="page"' : ''}>${esc(s)}</a>`).join('')}</nav>`;
 
 /* ---------- hub ---------- */
@@ -133,7 +133,7 @@ ${d.notes ? `    <h2 class="rg-h2">Notification reference</h2>
       <li>Add the employer share of ${amounts(s, 'emplrContrib')} for each covered employee.</li>
       <li>Pay both shares to the state welfare board or fund by ${dates(s, 'submissionDate')}, with the prescribed statement.</li>
     </ol>
-    <p class="rg-plain"><a href="${BASE}">All states</a> · <a href="/knowledge/compliance-calendar/">Compliance calendar</a> · <a href="/contact.html">Ask LEAP to handle LWF for you</a></p>
+    <p class="rg-plain"><a href="${BASE}">All states</a> · <a href="/knowledge/compliance-calendar/">Compliance calendar</a> · <a href="/contact">Ask LEAP to handle LWF for you</a></p>
     <p class="rg-note"><strong>Before you act:</strong> confirm the position against the Act, Rules and latest notification in the official gazette.</p>`
   });
 });

@@ -16,26 +16,26 @@ function renderNavbar(activePage) {
         <ul class="nav-links">
           <li><a href="/"            ${activePage==='home'    ?'class="active"':''}>Home</a></li>
           <li class="nav-dropdown">
-            <a href="/services.html"           ${activePage==='services'||activePage==='registrations'?'class="active"':''}>Our Services</a>
+            <a href="/services"           ${activePage==='services'||activePage==='registrations'?'class="active"':''}>Our Services</a>
             <div class="dropdown-menu">
-              <a href="/payroll-compliance.html">Statutory Payroll Compliance</a>
-              <a href="/pf-esic-compliance.html">PF &amp; ESIC Compliance</a>
-              <a href="/establishment-compliance.html">Establishment Compliance</a>
-              <a href="/registrations.html">Registrations &amp; Licenses</a>
-              <a href="/contract-labour-compliance.html">Contract Labour</a>
-              <a href="/posh-compliance.html">POSH Compliance</a>
-              <a href="/audit-inspection.html">Audit &amp; Inspection</a>
-              <a href="/vendor-audit.html">Vendor/Client Audit</a>
-              <a href="/establishment-compliance.html#factory">Factory Compliance</a>
+              <a href="/payroll-compliance">Statutory Payroll Compliance</a>
+              <a href="/pf-esic-compliance">PF &amp; ESIC Compliance</a>
+              <a href="/establishment-compliance">Establishment Compliance</a>
+              <a href="/registrations">Registrations &amp; Licenses</a>
+              <a href="/contract-labour-compliance">Contract Labour</a>
+              <a href="/posh-compliance">POSH Compliance</a>
+              <a href="/audit-inspection">Audit &amp; Inspection</a>
+              <a href="/vendor-audit">Vendor/Client Audit</a>
+              <a href="/establishment-compliance#factory">Factory Compliance</a>
             </div>
           </li>
           <li class="nav-dropdown">
-            <a href="/blog.html" ${activePage==='blog'||activePage==='faq'||activePage==='labourcodes'||activePage==='resources'?'class="active"':''}>Resources</a>
+            <a href="/blog" ${activePage==='blog'||activePage==='faq'||activePage==='labourcodes'||activePage==='resources'?'class="active"':''}>Resources</a>
             <div class="dropdown-menu dropdown-mega">
               <div>
                 <div class="dropdown-heading">Reference Hubs</div>
                 <a href="/notifications/">Gazette Notifications</a>
-                <a href="/knowledge.html">Knowledge Hub</a>
+                <a href="/knowledge">Knowledge Hub</a>
                 <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a>
                 <a href="/knowledge/professional-tax/">Professional Tax</a>
                 <a href="/knowledge/minimum-wages/">Minimum Wages</a>
@@ -44,15 +44,15 @@ function renderNavbar(activePage) {
               </div>
               <div>
                 <div class="dropdown-heading">Compliance</div>
-                <a href="/labour-codes.html">Labour Codes 2026</a>
+                <a href="/labour-codes">Labour Codes 2026</a>
                 <a href="/knowledge/compliance-calendar/">Compliance Calendar</a>
                 <a href="/knowledge/labour-law-audit-checklist/">Audit Checklist</a>
                 <a href="/knowledge/contractor-compliance-checklist/">Contractor Checklist</a>
               </div>
               <div>
                 <div class="dropdown-heading">Editorial</div>
-                <a href="/blog.html">Articles</a>
-                <a href="/faq.html">FAQs</a>
+                <a href="/blog">Articles</a>
+                <a href="/faq">FAQs</a>
                 <a href="/govt-faqs/">Govt. FAQs</a>
               </div>
             </div>
@@ -77,10 +77,10 @@ function renderNavbar(activePage) {
             </div>
           </li>
           <li class="nav-dropdown">
-            <a href="/about.html" ${activePage==='about'||activePage==='contact'?'class="active"':''}>About Us</a>
+            <a href="/about" ${activePage==='about'||activePage==='contact'?'class="active"':''}>About Us</a>
             <div class="dropdown-menu">
-              <a href="/about.html">About Us</a>
-              <a href="/contact.html">Contact</a>
+              <a href="/about">About Us</a>
+              <a href="/contact">Contact</a>
             </div>
           </li>
         </ul>
@@ -98,15 +98,15 @@ function renderNavbar(activePage) {
       <details class="mobile-accordion">
         <summary>Our Services</summary>
         <div class="mobile-accordion-body">
-          <a href="/payroll-compliance.html">Statutory Payroll Compliance</a>
-          <a href="/pf-esic-compliance.html">PF &amp; ESIC Compliance</a>
-          <a href="/establishment-compliance.html">Establishment Compliance</a>
-          <a href="/registrations.html">Registrations &amp; Licenses</a>
-          <a href="/contract-labour-compliance.html">Contract Labour</a>
-          <a href="/posh-compliance.html">POSH Compliance</a>
-          <a href="/audit-inspection.html">Audit &amp; Inspection</a>
-          <a href="/vendor-audit.html">Vendor/Client Audit</a>
-          <a href="/establishment-compliance.html#factory">Factory Compliance</a>
+          <a href="/payroll-compliance">Statutory Payroll Compliance</a>
+          <a href="/pf-esic-compliance">PF &amp; ESIC Compliance</a>
+          <a href="/establishment-compliance">Establishment Compliance</a>
+          <a href="/registrations">Registrations &amp; Licenses</a>
+          <a href="/contract-labour-compliance">Contract Labour</a>
+          <a href="/posh-compliance">POSH Compliance</a>
+          <a href="/audit-inspection">Audit &amp; Inspection</a>
+          <a href="/vendor-audit">Vendor/Client Audit</a>
+          <a href="/establishment-compliance#factory">Factory Compliance</a>
         </div>
       </details>
 
@@ -115,20 +115,20 @@ function renderNavbar(activePage) {
         <div class="mobile-accordion-body">
           <div class="mobile-accordion-heading">Reference Hubs</div>
           <a href="/notifications/">Gazette Notifications</a>
-          <a href="/knowledge.html">Knowledge Hub</a>
+          <a href="/knowledge">Knowledge Hub</a>
           <a href="/knowledge/labour-welfare-fund/">Labour Welfare Fund</a>
           <a href="/knowledge/professional-tax/">Professional Tax</a>
           <a href="/knowledge/minimum-wages/">Minimum Wages</a>
           <a href="/knowledge/working-hours-overtime/">Working Hours &amp; Overtime</a>
           <a href="/knowledge/holidays-2027/">Holiday List 2027</a>
           <div class="mobile-accordion-heading">Compliance</div>
-          <a href="/labour-codes.html">Labour Codes 2026</a>
+          <a href="/labour-codes">Labour Codes 2026</a>
           <a href="/knowledge/compliance-calendar/">Compliance Calendar</a>
           <a href="/knowledge/labour-law-audit-checklist/">Audit Checklist</a>
           <a href="/knowledge/contractor-compliance-checklist/">Contractor Checklist</a>
           <div class="mobile-accordion-heading">Editorial</div>
-          <a href="/blog.html">Articles</a>
-          <a href="/faq.html">FAQs</a>
+          <a href="/blog">Articles</a>
+          <a href="/faq">FAQs</a>
           <a href="/govt-faqs/">Govt. FAQs</a>
         </div>
       </details>
@@ -154,8 +154,8 @@ function renderNavbar(activePage) {
       <details class="mobile-accordion">
         <summary>About Us</summary>
         <div class="mobile-accordion-body">
-          <a href="/about.html">About Us</a>
-          <a href="/contact.html">Contact</a>
+          <a href="/about">About Us</a>
+          <a href="/contact">Contact</a>
         </div>
       </details>
     </div>
@@ -213,26 +213,26 @@ function renderFooter() {
 
         <div class="footer-col">
           <h5>Services</h5>
-          <a href="/payroll-compliance.html">Statutory Payroll Compliance</a>
-          <a href="/pf-esic-compliance.html">PF &amp; ESIC Compliance</a>
-          <a href="/establishment-compliance.html">Establishment Compliance</a>
-          <a href="/registrations.html">Registrations &amp; Licenses</a>
-          <a href="/contract-labour-compliance.html">Contract Labour</a>
-          <a href="/posh-compliance.html">POSH Compliance</a>
-          <a href="/audit-inspection.html">Audit &amp; Inspection</a>
-          <a href="/vendor-audit.html">Vendor/Client Audit</a>
-          <a href="/establishment-compliance.html#factory">Factory Compliance</a>
+          <a href="/payroll-compliance">Statutory Payroll Compliance</a>
+          <a href="/pf-esic-compliance">PF &amp; ESIC Compliance</a>
+          <a href="/establishment-compliance">Establishment Compliance</a>
+          <a href="/registrations">Registrations &amp; Licenses</a>
+          <a href="/contract-labour-compliance">Contract Labour</a>
+          <a href="/posh-compliance">POSH Compliance</a>
+          <a href="/audit-inspection">Audit &amp; Inspection</a>
+          <a href="/vendor-audit">Vendor/Client Audit</a>
+          <a href="/establishment-compliance#factory">Factory Compliance</a>
         </div>
 
         <div class="footer-col">
           <h5>Company</h5>
           <a href="/">Home</a>
-          <a href="/about.html">About Us</a>
-          <a href="/blog.html">Resources &amp; Blog</a>
-          <a href="/faq.html">FAQs</a>
-          <a href="/contact.html">Contact Us</a>
+          <a href="/about">About Us</a>
+          <a href="/blog">Resources &amp; Blog</a>
+          <a href="/faq">FAQs</a>
+          <a href="/contact">Contact Us</a>
           <a href="/tools/">Tools &amp; Calculators</a>
-          <a href="/labour-codes.html">Labour Codes 2026</a>
+          <a href="/labour-codes">Labour Codes 2026</a>
         </div>
 
         <div class="footer-col">
@@ -263,9 +263,9 @@ function renderFooter() {
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} LEAP Business Solutions. All rights reserved. | Mumbai, India</span>
           <div class="footer-bottom-links">
-            <a href="https://www.leapbusiness.in/privacy-policy.html">Privacy Policy</a>
-            <a href="https://www.leapbusiness.in/terms-of-service.html">Terms of Service</a>
-            <a href="https://www.leapbusiness.in/disclaimer.html">Disclaimer</a>
+            <a href="https://www.leapbusiness.in/privacy-policy">Privacy Policy</a>
+            <a href="https://www.leapbusiness.in/terms-of-service">Terms of Service</a>
+            <a href="https://www.leapbusiness.in/disclaimer">Disclaimer</a>
           </div>
         </div>
       </div>

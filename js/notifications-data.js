@@ -33,7 +33,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-12-18",
     effectiveDate: null,
     excerpt: "This is a draft and is not in force. Himachal Pradesh proposes an eight-hour normal working day, a wage slip on or before payment of wages, and three registers in Forms I, IV and IX. Objections and suggestions can be sent to the Directorate of Labour and Employment, Shimla within 45 days of publication.",
-    link: "/labour-codes.html",
+    link: "/labour-codes",
     linkLabel: "Labour Codes Guide",
     downloadUrl: "/assets/notifications/himachal-pradesh-draft-code-on-wages-rules-2026.pdf",
     source: "Rajpatra Himachal Pradesh, 18 December 2026, Notification No. LEP/A003/13/2025 dated 17 December 2026"
@@ -68,7 +68,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-12-15",
     effectiveDate: null,
     excerpt: "Chandigarh has published its final Code on Wages Rules (10 December 2026), Social Security Rules (12 December 2026) and Occupational Safety, Health and Working Conditions Rules (15 December 2026). Each came into force on its date of publication.",
-    link: "/labour-codes.html",
+    link: "/labour-codes",
     linkLabel: "Labour Codes Guide",
     downloads: [
       {
@@ -117,7 +117,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-12-11",
     effectiveDate: null,
     excerpt: "ESIC Headquarters has issued a modified procedure for grievances. Complaints and appeals are to be resolved within 15 days, with up to 21 days only in exceptional cases. Each office must display the name and contact details of its grievance officer. Complaints can be lodged on CPGRAMS, the ESIC website, by email, by post or in person.",
-    link: "/contact.html",
+    link: "/contact",
     linkLabel: "Need Help with ESIC?",
     downloadUrl: "/assets/notifications/esic-grievance-sop-11dec2026.pdf",
     source: "ESIC Headquarters, No. PG-01/41/2022-PG dated 11 December 2026"
@@ -141,7 +141,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-12-08",
     effectiveDate: "2026-12-08",
     excerpt: "Delhi has named the officers who will act under the Industrial Relations Code, 2020. The Labour Commissioner is the Registrar of Trade Unions. Additional, Joint and Deputy Labour Commissioners certify standing orders, and Inspecting Officers can also act as Conciliation Officers.",
-    link: "/labour-codes.html",
+    link: "/labour-codes",
     linkLabel: "Labour Codes Guide",
     downloadUrl: "/assets/notifications/delhi-ir-code-authorities-dec2026.pdf",
     source: "Delhi Gazette, Extraordinary, Part IV, No. 373 dated 8 December 2026"
@@ -153,7 +153,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-12-08",
     effectiveDate: "2026-12-08",
     excerpt: "The Industrial Relations (Delhi) Rules, 2026 are in force from 8 December 2026. They cover works committees, grievance redressal committees, negotiating unions and dispute procedures, and replace the Delhi Trade Union Regulations, 1927.",
-    link: "/labour-codes.html",
+    link: "/labour-codes",
     linkLabel: "Labour Codes Guide",
     downloadUrl: "/assets/notifications/delhi-industrial-relations-rules-2026.pdf",
     source: "Delhi Gazette, Extraordinary, Part IV, No. 371 dated 8 December 2026"
@@ -177,7 +177,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-12-03",
     effectiveDate: "2026-12-03",
     excerpt: "The Apprenticeship (Amendment) Rules, 2026 update the list of trades in Schedule I of the Apprenticeship Rules, 1992. New trades include Finance Assistant, Industrial Internet of Things Technician, Artificial Intelligence Programming Assistant and Drone Technician-cum-Operator. Entries for many existing trades are also revised.",
-    link: "/contact.html",
+    link: "/contact",
     linkLabel: "Need Help with Apprentices?",
     downloadUrl: "/assets/notifications/apprenticeship-amendment-rules-2026.pdf",
     source: "Ministry of Skill Development and Entrepreneurship, G.S.R. 1029(E) dated 3 December 2026"
@@ -270,7 +270,7 @@ const NOTIFICATIONS = [
     releasedDate: "2026-10-19",
     effectiveDate: null,
     excerpt: "The Labour Ministry has decided how the second instalment under Part A of the Pradhan Mantri Viksit Bharat Rojgar Yojana will be paid. It will be credited to the employee's PF account through a separate ledger, locked in for at least 777 days, and then paid to the member's bank account.",
-    link: "/contact.html",
+    link: "/contact",
     linkLabel: "Ask Us About PMVBRY",
     downloadUrl: "/assets/notifications/pmvbry-second-instalment-om-19oct2026.pdf",
     source: "Office Memorandum No. G-20025/13/2021-SS-II(part) dated 19 October 2026, Ministry of Labour & Employment"
