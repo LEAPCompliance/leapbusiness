@@ -70,7 +70,7 @@ items.forEach((n, i) => {
   page({
     path: url(n),
     title: n.seoTitle || (n.title.length > 58 ? n.title : n.title + " | LEAP"),
-    desc: cut(n.excerpt, 158),
+    desc: n.seoDesc || cut(n.excerpt, 158),
     ogType: 'article',
     crumbs: [['Home', '/'], ['Gazette Notifications', BASE], [n.title, url(n)]],
     extraHead: `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`,

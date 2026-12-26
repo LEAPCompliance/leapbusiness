@@ -23,7 +23,8 @@ const NOTIFICATIONS = [
     source: "Secretariat, Andaman and Nicobar Administration, Notification Nos. 327/2026 and 328/2026, F. No. M-13/18/2022-GA-Section-Sectt, dated 22 December 2026"
   },
   {
-    slug: "epfo-vishwas-2026-extension",
+    slug: "epfo-vishwas-2026-extension", seoTitle: "VISHWAS 2026 Extended to 28 June 2027: EPFO Order PDF | LEAP",
+    seoDesc: "EPFO's settlement scheme is now valid up to 28 June 2027. What to do about unpaid Section 14B damages orders, with the official 2-page order (PDF).",
     title: "EPFO Extends VISHWAS 2026 Scheme up to 28 June 2027",
     points: ["The validity of VISHWAS, 2026 is extended for a further six months, up to 28 June 2027, under Para B(3) of the Scheme.", "EPFO offices are to follow up with establishments that have pending litigation, or finalised but unpaid Section 14B orders.", "Pending applications are to be processed quickly, and approved ones taken through to completed settlements.", "Applications returned for correction can be resubmitted once the deficiencies are removed."],
     todo: ["List any Section 14B damages orders that are unpaid or under dispute.", "Read the scheme notification, G.S.R. 525(E) dated 29 June 2026, for eligibility and settlement terms before applying.", "If an application was returned, correct it and submit it again within the extended period."],
