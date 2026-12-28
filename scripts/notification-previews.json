@@ -1,4 +1,34 @@
 {
+ "/assets/notifications/holidays-2027/madhya-pradesh-holidays-2027.pdf": {
+  "pages": 4,
+  "bytes": 355164,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/madhya-pradesh-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/madhya-pradesh-holidays-2027-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/madhya-pradesh-holidays-2027-p3.webp",
+    "page": 3,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/madhya-pradesh-holidays-2027-p4.webp",
+    "page": 4,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
  "/assets/notifications/holidays-2027/tripura-industrial-holidays-2027.pdf": {
   "pages": 1,
   "bytes": 963687,

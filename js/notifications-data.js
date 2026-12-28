@@ -8,6 +8,22 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    slug: "madhya-pradesh-public-holidays-2027",
+    title: "Madhya Pradesh Notifies General and Optional Holidays for 2027",
+    points: ["The Gazette lists 25 general holidays for State Government offices and institutions, in addition to all Sundays.", "Parshuram Jayanti, Independence Day / Milad-un-Nabi and Guru Nanak Jayanti fall on a Sunday, so they are not declared separately.", "A State Government employee can take up to three of the 62 optional holidays.", "A separate notification lists 18 holidays under the Negotiable Instruments Act, 1881. One of them, 1 April, is only for banks, treasuries and sub-treasuries."],
+    todo: ["Use the list as a reference when you fix the 2027 holiday calendar for your Madhya Pradesh location.", "Private establishments follow the holidays required under the law that applies to them, so this list does not apply to every employer automatically."],
+    tag: "Holidays",
+    region: "Madhya Pradesh",
+    releasedDate: "2026-12-24",
+    effectiveDate: "2027-01-01",
+    excerpt: "Madhya Pradesh has published its 2027 holiday list in the Gazette of 24 December 2026, with general, optional and Negotiable Instruments Act holidays. The order is in Hindi; the holiday names on this page are our English version.",
+    link: "/knowledge/holidays-2027/#madhya-pradesh",
+    linkLabel: "Compare with other states",
+    downloadUrl: "/assets/notifications/holidays-2027/madhya-pradesh-holidays-2027.pdf",
+    source: "General Administration Department, Government of Madhya Pradesh, No. F 03-01-2026-Ek-4 dated 24 December 2026, Madhya Pradesh Gazette (Extraordinary) No. 406",
+    addedDate: "2026-12-28"
+  },
+  {
     slug: "tripura-industrial-undertakings-holidays-2027",
     title: "Tripura Notifies 2027 Holidays for Government Industrial Undertakings",
     points: ["The list applies to industrial undertakings of the Government of Tripura under the Factories Act, 1948.", "They will remain closed on 18 listed days in 2027.", "Eight more festivals fall on a Saturday or Sunday and are shown separately, including May Day, Independence Day and Christmas."],
