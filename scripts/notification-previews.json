@@ -1,4 +1,142 @@
 {
+ "/assets/notifications/labour-codes-additional-faqs-22dec2026.pdf": {
+  "pages": 21,
+  "bytes": 746912,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/labour-codes-additional-faqs-22dec2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1414
+   },
+   {
+    "src": "/assets/notifications/previews/labour-codes-additional-faqs-22dec2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1414
+   }
+  ]
+ },
+ "/assets/notifications/tripura-wages-rules-2026.pdf": {
+  "pages": 31,
+  "bytes": 6306046,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/tripura-wages-rules-2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/tripura-wages-rules-2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/tripura-industrial-relations-rules-2026.pdf": {
+  "pages": 44,
+  "bytes": 1830645,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/tripura-industrial-relations-rules-2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/tripura-industrial-relations-rules-2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/tripura-social-security-rules-2026.pdf": {
+  "pages": 65,
+  "bytes": 2007753,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/tripura-social-security-rules-2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1295
+   },
+   {
+    "src": "/assets/notifications/previews/tripura-social-security-rules-2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1295
+   }
+  ]
+ },
+ "/assets/notifications/tripura-osh-rules-2026.pdf": {
+  "pages": 243,
+  "bytes": 3962051,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/tripura-osh-rules-2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1295
+   },
+   {
+    "src": "/assets/notifications/previews/tripura-osh-rules-2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/holidays-2027/jammu-kashmir-holidays-2027.pdf": {
+  "pages": 1,
+  "bytes": 1733637,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/jammu-kashmir-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 708
+   }
+  ]
+ },
+ "/assets/notifications/esi-general-regulations-2026.pdf": {
+  "pages": 231,
+  "bytes": 2961426,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/esi-general-regulations-2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/esi-general-regulations-2026-p117.webp",
+    "page": 117,
+    "w": 1000,
+    "h": 1414
+   }
+  ]
+ },
+ "/assets/notifications/esi-wage-ceiling-so-6339-2026.pdf": {
+  "pages": 2,
+  "bytes": 1640032,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/esi-wage-ceiling-so-6339-2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1414
+   },
+   {
+    "src": "/assets/notifications/previews/esi-wage-ceiling-so-6339-2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1414
+   }
+  ]
+ },
  "/assets/notifications/holidays-2027/andaman-nicobar-holidays-2027.pdf": {
   "pages": 6,
   "bytes": 2871367,

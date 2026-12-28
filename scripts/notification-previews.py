@@ -6,7 +6,7 @@ urls = list(dict.fromkeys(re.findall(r'"(/assets/notifications/[^"]+\.pdf)"', op
 OUT = 'assets/notifications/previews'; os.makedirs(OUT, exist_ok=True)
 info = {}
 # pages to show when the automatic choice is not the useful one (0 = first page)
-PAGES = {'andaman-nicobar-holidays-2027': [3, 5]}
+PAGES = {'esi-general-regulations-2026': [0, 116], 'andaman-nicobar-holidays-2027': [3, 5]}
 def english(t):
     a = sum(c.isascii() and c.isalpha() for c in t); d = sum('\u0900' <= c <= '\u097f' for c in t)
     return a > 300 and d < a * .25

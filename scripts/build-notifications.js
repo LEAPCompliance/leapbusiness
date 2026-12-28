@@ -19,7 +19,7 @@ const url = n => BASE + n.slug + '/';
 const cut = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,;:.]$/, '') + '…';
 const mb = b => b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
 /* entries whose full holiday table is shown on the page */
-const TABLE = { 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
+const TABLE = { 'jammu-kashmir-public-holidays-2027': 'Jammu and Kashmir', 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
 
 const slugs = N.map(n => n.slug);
 N.forEach(n => {
@@ -75,7 +75,7 @@ items.forEach((n, i) => {
     crumbs: [['Home', '/'], ['Gazette Notifications', BASE], [n.title, url(n)]],
     extraHead: `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`,
     head: `    <h1>${esc(n.title)}</h1>
-    <p class="nt-meta">${esc(n.region)} · ${esc(n.tag)} · Released ${fmt(n.releasedDate, true)}</p>`,
+    <p class="nt-meta">${esc(n.region)} · ${esc(n.tag)} · ${n.undated ? 'Undated notice, seen ' : 'Released '}${fmt(n.releasedDate, true)}</p>`,
     body: `    <div class="nt-wrap">
     <article class="nt-main">
 ${draft ? '    <p class="rg-caution"><strong>This is a draft.</strong> It is not in force.</p>\n' : ''}    <p class="nt-lead">${esc(n.excerpt)}</p>
@@ -83,7 +83,7 @@ ${n.points && n.points.length ? `    <h2 class="rg-h2">Key points</h2>\n    <ul 
     </article>
     <aside class="nt-side">
       <dl class="nt-facts">
-        <div><dt>Released</dt><dd>${fmt(n.releasedDate, true)}</dd></div>
+        <div><dt>Released</dt><dd>${n.undated ? 'Not dated. Seen ' : ''}${fmt(n.releasedDate, true)}</dd></div>
         <div><dt>Effective</dt><dd>${eff}</dd></div>
         <div><dt>Jurisdiction</dt><dd>${esc(n.region)}</dd></div>
         <div><dt>Topic</dt><dd>${esc(n.tag)}</dd></div>
@@ -109,7 +109,7 @@ const row = n => {
   const docs = docsOf(n), draft = isDraft(n);
   const search = [n.title, n.source, n.excerpt, n.region, n.tag].join(' ').toLowerCase();
   return `        <article class="rg-row" id="${oldId(n)}" data-tag="${esc(n.tag)}" data-region="${esc(n.region)}" data-date="${n.releasedDate}" data-q="${esc(search)}">
-          <div class="rg-date" data-l="Released">${fmt(n.releasedDate)}</div>
+          <div class="rg-date" data-l="Released">${n.undated ? 'Undated, seen ' : ''}${fmt(n.releasedDate)}</div>
           <div class="rg-juris" data-l="Jurisdiction">${esc(n.region)}</div>
           <div class="rg-subject">
             <h2 class="rg-title"><a href="${url(n)}">${esc(n.title)}</a></h2>
@@ -127,7 +127,7 @@ const fill = (html, name, inner) => {
   return html.replace(re, (m, a, b) => a + inner + b);
 };
 let hub = fs.readFileSync('notifications/index.html', 'utf8');
-hub = fill(hub, 'stats', [['Entries', items.length], ['With documents', items.filter(n => docsOf(n).length).length], ['States and UTs', regions.filter(r => r !== 'Central' && r !== 'Multiple States').length], ['Latest release', fmt(items[0].releasedDate)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''));
+hub = fill(hub, 'stats', [['Entries', items.length], ['With documents', items.filter(n => docsOf(n).length).length], ['States and UTs', regions.filter(r => r !== 'Central' && r !== 'Multiple States').length], ['Latest release', fmt(items.find(n => !n.undated).releasedDate)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''));
 hub = fill(hub, 'tabs', [['', 'All', items.length]].concat(Object.keys(tags).sort((a, b) => tags[b] - tags[a]).map(t => [t, t, tags[t]])).map(([v, l, c]) => `<button type="button" data-tag="${esc(v)}" aria-pressed="${v === ''}">${esc(l)} <b>${c}</b></button>`).join(''));
 hub = fill(hub, 'regions', regions.map(r => `<option>${esc(r)}</option>`).join(''));
 hub = fill(hub, 'rows', '\n' + items.map(row).join('\n') + '\n');
