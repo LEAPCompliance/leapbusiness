@@ -19,7 +19,7 @@ const url = n => BASE + n.slug + '/';
 const cut = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,;:.]$/, '') + '…';
 const mb = b => b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
 /* entries whose full holiday table is shown on the page */
-const TABLE = { 'jammu-kashmir-public-holidays-2027': 'Jammu and Kashmir', 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
+const TABLE = { 'andhra-pradesh-public-holidays-2027': 'Andhra Pradesh', 'uttar-pradesh-public-holidays-2027': 'Uttar Pradesh', 'tripura-industrial-undertakings-holidays-2027': 'Tripura', 'jammu-kashmir-public-holidays-2027': 'Jammu and Kashmir', 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
 
 const slugs = N.map(n => n.slug);
 N.forEach(n => {
@@ -43,11 +43,11 @@ function preview(n) {
   if (!docs.length) return '';
   return `    <h2 class="rg-h2">${docs.length > 1 ? 'The official documents' : 'The official document'}</h2>
 ` + docs.map(d => {
-    const i = PRE[d.url], name = docs.length > 1 ? d.label : 'Official notification';
+    const i = PRE[d.url], name = d.label || 'Official notification';
     return `    <section class="nt-doc">
       <div class="nt-doc-bar"><div><strong>${esc(name)}</strong><span>PDF, ${i.pages} page${i.pages > 1 ? 's' : ''}, ${mb(i.bytes)}</span></div><a class="btn btn-primary" href="${d.url}" target="_blank" rel="noopener">Open full PDF</a></div>
       <div class="nt-pages">
-${i.images.map(p => `        <figure><a href="${d.url}#page=${p.page}" target="_blank" rel="noopener"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="Page ${p.page} of ${esc(docs.length > 1 ? n.title + ', ' + d.label : n.title)}" /></a><figcaption>Page ${p.page} of ${i.pages}</figcaption></figure>`).join('\n')}
+${i.images.map(p => `        <figure><a href="${d.url}#page=${p.page}" target="_blank" rel="noopener"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="Page ${p.page} of ${esc(d.label ? n.title + ', ' + d.label : n.title)}" /></a><figcaption>Page ${p.page} of ${i.pages}</figcaption></figure>`).join('\n')}
       </div>
     </section>`;
   }).join('\n') + '\n';

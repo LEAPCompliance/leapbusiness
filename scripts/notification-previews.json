@@ -1,4 +1,118 @@
 {
+ "/assets/notifications/holidays-2027/tripura-industrial-holidays-2027.pdf": {
+  "pages": 1,
+  "bytes": 963687,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/tripura-industrial-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/holidays-2027/andhra-pradesh-holidays-2027.pdf": {
+  "pages": 7,
+  "bytes": 421853,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/andhra-pradesh-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/andhra-pradesh-holidays-2027-p3.webp",
+    "page": 3,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/holidays-2027/andhra-pradesh-bank-holidays-2027.pdf": {
+  "pages": 3,
+  "bytes": 207853,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/andhra-pradesh-bank-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/andhra-pradesh-bank-holidays-2027-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/andhra-pradesh-bank-holidays-2027-p3.webp",
+    "page": 3,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/holidays-2027/uttar-pradesh-holidays-2027.pdf": {
+  "pages": 8,
+  "bytes": 174144,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/uttar-pradesh-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1422
+   },
+   {
+    "src": "/assets/notifications/previews/uttar-pradesh-holidays-2027-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1422
+   },
+   {
+    "src": "/assets/notifications/previews/uttar-pradesh-holidays-2027-p3.webp",
+    "page": 3,
+    "w": 1000,
+    "h": 1424
+   }
+  ]
+ },
+ "/assets/notifications/labour-codes-additional-faqs-16mar2026.pdf": {
+  "pages": 5,
+  "bytes": 363855,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/labour-codes-additional-faqs-16mar2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/labour-codes-additional-faqs-16mar2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
+ "/assets/notifications/labour-codes-faqs-30dec2025.pdf": {
+  "pages": 4,
+  "bytes": 371964,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/labour-codes-faqs-30dec2025-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1415
+   },
+   {
+    "src": "/assets/notifications/previews/labour-codes-faqs-30dec2025-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1415
+   }
+  ]
+ },
  "/assets/notifications/labour-codes-additional-faqs-22dec2026.pdf": {
   "pages": 21,
   "bytes": 746912,
@@ -101,6 +215,24 @@
    }
   ]
  },
+ "/assets/notifications/haryana-lwf-monthly-deposit-circular-9jul2024.pdf": {
+  "pages": 2,
+  "bytes": 1371959,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/haryana-lwf-monthly-deposit-circular-9jul2024-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1648
+   },
+   {
+    "src": "/assets/notifications/previews/haryana-lwf-monthly-deposit-circular-9jul2024-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1648
+   }
+  ]
+ },
  "/assets/notifications/esi-general-regulations-2026.pdf": {
   "pages": 231,
   "bytes": 2961426,
@@ -170,6 +302,30 @@
     "page": 2,
     "w": 1000,
     "h": 1387
+   }
+  ]
+ },
+ "/assets/notifications/epf-scheme-2026-gsr-525-29jun2026.pdf": {
+  "pages": 129,
+  "bytes": 2510370,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/epf-scheme-2026-gsr-525-29jun2026-p99.webp",
+    "page": 99,
+    "w": 1000,
+    "h": 1414
+   },
+   {
+    "src": "/assets/notifications/previews/epf-scheme-2026-gsr-525-29jun2026-p100.webp",
+    "page": 100,
+    "w": 1000,
+    "h": 1414
+   },
+   {
+    "src": "/assets/notifications/previews/epf-scheme-2026-gsr-525-29jun2026-p101.webp",
+    "page": 101,
+    "w": 1000,
+    "h": 1414
    }
   ]
  },
