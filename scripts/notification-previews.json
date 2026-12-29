@@ -1,4 +1,76 @@
 {
+ "/assets/notifications/karnataka-pt-november-2026-extension-order-22dec2026.pdf": {
+  "pages": 2,
+  "bytes": 1457695,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/karnataka-pt-november-2026-extension-order-22dec2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1295
+   },
+   {
+    "src": "/assets/notifications/previews/karnataka-pt-november-2026-extension-order-22dec2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1295
+   }
+  ]
+ },
+ "/assets/notifications/holidays-2027/uttarakhand-holidays-2027.pdf": {
+  "pages": 5,
+  "bytes": 732619,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/uttarakhand-holidays-2027-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1358
+   },
+   {
+    "src": "/assets/notifications/previews/uttarakhand-holidays-2027-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1396
+   },
+   {
+    "src": "/assets/notifications/previews/uttarakhand-holidays-2027-p3.webp",
+    "page": 3,
+    "w": 1000,
+    "h": 1189
+   },
+   {
+    "src": "/assets/notifications/previews/uttarakhand-holidays-2027-p4.webp",
+    "page": 4,
+    "w": 1000,
+    "h": 1363
+   }
+  ]
+ },
+ "/assets/notifications/chhattisgarh-industrial-relations-rules-2026.pdf": {
+  "pages": 251,
+  "bytes": 15431463,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/chhattisgarh-industrial-relations-rules-2026-p108.webp",
+    "page": 108,
+    "w": 1000,
+    "h": 1295
+   },
+   {
+    "src": "/assets/notifications/previews/chhattisgarh-industrial-relations-rules-2026-p109.webp",
+    "page": 109,
+    "w": 1000,
+    "h": 1295
+   },
+   {
+    "src": "/assets/notifications/previews/chhattisgarh-industrial-relations-rules-2026-p110.webp",
+    "page": 110,
+    "w": 1000,
+    "h": 1295
+   }
+  ]
+ },
  "/assets/notifications/holidays-2027/madhya-pradesh-holidays-2027.pdf": {
   "pages": 4,
   "bytes": 355164,

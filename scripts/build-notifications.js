@@ -19,7 +19,7 @@ const url = n => BASE + n.slug + '/';
 const cut = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,;:.]$/, '') + '…';
 const mb = b => b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
 /* entries whose full holiday table is shown on the page */
-const TABLE = { 'madhya-pradesh-public-holidays-2027': 'Madhya Pradesh', 'andhra-pradesh-public-holidays-2027': 'Andhra Pradesh', 'uttar-pradesh-public-holidays-2027': 'Uttar Pradesh', 'tripura-industrial-undertakings-holidays-2027': 'Tripura', 'jammu-kashmir-public-holidays-2027': 'Jammu and Kashmir', 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
+const TABLE = { 'uttarakhand-public-holidays-2027': 'Uttarakhand', 'madhya-pradesh-public-holidays-2027': 'Madhya Pradesh', 'andhra-pradesh-public-holidays-2027': 'Andhra Pradesh', 'uttar-pradesh-public-holidays-2027': 'Uttar Pradesh', 'tripura-industrial-undertakings-holidays-2027': 'Tripura', 'jammu-kashmir-public-holidays-2027': 'Jammu and Kashmir', 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
 
 const slugs = N.map(n => n.slug);
 N.forEach(n => {
