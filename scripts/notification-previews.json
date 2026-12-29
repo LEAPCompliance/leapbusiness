@@ -1,4 +1,22 @@
 {
+ "/assets/notifications/epf-administrative-charges-so-6992-29dec2026.pdf": {
+  "pages": 2,
+  "bytes": 1009484,
+  "images": [
+   {
+    "src": "/assets/notifications/previews/epf-administrative-charges-so-6992-29dec2026-p1.webp",
+    "page": 1,
+    "w": 1000,
+    "h": 1414
+   },
+   {
+    "src": "/assets/notifications/previews/epf-administrative-charges-so-6992-29dec2026-p2.webp",
+    "page": 2,
+    "w": 1000,
+    "h": 1414
+   }
+  ]
+ },
  "/assets/notifications/andhra-pradesh-worker-re-skilling-fund-go-42-22dec2026.pdf": {
   "pages": 1,
   "bytes": 506840,
