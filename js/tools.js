@@ -165,7 +165,8 @@ function ctcApplyMinWageLink() {
   const mwState = params.get('mw_state');
   const mwClass = params.get('mw_class');
   const mwRate = params.get('mw_rate');
-  const mwZone = params.get('mw_zone');
+  /* Comes from the address bar, so escape it before it goes into the page as HTML. */
+  const mwZone = (params.get('mw_zone') || '').slice(0, 60).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   if (!mwState && !mwClass && !mwRate) return;
 
   let stateSupported = true;
