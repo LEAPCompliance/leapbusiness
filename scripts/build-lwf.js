@@ -4,6 +4,7 @@ const fs = require('fs');
 const page = require('./lib-page');
 const DATA = new Function(fs.readFileSync('js/lwf-data.js', 'utf8') + ';return LWF_DATA')();
 const UPDATED = '23 December 2026';
+const UPDATED_STATE = { Goa: '29 December 2026' };
 const BASE = '/knowledge/labour-welfare-fund/';
 
 /* [Act, Rules or Scheme, applies to establishments with] */
@@ -105,7 +106,7 @@ states.forEach(s => {
     crumbs: crumbs.concat([[s, path]]),
     head: `    <h1>${esc(s)} Labour Welfare Fund</h1>
     <p>Contribution, due dates, coverage and legal basis.</p>
-    <dl class="rg-stats"><div><dt>Employee</dt><dd>${amounts(s, 'empContrib')}</dd></div><div><dt>Employer</dt><dd>${amounts(s, 'emplrContrib')}</dd></div><div><dt>Frequency</dt><dd>${freq(s)}</dd></div><div><dt>Last updated</dt><dd>${UPDATED}</dd></div></dl>`,
+    <dl class="rg-stats"><div><dt>Employee</dt><dd>${amounts(s, 'empContrib')}</dd></div><div><dt>Employer</dt><dd>${amounts(s, 'emplrContrib')}</dd></div><div><dt>Frequency</dt><dd>${freq(s)}</dd></div><div><dt>Last updated</dt><dd>${UPDATED_STATE[s] || UPDATED}</dd></div></dl>`,
     body: `    ${switcher(s)}
     <h2 class="rg-h2">The law that applies</h2>
     <div class="rg-scroll"><table class="rg-grid rg-kv"><tbody>

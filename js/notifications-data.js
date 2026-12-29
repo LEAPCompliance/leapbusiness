@@ -8,6 +8,24 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    slug: "goa-seva-gaurav-yojna-2026",
+    seoTitle: "Goa Seva Gaurav Yojna 2026: Rs 15,000 Grant, Form A PDF",
+    seoDesc: "One-time Rs 15,000 grant for Goa workers with 20 years of service. Who is eligible, documents, employer certificate and the gazette PDF with Form A.",
+    title: "Goa Seva Gaurav Yojna, 2026: Rs 15,000 for Workers With 20 Years of Service",
+    points: ["An eligible worker gets Rs 15,000 once. The money comes from the Labour Welfare Fund, not from the employer.", "Phase I: 20 years or more of continuous service in the same establishment.", "Phase II: 20 years or more of total service in different Goa establishments covered under the Act. Overlapping periods count only once.", "The worker must be an employee covered under the Goa Labour Welfare Fund Act, and in service in a covered Goa establishment on the date the scheme starts.", "Workers who have retired, resigned or been retrenched or dismissed by that date are not eligible. Nominees and legal heirs of deceased workers cannot claim.", "The worker applies in Form A, in person or by registered post, at the office of the concerned Labour Inspector. Phase II also needs Annexure I.", "The present employer's forwarding endorsement is compulsory in both phases.", "Applications are ordinarily decided within 60 days of complete documents, and paid within 15 days of sanction if funds are available. A rejected applicant can appeal within 30 days.", "The grant is in addition to wages, gratuity, provident fund and pension.", "The scheme does not mention a last date for applying."],
+    todo: ["List your Goa employees who have completed 20 years, with you or in total, and tell them about the scheme.", "Check the date of joining against the appointment letter, PF and ESIC records before you sign. The person who signs is personally responsible for the details.", "Give the employer certificate (Part VII of Form A) on your letterhead.", "Give service certificates to former employees who ask for them for Phase II (Part VIII of Form A).", "Do not certify service you cannot support with records. A false certificate can lead to a show-cause notice and legal action, and the amount paid can be recovered."],
+    tag: "LWF",
+    region: "Goa",
+    releasedDate: "2026-12-23",
+    effectiveDate: "2026-12-23",
+    excerpt: "Goa has started a one-time grant of Rs 15,000 for workers who have completed 20 years of service. The Goa Labour Welfare Board will run it. The worker applies in Form A, and the present employer has to forward the application.",
+    link: "/knowledge/labour-welfare-fund/goa/",
+    linkLabel: "Goa LWF rates and due dates",
+    downloads: [{ url: "/assets/notifications/goa-seva-gaurav-yojna-2026-gazette-23dec2026.pdf", label: "Goa Seva Gaurav Yojna, 2026 with Form A" }],
+    source: "Department of Labour, Government of Goa, Notification No. 26/58/2026/LAB/600 dated 21 December 2026, under section 16 of the Goa Labour Welfare Fund Act, 1986, Official Gazette Series I No. 38 (Extraordinary No. 2) dated 23 December 2026",
+    addedDate: "2026-12-29"
+  },
+  {
     slug: "karnataka-professional-tax-november-2026-extension",
     seoTitle: "Karnataka PT November 2026: Last Date 31 December (Order PDF)",
     title: "Karnataka Extends November 2026 Professional Tax Statement to 31 December 2026",
