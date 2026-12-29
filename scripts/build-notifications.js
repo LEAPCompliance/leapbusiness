@@ -108,7 +108,7 @@ const row = n => {
   const docs = docsOf(n), draft = isDraft(n);
   const search = [n.title, n.source, n.excerpt, n.region, n.tag].join(' ').toLowerCase();
   return `        <article class="rg-row" id="${oldId(n)}" data-tag="${esc(n.tag)}" data-region="${esc(n.region)}" data-date="${n.releasedDate}" data-q="${esc(search)}">
-          <div class="rg-date" data-l="Released">${n.undated ? 'Undated, seen ' : ''}${fmt(n.releasedDate)}</div>
+          <div class="rg-date" data-l="Released">${n.undated ? '<span style="white-space:normal;font-size:12px">Undated, seen </span>' : ''}${fmt(n.releasedDate)}</div>
           <div class="rg-juris" data-l="Jurisdiction">${esc(n.region)}</div>
           <div class="rg-subject">
             <h2 class="rg-title"><a href="${url(n)}">${esc(n.title)}</a></h2>
