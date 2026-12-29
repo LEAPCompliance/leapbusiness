@@ -8,6 +8,23 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    slug: "epf-administrative-charges-2026",
+    seoTitle: "EPF Admin Charges 2026: 0.50%, Minimum Rs 500 (S.O. 6992(E))",
+    seoDesc: "EPF administrative charges stay at 0.50% of wages under the EPF Scheme, 2026. Minimum Rs 500 a month, or Rs 75 with no contributory member. What to check.",
+    title: "EPF Administrative Charges Stay at 0.50% Under the EPF Scheme, 2026",
+    points: ["The employer pays administrative charges at 0.50% of the wages on which PF is paid.", "The minimum is Rs 500 a month for each establishment.", "For a non-functional establishment with no contributory member, the minimum is Rs 75 a month.", "The rate and the minimum amounts are the same as before. The notification only moves them to the new EPF Scheme, 2026.", "It applies from 29 June 2026, the date the new Scheme started, and replaces notification S.O. 2011(E) dated 21 May 2018.", "Example: on PF wages of Rs 80,000 in a month, 0.50% is Rs 400, so the establishment pays Rs 500. On Rs 5,00,000, it pays Rs 2,500.", "Under paragraph 29(2) of the Scheme, late filing of a return carries a fee of Rs 500 a day. The fee cannot exceed the administrative charges for that month."],
+    todo: ["No change is needed in payroll if you already pay 0.50% with the Rs 500 minimum.", "Check your challans from July 2026 onwards for the correct administrative charges.", "If an establishment has no contributory member, check that at least Rs 75 a month is being paid."],
+    tag: "PF / EPFO",
+    region: "Central",
+    releasedDate: "2026-12-28",
+    effectiveDate: "2026-06-29",
+    excerpt: "The Central Government has fixed EPF administrative charges at 0.50% of wages under the EPF Scheme, 2026, with a minimum of Rs 500 a month. The rate has not changed, so most employers do not need to do anything.",
+    link: "/calculators/epf/",
+    linkLabel: "Work out EPF, EDLI and administrative charges",
+    source: "Ministry of Labour and Employment, S.O. 6992(E) dated 28 December 2026, under paragraph 29(1) of the Employees' Provident Funds Scheme, 2026, Gazette of India Extraordinary, Part II, Section 3(ii)",
+    addedDate: "2026-12-29"
+  },
+  {
     slug: "andhra-pradesh-worker-re-skilling-fund-2026",
     seoTitle: "Andhra Pradesh Worker Re-Skilling Fund: 15 Days' Wages, 10 Days",
     seoDesc: "Andhra Pradesh has set up the Worker Re-Skilling Fund. On retrenchment, the employer pays 15 days' last drawn wages within ten days. G.O. 42 PDF.",
