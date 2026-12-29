@@ -8,6 +8,42 @@
    ============================================ */
 const NOTIFICATIONS = [
   {
+    slug: "andhra-pradesh-worker-re-skilling-fund-2026",
+    seoTitle: "Andhra Pradesh Worker Re-Skilling Fund: 15 Days' Wages, 10 Days",
+    seoDesc: "Andhra Pradesh has set up the Worker Re-Skilling Fund. On retrenchment, the employer pays 15 days' last drawn wages within ten days. G.O. 42 PDF.",
+    title: "Andhra Pradesh Sets Up the Worker Re-Skilling Fund",
+    points: ["The fund is set up under section 83 of the Industrial Relations Code, 2020 and Rule 39 of the Industrial Relations (Andhra Pradesh) Rules, 2026. The Commissioner of Labour will run it.", "It covers industrial establishments for which the Andhra Pradesh Government is the appropriate Government.", "The employer pays only when a worker is retrenched. It is not a monthly contribution.", "Rule 39: the employer transfers fifteen days' last drawn wages for each retrenched worker electronically, within ten days of retrenchment, to the account of the Assistant Commissioner of Labour for the area.", "The Assistant Commissioner's office passes the amount to the worker within forty-five days of retrenchment.", "The Commissioner of Labour will issue further instructions."],
+    todo: ["Add this payment to your retrenchment checklist for Andhra Pradesh. It is separate from retrenchment compensation.", "Collect the worker's bank details before the last working day.", "Check the State Labour Department website for the account details before you pay, and keep the payment proof."],
+    tag: "Labour Codes",
+    region: "Andhra Pradesh",
+    releasedDate: "2026-12-22",
+    effectiveDate: null,
+    excerpt: "Andhra Pradesh has set up the Worker Re-Skilling Fund under the Industrial Relations Code. An employer who retrenches a worker has to pay fifteen days' last drawn wages for that worker within ten days.",
+    link: "/labour-codes#state-status",
+    linkLabel: "Labour Code rules in other states",
+    downloadUrl: "/assets/notifications/andhra-pradesh-worker-re-skilling-fund-go-42-22dec2026.pdf",
+    source: "Labour, Factories, Boilers and Insurance Medical Services Department, Government of Andhra Pradesh, G.O.Ms.No. 42 dated 22 December 2026, Andhra Pradesh Gazette Part I Extraordinary No. 689. Payment steps from Rule 39, G.O.Rt.No. 111 dated 12 June 2026",
+    addedDate: "2026-12-29"
+  },
+  {
+    slug: "tripura-code-on-wages-inspectors-penalty-officer",
+    seoTitle: "Tripura Code on Wages: Inspectors and Penalty Officer Named",
+    seoDesc: "Tripura has named its Inspector-cum-Facilitators and penalty officer under the Code on Wages, 2019. Who can inspect, maximum fines and both gazette PDFs.",
+    title: "Tripura Names Inspectors and Penalty Officer Under the Code on Wages",
+    points: ["Inspector-cum-Facilitators for the whole of Tripura: the Additional, Joint and Deputy Labour Commissioners.", "Labour Officers in the districts and all Labour Inspectors are also appointed, each within their own area.", "The Joint Labour Commissioner can hold an enquiry and impose penalties for the whole of Tripura.", "Paying an employee less than the amount due: fine up to Rs 50,000.", "Breaking any other provision of the Code, its rules or orders: fine up to Rs 20,000.", "Records not maintained, or not maintained properly: fine up to Rs 10,000.", "For records and other provisions, the inspector first gives a written direction with time to comply. This does not apply if the same violation is repeated within five years, or to short payment of wages.", "Both orders are dated 30 September 2026 and took effect on publication in the Gazette, 21 December 2026."],
+    todo: ["Check that wages paid in Tripura are not below the current minimum wages.", "Keep wage registers and wage slips up to date and ready for inspection.", "If you receive a written direction, comply within the time given and keep proof."],
+    tag: "Labour Codes",
+    region: "Tripura",
+    releasedDate: "2026-12-21",
+    effectiveDate: "2026-12-21",
+    excerpt: "Tripura has named the officers who will inspect establishments under the Code on Wages, 2019, and the officer who can impose penalties. Both orders took effect on 21 December 2026.",
+    link: "/notifications/tripura-labour-code-rules-2026/",
+    linkLabel: "Tripura final rules under all four Codes",
+    downloads: [{ url: "/assets/notifications/tripura-code-on-wages-inspectors-21dec2026.pdf", label: "Appointment of Inspector-cum-Facilitators" }, { url: "/assets/notifications/tripura-code-on-wages-penalty-officer-21dec2026.pdf", label: "Appointment of penalty officer" }],
+    source: "Labour Department, Government of Tripura, Nos. F.22(80)-LAB/ENF/CoW/2025/5712-93 and 5709-11 dated 30 September 2026, under sections 51(1) and 53(1) of the Code on Wages, 2019, Tripura Gazette Extraordinary Nos. 20262270 and 20262268 dated 21 December 2026. Fines from section 54 of the Code",
+    addedDate: "2026-12-29"
+  },
+  {
     slug: "goa-seva-gaurav-yojna-2026",
     seoTitle: "Goa Seva Gaurav Yojna 2026: Rs 15,000 Grant, Form A PDF",
     seoDesc: "One-time Rs 15,000 grant for Goa workers with 20 years of service. Who is eligible, documents, employer certificate and the gazette PDF with Form A.",
@@ -176,8 +212,8 @@ const NOTIFICATIONS = [
     slug: "tripura-labour-code-rules-2026",
     seoTitle: "Tripura Labour Code Rules 2026: All Four Final Rules (PDF)",
     title: "Tripura Notifies Final Rules under All Four Labour Codes",
-    points: ["Wages Rules: a normal working day is eight hours, weekly hours cannot exceed 48, and the day including rest cannot spread over more than 12 hours.", "Wages Rules: if authorised deductions cross 50% of wages, the excess is carried forward to later wage periods.", "OSH Rules: overtime needs the worker's consent and cannot exceed 144 hours in a quarter. No worker can work overtime for more than seven days at a stretch.", "OSH Rules: an employee without a proper appointment letter is to get one in Form VI within three months of the rules coming into force.", "Industrial Relations Rules: the Grievance Redressal Committee has equal employer and worker members, not more than ten in all."],
-    todo: ["Move to the new forms for your Tripura location.", "Issue Form VI appointment letters where they are missing, within the three months allowed.", "Check that overtime settings in payroll follow the 144-hour limit."],
+    points: ["Wages Rules: a normal working day is eight hours, weekly hours cannot exceed 48, and the day including rest cannot spread over more than 12 hours.", "Wages Rules: if authorised deductions cross 50% of wages, the excess is carried forward to later wage periods.", "OSH Rules: overtime needs the worker's consent and cannot exceed 144 hours in a quarter. No worker can work overtime for more than seven days at a stretch.", "OSH Rules: an employee without a proper appointment letter is to get one in Form VI within three months of the rules coming into force.", "Industrial Relations Rules: the Grievance Redressal Committee has equal employer and worker members, not more than ten in all.", "Industrial Relations Rules: an employer who retrenches a worker transfers fifteen days' last drawn wages to the re-skilling fund within ten days.", "OSH Rules, contract labour: a contractor's licence is valid for five years. The principal employer provides toilets, drinking water, canteen, rest room and creche for contract workers on its premises.", "OSH Rules, inter-state migrant workers: the employer pays the to and fro fare to the home state once in twelve months, after at least 90 days of work.", "OSH Rules, women: written consent is needed for work beyond 7 pm, with transport home, lighting and CCTV.", "Social Security Rules: building cess is payable within thirty days of completing the work or of the final cess assessment, whichever is earlier. For work longer than one year, it is paid every year."],
+    todo: ["Move to the new forms for your Tripura location.", "Issue Form VI appointment letters where they are missing, within the three months allowed.", "Check that overtime settings in payroll follow the 144-hour limit.", "Check that your contractors hold a valid licence, and that facilities for contract workers are in place."],
     tag: "Labour Codes",
     region: "Tripura",
     releasedDate: "2026-12-22",
@@ -187,7 +223,8 @@ const NOTIFICATIONS = [
     linkLabel: "Compare with other states",
     downloads: [{"url": "/assets/notifications/tripura-wages-rules-2026.pdf", "label": "Wages Rules"}, {"url": "/assets/notifications/tripura-industrial-relations-rules-2026.pdf", "label": "Industrial Relations Rules"}, {"url": "/assets/notifications/tripura-social-security-rules-2026.pdf", "label": "Social Security Rules"}, {"url": "/assets/notifications/tripura-osh-rules-2026.pdf", "label": "OSH Rules"}],
     source: "Government of Tripura, Labour Department, Tripura Gazette Extraordinary Nos. 20262273 to 20262276, notifications dated 18 December 2026",
-    addedDate: "2026-12-28"
+    addedDate: "2026-12-28",
+    updatedDate: "2026-12-29"
   },
   {
     slug: "jammu-kashmir-public-holidays-2027",
