@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css?v=17" />
   <link rel="stylesheet" href="/css/knowledge.css?v=4" />
-  <link rel="stylesheet" href="/css/holidays.css?v=2" />
+  <link rel="stylesheet" href="/css/holidays.css?v=3" />
   <link rel="stylesheet" href="/css/theme.css?v=1" />
 </head>
 <body>
@@ -46,14 +46,16 @@
   <div class="hl-bar">
     <select id="hlPick" class="hl-pick" aria-label="State"></select>
     <select id="hlMonth" aria-label="Month"></select>
-    <label><input type="checkbox" id="hlOptional" /> Show restricted and optional holidays</label>
+    <select id="hlType" aria-label="Holiday type"><option value="main">National and regional</option><option value="N">National only</option><option value="G">Regional only</option><option value="R">Optional only</option><option value="L">Local only</option><option value="B">Banks only</option><option value="all">All types</option></select>
     <button type="button" class="btn btn-outline-dark" style="padding:8px 16px;font-size:14px;margin-left:auto" onclick="window.print()">Print</button>
   </div>
   <div id="hlRoot"><noscript>Please switch on JavaScript to see the list.</noscript></div>
 
   <div class="hl-note">
     <h2>Do these holidays apply to your company?</h2>
-    <p>These lists are issued for government offices, and in several cases for banks. They do not bind private employers on their own. A private establishment follows its state's law on national and festival holidays or its Shops and Establishments Act, which usually means 26 January, 15 August and 2 October plus a set number of festival holidays. Use the state list to choose those festival days.</p>
+    <p><strong>National</strong> means 26 January, 15 August and 2 October. <strong>Regional</strong> means the other holidays in the state's own list. <strong>Optional</strong> means an employee may choose a few from a list.</p>
+    <p>Regional holidays are issued for government offices, and in several cases for banks. They do not bind private employers on their own. A private establishment follows its state's law on national and festival holidays or its Shops and Establishments Act: the national holidays, in some states also 1 May or a state day, and a set number of festival holidays. Use the regional list to choose those festival days.</p>
+    <p>For Delhi, Goa, Gujarat, Haryana, Himachal Pradesh, Karnataka, Maharashtra and Tamil Nadu, the state's page above shows how many holidays the law asks for. We are adding other states as we read their Acts.</p>
     <p>Dates for Id-ul-Fitr, Id-ul-Zuha, Muharram and Milad-un-Nabi depend on the moon and may change.</p>
     <p><strong>Goa, and Dadra and Nagar Haveli and Daman and Diu,</strong> also name separate holidays for industrial workers. Open those lists above to see them.</p>
     <p><strong>Not here yet:</strong> Arunachal Pradesh, Chhattisgarh, Kerala, Nagaland, Punjab, Chandigarh and Ladakh. For Tripura, we have only the list for Government industrial undertakings, not the general list. We add a state only when we have its official notification. This page was last updated on 29 December 2026. <a href="/contact" style="color:var(--secondary-text);font-weight:600">Ask us</a> if you need help fixing your holiday calendar.</p>
@@ -81,7 +83,7 @@
 <script src="/js/components.js?v=26"></script>
 <script>renderNavbar('resources');renderFooter();renderWhatsApp();</script>
 <script src="/js/main.js?v=12"></script>
-<script src="/js/holidays-2027-data.js?v=9"></script>
-<script src="/js/holidays-2027.js?v=4"></script>
+<script src="/js/holidays-2027-data.js?v=10"></script>
+<script src="/js/holidays-2027.js?v=5"></script>
 </body>
 </html>

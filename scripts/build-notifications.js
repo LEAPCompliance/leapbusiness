@@ -5,12 +5,11 @@
 const fs = require('fs');
 const page = require('./lib-page');
 const N = new Function(fs.readFileSync('js/notifications-data.js', 'utf8') + ';return NOTIFICATIONS')();
-const HOL = new Function(fs.readFileSync('js/holidays-2027-data.js', 'utf8') + ';return HOLIDAYS_2027')();
+const { HOL, holidayType, holidayRemark } = new Function(fs.readFileSync('js/holidays-2027-data.js', 'utf8') + ';return { HOL: HOLIDAYS_2027, holidayType, holidayRemark }')();
 const PRE = JSON.parse(fs.readFileSync('scripts/notification-previews.json', 'utf8'));
 const SITE = 'https://www.leapbusiness.in', BASE = '/notifications/', FIRST = '2026-12-24';
 const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const TYPE = { G: 'General holiday', R: 'Restricted / optional', W: 'On a weekly off', H: 'Half day', L: 'Local holiday', B: 'Banks only' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (iso, long) => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + (long ? M[m - 1] : M[m - 1].slice(0, 3)) + ' ' + y; };
 const docsOf = n => n.downloads || (n.downloadUrl ? [{ url: n.downloadUrl, label: 'Notification' }] : []);
@@ -32,8 +31,8 @@ const items = N.slice().sort((a, b) => b.releasedDate.localeCompare(a.releasedDa
 function holidayTable(state) {
   const h = HOL[state];
   return `    <h2 class="rg-h2">${state} holiday list 2027</h2>
-    <div class="rg-scroll"><table class="rg-grid"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Type</th></tr></thead><tbody>
-${h.days.map(x => `      <tr><td>${x[1]} ${M[x[0] - 1]} 2027</td><td>${DAY[new Date(2027, x[0] - 1, x[1]).getDay()]}</td><td>${esc(x[2])}</td><td>${TYPE[x[3]]}</td></tr>`).join('\n')}
+    <div class="rg-scroll"><table class="rg-grid"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Type</th><th>Remarks</th></tr></thead><tbody>
+${h.days.map(x => `      <tr><td>${x[1]} ${M[x[0] - 1]} 2027</td><td>${DAY[new Date(2027, x[0] - 1, x[1]).getDay()]}</td><td>${esc(x[2])}</td><td>${holidayType(x, state)}</td><td>${holidayRemark(x, state) || '-'}</td></tr>`).join('\n')}
     </tbody></table></div>
 `;
 }
