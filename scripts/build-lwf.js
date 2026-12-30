@@ -4,6 +4,10 @@ const fs = require('fs');
 const page = require('./lib-page');
 const DATA = new Function(fs.readFileSync('js/lwf-data.js', 'utf8') + ';return LWF_DATA')();
 const UPDATED = '23 December 2026';
+/* own search title and description, where the general one gets few clicks */
+const SEO = {
+  'Haryana': ['Haryana LWF Rate 2026: Employee ₹35, Employer ₹70 | LEAP', 'Haryana LWF every month: employee 0.2% of wages, up to ₹35, and employer up to ₹70. The Board wants dues deposited before 31 January 2027.']
+};
 const UPDATED_STATE = { Goa: '29 December 2026' };
 const BASE = '/knowledge/labour-welfare-fund/';
 
@@ -101,8 +105,8 @@ states.forEach(s => {
   const first = d.contributions[0];
   page({
     path,
-    title: `${s} Labour Welfare Fund: Rates, Due Dates and Act | LEAP`,
-    desc: `${s} LWF: employee ${amounts(s, 'empContrib')}, employer ${amounts(s, 'emplrContrib')}, ${freq(s).toLowerCase()}. Due dates, exclusions and the governing Act and Rules.`,
+    title: SEO[s] ? SEO[s][0] : `${s} Labour Welfare Fund: Rates, Due Dates and Act | LEAP`,
+    desc: SEO[s] ? SEO[s][1] : `${s} LWF: employee ${amounts(s, 'empContrib')}, employer ${amounts(s, 'emplrContrib')}, ${freq(s).toLowerCase()}. Due dates, exclusions and the governing Act and Rules.`,
     crumbs: crumbs.concat([[s, path]]),
     head: `    <h1>${esc(s)} Labour Welfare Fund</h1>
     <p>Contribution, due dates, coverage and legal basis.</p>

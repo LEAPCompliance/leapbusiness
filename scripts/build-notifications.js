@@ -78,7 +78,13 @@ items.forEach((n, i) => {
     body: `    <div class="nt-wrap">
     <article class="nt-main">
 ${draft ? '    <p class="rg-caution"><strong>This is a draft.</strong> It is not in force.</p>\n' : ''}    <p class="nt-lead">${esc(n.excerpt)}</p>
-${n.points && n.points.length ? `    <h2 class="rg-h2">Key points</h2>\n    <ul class="nt-list">\n${n.points.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${n.todo && n.todo.length ? `    <h2 class="rg-h2">What employers should do</h2>\n    <ul class="nt-list">\n${n.todo.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${n.link && n.link !== '/contact' ? `    <p class="nt-next"><a href="${n.link}">${esc(n.linkLabel || 'Read more')} →</a></p>\n` : ''}${TABLE[n.slug] ? holidayTable(TABLE[n.slug]) : ''}${preview(n)}    <p class="rg-note"><strong>Before you act:</strong> this is LEAP's plain-language note and not the legal text. Read the document and confirm it against the official gazette for any later amendment.</p>
+${n.answer ? `    <h2 class="rg-h2">${esc(n.answer.heading)}</h2>
+    <p class="rg-plain">${esc(n.answer.intro)}</p>
+    <div class="rg-scroll" style="margin:12px 0"><table class="rg-grid rg-kv"><tbody>
+${n.answer.rows.map(r => `      <tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('\n')}
+    </tbody></table></div>
+    <p class="rg-plain">${esc(n.answer.note)}</p>
+` : ''}${n.points && n.points.length ? `    <h2 class="rg-h2">Key points</h2>\n    <ul class="nt-list">\n${n.points.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${n.todo && n.todo.length ? `    <h2 class="rg-h2">What employers should do</h2>\n    <ul class="nt-list">\n${n.todo.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${n.link && n.link !== '/contact' ? `    <p class="nt-next"><a href="${n.link}">${esc(n.linkLabel || 'Read more')} →</a></p>\n` : ''}${TABLE[n.slug] ? holidayTable(TABLE[n.slug]) : ''}${preview(n)}    <p class="rg-note"><strong>Before you act:</strong> this is LEAP's plain-language note and not the legal text. Read the document and confirm it against the official gazette for any later amendment.</p>
     </article>
     <aside class="nt-side">
       <dl class="nt-facts">

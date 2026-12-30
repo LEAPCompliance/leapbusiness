@@ -344,8 +344,8 @@ const NOTIFICATIONS = [
     source: "Secretariat, Andaman and Nicobar Administration, Notification Nos. 327/2026 and 328/2026, F. No. M-13/18/2022-GA-Section-Sectt, dated 22 December 2026"
   },
   {
-    slug: "epfo-vishwas-2026-extension", seoTitle: "VISHWAS 2026 Extended to 28 June 2027: EPFO Order PDF | LEAP",
-    seoDesc: "EPFO's settlement scheme is now valid up to 28 June 2027. What to do about unpaid Section 14B damages orders, with the official 2-page order (PDF).",
+    slug: "epfo-vishwas-2026-extension", seoTitle: "EPFO VISHWAS 2026 Validity Extended: Last Date 28 June 2027",
+    seoDesc: "EPFO has extended VISHWAS 2026 by six months, up to 28 June 2027. Who can apply, the reduced damages rates (0.25% to 1% a month) and the official order PDF.",
     title: "EPFO Extends VISHWAS 2026 Scheme up to 28 June 2027",
     points: ["The validity of VISHWAS, 2026 is extended for a further six months, up to 28 June 2027, under Para B(3) of the Scheme. The Scheme does not allow an extension of more than six months.", "It covers damages for late PF contribution for periods before 14 June 2024.", "You can apply if the damages order is under dispute, if the order is passed but not fully recovered, if a notice is issued but no order is passed, or if the notice is yet to come.", "It does not apply where the full damages are already deposited.", "Damages are charged at a lower rate per month of arrears: 0.25% for a default of less than two months, 0.50% for two to four months and 1% for more than four months.", "The interest under section 7Q for the same period must be fully paid, and the employer has to give an undertaking not to file any further appeal.", "If you have already paid part of the damages, you pay only the difference. If that part is more than the reduced amount, there is no refund. An excess appeal deposit under section 7-O is adjusted against other damages orders or notices.", "EPFO offices are to follow up with establishments that have pending litigation, or finalised but unpaid Section 14B orders.", "Pending applications are to be processed quickly, and approved ones taken through to completed settlements.", "Applications returned for correction can be resubmitted once the deficiencies are removed."],
     todo: ["List any Section 14B damages orders that are unpaid or under dispute.", "Check that the default period is before 14 June 2024 and that the section 7Q interest is paid.", "Compare the damages already paid with the reduced amount before you apply.", "If an application was returned, correct it and submit it again within the extended period."],
@@ -391,6 +391,10 @@ const NOTIFICATIONS = [
   {
     slug: "holiday-lists-2027-all-states",
     title: "Holiday Lists for 2027: 20 States and UTs in One Table",
+    seoTitle: "Holiday List 2027: Is 1 January a Holiday? State-wise | LEAP",
+    seoDesc: "1 January 2027 is a public holiday in 7 states and UTs, optional in 15, and not in the list in 6, including Maharashtra and Delhi. See all 2027 lists.",
+    updatedDate: "2026-12-30",
+    answer: {"heading": "Is 1 January 2027 a holiday?", "intro": "1 January 2027 is a Friday. It is not a national holiday. The answer depends on your state's official 2027 list:", "rows": [["Public holiday", "Manipur, Meghalaya, Mizoram, Puducherry, Sikkim, Tamil Nadu and West Bengal"], ["Optional holiday only", "Central Government, Andaman and Nicobar Islands, Andhra Pradesh, Assam, Bihar, Dadra and Nagar Haveli and Daman and Diu, Goa, Gujarat, Himachal Pradesh, Karnataka, Lakshadweep, Madhya Pradesh, Rajasthan, Telangana, Uttar Pradesh and Uttarakhand"], ["Not in the list", "Delhi, Haryana, Jammu and Kashmir, Jharkhand, Maharashtra and Odisha"]], "note": "These are government lists. A private company follows its own holiday list and the state law that applies to it."},
     points: ["The table covers general holidays, restricted or optional holidays, local holidays and bank-only holidays.", "Each state keeps its own names and notes, taken from its own notification.", "The official PDF for each state is linked from the table."],
     todo: ["Choose your state in the table and compare it with your holiday policy for 2027."],
     tag: "Holidays",
