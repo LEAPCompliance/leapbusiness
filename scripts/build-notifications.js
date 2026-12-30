@@ -37,6 +37,9 @@ ${h.days.map(x => `      <tr><td>${x[1]} ${M[x[0] - 1]} 2027</td><td>${DAY[new D
 `;
 }
 
+/* WhatsApp help line shown with every PDF; js/main.js counts the click as whatsapp_click */
+const waLine = n => `<p style="flex-basis:100%;margin:0;font-size:14px">Need help with this? <a href="https://wa.me/917977213501?text=${encodeURIComponent('Hi LEAP, I need help with this: ' + n.title).replace(/'/g, '%27')}" target="_blank" rel="noopener" style="color:var(--secondary-text);font-weight:600">WhatsApp us on +91 79772 13501</a></p>`;
+
 function preview(n) {
   const docs = docsOf(n);
   if (!docs.length) return '';
@@ -44,7 +47,7 @@ function preview(n) {
 ` + docs.map(d => {
     const i = PRE[d.url], name = d.label || 'Official notification';
     return `    <section class="nt-doc">
-      <div class="nt-doc-bar"><div><strong>${esc(name)}</strong><span>PDF, ${i.pages} page${i.pages > 1 ? 's' : ''}, ${mb(i.bytes)}</span></div><a class="btn btn-primary" href="${d.url}" target="_blank" rel="noopener">Open full PDF</a></div>
+      <div class="nt-doc-bar"><div><strong>${esc(name)}</strong><span>PDF, ${i.pages} page${i.pages > 1 ? 's' : ''}, ${mb(i.bytes)}</span></div><a class="btn btn-primary" href="${d.url}" target="_blank" rel="noopener">Open full PDF</a>${waLine(n)}</div>
       <div class="nt-pages">
 ${i.images.map(p => `        <figure><a href="${d.url}#page=${p.page}" target="_blank" rel="noopener"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="Page ${p.page} of ${esc(d.label ? n.title + ', ' + d.label : n.title)}" /></a><figcaption>Page ${p.page} of ${i.pages}</figcaption></figure>`).join('\n')}
       </div>

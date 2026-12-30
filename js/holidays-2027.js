@@ -94,6 +94,7 @@
     var notes = h.notes.slice();
     if (h.restricted) notes.push('An employee covered by this list may take up to ' + h.restricted + ' of the restricted or optional holidays.');
     root.innerHTML = '<div class="hl-head"><h2>' + s + ' Holiday List 2027</h2><a class="btn btn-outline-dark hl-noprint" style="padding:9px 18px;font-size:14px" href="/assets/notifications/holidays-2027/' + h.pdf + '" download>Download official list (PDF)</a></div>' +
+      '<p class="hl-meta hl-noprint">Need help with your holiday list? <a href="https://wa.me/917977213501?text=' + encodeURIComponent('Hi LEAP, I need help with the 2027 holiday list for ' + s + '.') + '" target="_blank" rel="noopener" style="color:var(--secondary-text);font-weight:600">WhatsApp us on +91 79772 13501</a></p>' +
       '<div class="hl-meta"><strong>' + national + ' national and ' + other + (s === 'Central Government' ? ' other' : ' regional') + ' holidays.</strong> Source: ' + esc(h.authority) + ', ' + esc(h.ref) + ', dated ' + h.date + '.<ul>' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' + lawBox(s) +
       '<div class="hl-scroll"><table class="hl-table"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Type</th><th>Remarks</th></tr></thead><tbody>' + body + '</tbody></table></div>';
   }
