@@ -32,6 +32,11 @@
 .aw-t td:last-child{width:25%;color:#1A4F78;font-weight:600}
 .aw-old td:first-child{width:46%;font-weight:400;color:var(--text-secondary)}
 .aw-old td:last-child{width:auto}
+.aw-t a{color:#1A4F78;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.aw-rate td:first-child{width:46%}
+.aw-rate td:last-child,.aw-two td:last-child{width:auto;color:var(--ink);font-weight:400}
+.aw-rate small{display:block;font-size:13.5px;font-weight:400;color:var(--text-secondary);line-height:1.45;margin-top:2px}
+.aw-list{list-style:disc;padding-left:20px;margin:14px 0}.aw-list li{margin-bottom:8px}
 .aw-check{list-style:none;padding:0;margin:0}
 .aw-check li{position:relative;padding:0 0 10px 32px}
 .aw-check li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--deep);border-radius:3px;box-sizing:border-box}
@@ -55,10 +60,12 @@
  .aw-time li,.aw-time li.next,.aw-time li.wait{border-top:0;border-left:3px solid var(--deep);padding:0 0 20px 22px;margin-left:8px}
  .aw-time li.next{border-left-color:var(--sun)}.aw-time li.wait{border-left:3px dashed #9DB2C6;padding-bottom:4px}
  .aw-time li::before{left:-10px;top:3px}
- .aw-t thead{display:none}
- .aw-t,.aw-t tbody,.aw-t tr,.aw-t td{display:block;width:auto!important}
- .aw-t tr{border-bottom:1px solid var(--line);padding:14px 0}
- .aw-t td{border:0;padding:0 0 4px;font-size:16px}
- .aw-t td[data-l]::before{content:attr(data-l) ": ";font-weight:400;color:var(--text-secondary)}
+ .aw-t:not(.aw-rate) thead{display:none}
+ .aw-t:not(.aw-rate),.aw-t:not(.aw-rate) :is(tbody,tr,td){display:block;width:auto!important}
+ .aw-t:not(.aw-rate) tr{border-bottom:1px solid var(--line);padding:14px 0}
+ .aw-t:not(.aw-rate) td{border:0;padding:0 0 4px;font-size:16px}
+ .aw-t:not(.aw-rate) td[data-l]::before{content:attr(data-l) ": ";font-weight:400;color:var(--text-secondary)}
+ .aw-rate th,.aw-rate td{padding:10px 6px;font-size:14px}
+ .aw-rate .aw-mo{display:none}
 }
 @media print{#navbar-placeholder,#footer-placeholder,#whatsapp-placeholder,.aw-side,.aw-act{display:none!important}.aw-grid{display:block}.aw-hero{padding:0 0 12px}.aw-hero *{color:#000!important}}

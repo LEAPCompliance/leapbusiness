@@ -153,16 +153,28 @@ if (fs.existsSync(ART)) {
   const day = d => d.replace(/(\d+)(st|nd|rd|th)/g, '$1').replace('January', 'Jan');
   const last = s => DATA[s].contributions[DATA[s].contributions.length - 1];
   const link = s => `<a href="${BASE}${slug(s)}/">${esc(s)}</a>`;
-  const table = (head, rows) => `<div class="art-scroll"><table class="lwf-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>\n${rows.map(r => `        <tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n      </tbody></table></div>`;
+  /* section on contribution, only where checked in the Act text (31 December 2026) */
+  const SEC = { 'Andhra Pradesh': '10', 'Chhattisgarh': '9', 'Goa': '14', 'Gujarat': '6B', 'Haryana': '9A', 'Karnataka': '7A', 'Madhya Pradesh': '9', 'Maharashtra': '6BB', 'Odisha': '10', 'Punjab': '9A', 'Tamil Nadu': '15', 'Telangana': '10', 'West Bengal': '9' };
+  const ref = s => LAW[s][0] + (SEC[s] ? ', section ' + SEC[s] : '');
+  const cell = s => `${link(s)}<small>${esc(ref(s)).replace(/section /, 'section&nbsp;')}</small>`;
+  const table = (head, rows) => `<table class="aw-t aw-rate">\n        <thead><tr>${head.map(h => `<th${h === 'Months' ? ' class="aw-mo"' : ''}>${h}</th>`).join('')}</tr></thead>\n        <tbody>\n${rows.map(r => `          <tr>${r.map((c, i) => `<td${head[i] === 'Months' ? ' class="aw-mo"' : ''}>${c}</td>`).join('')}</tr>`).join('\n')}\n        </tbody>\n      </table>`;
   const put = (k, html) => {
     const re = new RegExp(`<!-- ${k}:start -->[\\s\\S]*?<!-- ${k}:end -->`);
     if (!re.test(a)) throw new Error('Marker missing in article: ' + k);
     a = a.replace(re, () => `<!-- ${k}:start -->${html.replace(/\n/g, eol)}<!-- ${k}:end -->`);
   };
   const PAY = { Haryana: 'Every month', Kerala: '5th of every month', Punjab: '15 Oct and 15 Apr', Chandigarh: '15 Oct and 15 Apr' };
-  put('lwf-dec', table(['State', 'Employee', 'Employer', 'Pay by', 'Months'], states.filter(s => group(s) !== 'Monthly').map(s => [link(s), last(s).empContrib, last(s).emplrContrib, day(last(s).submissionDate), group(s) === 'Annual' ? 'Dec' : 'Jun, Dec'])));
-  put('lwf-mon', table(['State', 'Employee', 'Employer', 'Pay by'], states.filter(s => group(s) === 'Monthly').map(s => [link(s), s === 'Haryana' ? '0.2% of wages, up to ' + last(s).empContrib : last(s).empContrib, s === 'Haryana' ? 'Twice that, up to ' + last(s).emplrContrib : last(s).emplrContrib, PAY[s]])));
+  put('lwf-dec', table(['State and Act', 'Employee', 'Employer', 'Pay by', 'Months'], states.filter(s => group(s) !== 'Monthly').map(s => [cell(s), last(s).empContrib, last(s).emplrContrib, day(last(s).submissionDate).replace(' ', '&nbsp;'), group(s) === 'Annual' ? 'Dec' : 'Jun, Dec'])));
+  put('lwf-mon', table(['State and Act', 'Employee', 'Employer', 'Pay by'], states.filter(s => group(s) === 'Monthly').map(s => [cell(s), s === 'Haryana' ? '0.2% of wages, up to ' + last(s).empContrib : last(s).empContrib, s === 'Haryana' ? 'Twice that, up to ' + last(s).emplrContrib : last(s).emplrContrib, PAY[s]])));
   put('lwf-none', `<p>${none.filter(s => !s.startsWith('Dadra')).map(esc).join(', ')}.</p>`);
+  const line = s => `- ${s}: employee ${last(s).empContrib}, employer ${last(s).emplrContrib}, pay by ${day(last(s).submissionDate)} (${ref(s)})`;
+  put('lwf-sum', `Labour Welfare Fund: deduction in December 2026 salary (per employee)
+
+${states.filter(s => group(s) !== 'Monthly').map(line).join('\n')}
+
+Haryana, Punjab, Chandigarh and Kerala deduct every month.
+The Maharashtra, Gujarat, Delhi and West Bengal Acts say "before" 15 January, so pay by 14 January.
+Details: https://www.leapbusiness.in/blog/lwf-deduction-state-wise/`);
   fs.writeFileSync(ART, a);
 }
 
