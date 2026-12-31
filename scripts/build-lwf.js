@@ -8,7 +8,7 @@ const UPDATED = '23 December 2026';
 const SEO = {
   'Haryana': ['Haryana LWF Rate 2026: Employee ₹35, Employer ₹70 | LEAP', 'Haryana LWF every month: employee 0.2% of wages, up to ₹35, and employer up to ₹70. The Board wants dues deposited before 31 January 2027.']
 };
-const UPDATED_STATE = { Goa: '31 December 2026', Gujarat: '31 December 2026', Maharashtra: '31 December 2026' };
+const UPDATED_STATE = { Goa: '31 December 2026', Gujarat: '31 December 2026', Maharashtra: '31 December 2026', Odisha: '31 December 2026', Kerala: '31 December 2026' };
 const BASE = '/knowledge/labour-welfare-fund/';
 
 /* [Act, Rules or Scheme, applies to establishments with] */
@@ -73,6 +73,7 @@ page({
         <ul>${none.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
       </section>
     </div>
+    <p class="rg-plain">Dadra and Nagar Haveli and Daman and Diu has a Labour Welfare Fund Act, 1986, but we could not confirm a rate in force. A Regulation published on 9 December 2026 repeals the Act from a date still to be notified. Check with the local labour office.</p>
     <h2 class="rg-h2" id="rates">Rates and due dates in applicable states</h2>
     <div class="rg-tabs" id="lw-tabs" role="group" aria-label="Filter by frequency">
       <button type="button" data-f="" aria-pressed="true">All <b>${states.length}</b></button>
