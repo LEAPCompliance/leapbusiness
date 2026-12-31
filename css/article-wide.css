@@ -16,10 +16,10 @@
 .aw-main h2{font-size:1.55rem;line-height:1.2;margin:44px 0 14px}
 .aw-main h2:first-child{margin-top:0}
 .aw-main p,.aw-main li{font-size:16px;line-height:1.7;color:var(--text-secondary);max-width:46em}
-.aw-main p{margin:0 0 14px}
+.aw-main p{margin:0 0 14px}.aw-main .aw-t+p,.aw-main .aw-check+p{margin-top:14px}
 .aw-main strong{color:var(--ink)}
 .aw-main p a,.aw-main li a{color:#1A4F78;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.aw-time{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 0;padding:0}
+.aw-time{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:28px 0 0;padding:0}
 .aw-time li{position:relative;padding:26px 18px 0 0;border-top:3px solid var(--deep);font-size:15px;line-height:1.5}
 .aw-time li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--deep);box-sizing:border-box}
 .aw-time li.next{border-top-color:var(--sun)}.aw-time li.next::before{background:var(--sun)}
@@ -56,7 +56,7 @@
  .aw-hero{padding:92px 0 28px}
  .aw-key{grid-template-columns:1fr;gap:14px}.aw-key dd{font-size:16px}
  .aw-long{display:none}.aw-short{display:inline}
- .aw-time{grid-template-columns:1fr}
+ .aw-time{grid-auto-flow:row}
  .aw-time li,.aw-time li.next,.aw-time li.wait{border-top:0;border-left:3px solid var(--deep);padding:0 0 20px 22px;margin-left:8px}
  .aw-time li.next{border-left-color:var(--sun)}.aw-time li.wait{border-left:3px dashed #9DB2C6;padding-bottom:4px}
  .aw-time li::before{left:-10px;top:3px}
