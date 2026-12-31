@@ -8,7 +8,7 @@ const UPDATED = '23 December 2026';
 const SEO = {
   'Haryana': ['Haryana LWF Rate 2026: Employee ₹35, Employer ₹70 | LEAP', 'Haryana LWF every month: employee 0.2% of wages, up to ₹35, and employer up to ₹70. The Board wants dues deposited before 31 January 2027.']
 };
-const UPDATED_STATE = { Goa: '31 December 2026', Gujarat: '31 December 2026', Maharashtra: '31 December 2026', Odisha: '31 December 2026', Kerala: '31 December 2026' };
+const UPDATED_STATE = { Goa: '31 December 2026', Gujarat: '31 December 2026', Maharashtra: '31 December 2026', Odisha: '31 December 2026', Kerala: '31 December 2026', 'West Bengal': '31 December 2026' };
 const BASE = '/knowledge/labour-welfare-fund/';
 
 /* [Act, Rules or Scheme, applies to establishments with] */
@@ -38,7 +38,8 @@ const SITE = {
   'Telangana': 'https://labour.telangana.gov.in/', 'West Bengal': 'https://wblwb.org/'
 };
 const CAUTION = {
-  'Goa': 'Published sources differ on the last date of payment. Please confirm before relying on it.'
+  'Goa': 'Published sources differ on the last date of payment. Please confirm before relying on it.',
+  'West Bengal': 'A 2023 amendment raises the wage limit for supervisors from ₹1,600 to ₹10,000 a month. We could not confirm the date it came into force. Please confirm before relying on either limit.'
 };
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -62,7 +63,7 @@ page({
   crumbs,
   head: `    <h1>Labour Welfare Fund: <span style="white-space:nowrap">State-wise</span> Rates and Due Dates</h1>
     <p>First check whether your state levies LWF. Then see the contribution and due dates, or open the state for its Act, Rules and coverage.</p>
-    <div class="rg-updated">Last updated ${UPDATED}</div>`,
+    <div class="rg-updated">Last updated 31 December 2026</div>`,
   body: `    <div class="rg-split">
       <section class="rg-panel rg-yes" aria-labelledby="lw-yes">
         <h2 id="lw-yes">LWF applicable <b>${states.length}</b></h2>
