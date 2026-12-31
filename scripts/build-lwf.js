@@ -85,7 +85,8 @@ page({
 ${states.map(s => `        <tr data-group="${group(s)}"><th scope="row"><a href="${BASE}${slug(s)}/">${esc(s)}</a><small>${esc(LAW[s][0])}</small></th><td>${freq(s)}</td><td>${amounts(s, 'empContrib')}</td><td>${amounts(s, 'emplrContrib')}</td><td>${dates(s, 'deductionDate')}</td><td>${dates(s, 'submissionDate')}</td></tr>`).join('\n')}
       </tbody>
     </table></div>
-    <p class="rg-note"><strong>Before you act:</strong> amounts are per employee, per contribution period. Check the Act, Rules and latest notification of the state. Coverage also depends on the type of establishment and the employee's role and wages.</p>`,
+    <p class="rg-note"><strong>Before you act:</strong> amounts are per employee, per contribution period. Check the Act, Rules and latest notification of the state. Coverage also depends on the type of establishment and the employee's role and wages.</p>
+    <p class="rg-plain"><a href="/blog/lwf-deduction-state-wise/">How to deduct LWF in salary: new joiners, exits and missed deductions</a></p>`,
   script: `<script>
 (function () {
   const tabs = document.getElementById('lw-tabs');
@@ -142,6 +143,27 @@ ${d.notes ? `    <h2 class="rg-h2">Notification reference</h2>
     <p class="rg-note"><strong>Before you act:</strong> confirm the position against the Act, Rules and latest notification in the official gazette.</p>`
   });
 });
+
+/* ---------- tables inside the LWF deduction article ---------- */
+const ART = 'blog/lwf-deduction-state-wise/index.html';
+if (fs.existsSync(ART)) {
+  let a = fs.readFileSync(ART, 'utf8');
+  const eol = /\r\n/.test(a) ? '\r\n' : '\n';
+  const day = d => d.replace(/(\d+)(st|nd|rd|th)/g, '$1').replace('January', 'Jan');
+  const last = s => DATA[s].contributions[DATA[s].contributions.length - 1];
+  const link = s => `<a href="${BASE}${slug(s)}/">${esc(s)}</a>`;
+  const table = (head, rows) => `<div class="art-scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>\n${rows.map(r => `        <tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n      </tbody></table></div>`;
+  const put = (k, html) => {
+    const re = new RegExp(`<!-- ${k}:start -->[\\s\\S]*?<!-- ${k}:end -->`);
+    if (!re.test(a)) throw new Error('Marker missing in article: ' + k);
+    a = a.replace(re, () => `<!-- ${k}:start -->${html.replace(/\n/g, eol)}<!-- ${k}:end -->`);
+  };
+  const PAY = { Haryana: 'Every month, as asked by the Board', Kerala: '5th of every month', Punjab: '15 October and 15 April', Chandigarh: '15 October and 15 April' };
+  put('lwf-dec', table(['State', 'Employee', 'Employer', 'Pay by', 'Months'], states.filter(s => group(s) !== 'Monthly').map(s => [link(s), last(s).empContrib, last(s).emplrContrib, day(last(s).submissionDate), group(s) === 'Annual' ? 'Dec' : 'Jun, Dec'])));
+  put('lwf-mon', table(['State', 'Employee', 'Employer', 'Pay by'], states.filter(s => group(s) === 'Monthly').map(s => [link(s), s === 'Haryana' ? '0.2% of wages, up to ' + last(s).empContrib : last(s).empContrib, s === 'Haryana' ? 'Twice the employee share, up to ' + last(s).emplrContrib : last(s).emplrContrib, PAY[s]])));
+  put('lwf-none', `<p>${none.filter(s => !s.startsWith('Dadra')).map(esc).join(', ')}.</p>`);
+  fs.writeFileSync(ART, a);
+}
 
 /* Act names, shared with the compliance calendar */
 fs.writeFileSync('js/lwf-law.js', 'const LWF_LAW = ' + JSON.stringify(Object.fromEntries(states.map(s => [s, LAW[s][0]]))) + ';\n');
