@@ -8,7 +8,7 @@ const UPDATED = '23 December 2026';
 const SEO = {
   'Haryana': ['Haryana LWF Rate 2026: Employee ₹35, Employer ₹70 | LEAP', 'Haryana LWF every month: employee 0.2% of wages, up to ₹35, and employer up to ₹70. The Board wants dues deposited before 31 January 2027.']
 };
-const UPDATED_STATE = { Goa: '29 December 2026' };
+const UPDATED_STATE = { Goa: '31 December 2026', Gujarat: '31 December 2026', Maharashtra: '31 December 2026' };
 const BASE = '/knowledge/labour-welfare-fund/';
 
 /* [Act, Rules or Scheme, applies to establishments with] */
@@ -38,8 +38,7 @@ const SITE = {
   'Telangana': 'https://labour.telangana.gov.in/', 'West Bengal': 'https://wblwb.org/'
 };
 const CAUTION = {
-  'Goa': 'Published sources differ on the wage limit for supervisory staff and on the last date of payment. Please confirm before relying on them.',
-  'Gujarat': 'Published sources differ on the wage limit for supervisory staff (₹2,500 or ₹3,500). Please confirm before relying on it.'
+  'Goa': 'Published sources differ on the last date of payment. Please confirm before relying on it.'
 };
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
