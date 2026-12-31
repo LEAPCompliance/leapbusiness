@@ -152,15 +152,15 @@ if (fs.existsSync(ART)) {
   const day = d => d.replace(/(\d+)(st|nd|rd|th)/g, '$1').replace('January', 'Jan');
   const last = s => DATA[s].contributions[DATA[s].contributions.length - 1];
   const link = s => `<a href="${BASE}${slug(s)}/">${esc(s)}</a>`;
-  const table = (head, rows) => `<div class="art-scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>\n${rows.map(r => `        <tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n      </tbody></table></div>`;
+  const table = (head, rows) => `<div class="art-scroll"><table class="lwf-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>\n${rows.map(r => `        <tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n      </tbody></table></div>`;
   const put = (k, html) => {
     const re = new RegExp(`<!-- ${k}:start -->[\\s\\S]*?<!-- ${k}:end -->`);
     if (!re.test(a)) throw new Error('Marker missing in article: ' + k);
     a = a.replace(re, () => `<!-- ${k}:start -->${html.replace(/\n/g, eol)}<!-- ${k}:end -->`);
   };
-  const PAY = { Haryana: 'Every month, as asked by the Board', Kerala: '5th of every month', Punjab: '15 October and 15 April', Chandigarh: '15 October and 15 April' };
+  const PAY = { Haryana: 'Every month', Kerala: '5th of every month', Punjab: '15 Oct and 15 Apr', Chandigarh: '15 Oct and 15 Apr' };
   put('lwf-dec', table(['State', 'Employee', 'Employer', 'Pay by', 'Months'], states.filter(s => group(s) !== 'Monthly').map(s => [link(s), last(s).empContrib, last(s).emplrContrib, day(last(s).submissionDate), group(s) === 'Annual' ? 'Dec' : 'Jun, Dec'])));
-  put('lwf-mon', table(['State', 'Employee', 'Employer', 'Pay by'], states.filter(s => group(s) === 'Monthly').map(s => [link(s), s === 'Haryana' ? '0.2% of wages, up to ' + last(s).empContrib : last(s).empContrib, s === 'Haryana' ? 'Twice the employee share, up to ' + last(s).emplrContrib : last(s).emplrContrib, PAY[s]])));
+  put('lwf-mon', table(['State', 'Employee', 'Employer', 'Pay by'], states.filter(s => group(s) === 'Monthly').map(s => [link(s), s === 'Haryana' ? '0.2% of wages, up to ' + last(s).empContrib : last(s).empContrib, s === 'Haryana' ? 'Twice that, up to ' + last(s).emplrContrib : last(s).emplrContrib, PAY[s]])));
   put('lwf-none', `<p>${none.filter(s => !s.startsWith('Dadra')).map(esc).join(', ')}.</p>`);
   fs.writeFileSync(ART, a);
 }
