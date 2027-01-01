@@ -5,7 +5,7 @@
 const fs = require('fs');
 const page = require('./lib-page');
 const N = new Function(fs.readFileSync('js/notifications-data.js', 'utf8') + ';return NOTIFICATIONS')();
-const { HOL, holidayType, holidayRemark } = new Function(fs.readFileSync('js/holidays-2027-data.js', 'utf8') + ';return { HOL: HOLIDAYS_2027, holidayType, holidayRemark }')();
+const { HOL, LAW, holidayType, holidayRemark } = new Function(fs.readFileSync('js/holidays-2027-data.js', 'utf8') + ';return { HOL: HOLIDAYS_2027, LAW: HOLIDAY_LAW, holidayType, holidayRemark }')();
 const PRE = JSON.parse(fs.readFileSync('scripts/notification-previews.json', 'utf8'));
 const SITE = 'https://www.leapbusiness.in', BASE = '/notifications/', FIRST = '2026-12-24';
 const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -19,6 +19,18 @@ const cut = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max 
 const mb = b => b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
 /* entries whose full holiday table is shown on the page */
 const TABLE = { 'uttarakhand-public-holidays-2027': 'Uttarakhand', 'madhya-pradesh-public-holidays-2027': 'Madhya Pradesh', 'andhra-pradesh-public-holidays-2027': 'Andhra Pradesh', 'uttar-pradesh-public-holidays-2027': 'Uttar Pradesh', 'tripura-industrial-undertakings-holidays-2027': 'Tripura', 'jammu-kashmir-public-holidays-2027': 'Jammu and Kashmir', 'andaman-nicobar-public-holidays-2027': 'Andaman and Nicobar Islands', 'maharashtra-public-holidays-2027': 'Maharashtra', 'jharkhand-public-holidays-2027': 'Jharkhand' };
+
+/* LEAP service shown on each notification page, by topic: link, line, button */
+const PFESIC = ['/pf-esic-compliance', 'LEAP handles PF and ESIC returns, challans, corrections and notice replies for companies, every month.', 'PF and ESIC compliance'];
+const MONTHLY = ['/payroll-compliance', 'LEAP handles monthly PF, ESIC, Professional Tax and Labour Welfare Fund work for companies in every state.', 'Statutory payroll compliance'];
+const ESTAB = ['/establishment-compliance', 'LEAP looks after registers, returns, notices and licences for offices, shops and factories.', 'Establishment compliance'];
+const AUDIT = ['/audit-inspection', 'LEAP checks your records against the law and supports you when an inspector calls or a notice comes.', 'Labour law audit and inspection'];
+const SERVICE = { 'Holidays': ESTAB, 'PF / EPFO': PFESIC, 'EPS / Pension': PFESIC, 'ESIC': PFESIC, 'LWF': MONTHLY, 'Professional Tax': MONTHLY, 'Minimum Wages': MONTHLY, 'Labour Codes': AUDIT, 'Inspections': AUDIT, 'Apprenticeship': ESTAB, 'Shops & Establishments': ['/registrations', 'LEAP handles shop, factory, PF, ESIC and other labour law registrations.', 'Registrations and licences'], 'POSH': ['/posh-compliance', 'LEAP sets up the Internal Committee, policy, training and annual report for employers.', 'POSH compliance'] };
+const service = n => {
+  const v = SERVICE[n.tag];
+  if (!v) throw new Error('No service page set for topic: ' + n.tag);
+  return `    <div class="nt-help" style="max-width:720px"><strong>Want someone to handle this for you?</strong><p>${v[1]}</p><a class="btn btn-primary" href="${v[0]}">${v[2]}</a></div>\n`;
+};
 
 const slugs = N.map(n => n.slug);
 N.forEach(n => {
@@ -35,6 +47,31 @@ function holidayTable(state) {
 ${h.days.map(x => `      <tr><td>${x[1]} ${M[x[0] - 1]} 2027</td><td>${DAY[new Date(2027, x[0] - 1, x[1]).getDay()]}</td><td>${esc(x[2])}</td><td>${holidayType(x, state)}</td><td>${holidayRemark(x, state) || '-'}</td></tr>`).join('\n')}
     </tbody></table></div>
 `;
+}
+
+/* Fuller layout for a state list (entry has a `list` block): PDF button and table first, then the answers people search for */
+function listBody(n) {
+  const state = TABLE[n.slug], h = HOL[state], L = n.list, law = LAW[state], d = docsOf(n)[0], i = PRE[d.url];
+  if (L.mr.length !== h.days.length) throw new Error('Marathi names do not match the list: ' + n.slug);
+  const fixed = law.dates.map(k => { const [m, x] = k.split('-').map(Number); return x + ' ' + M[m - 1]; });
+  const h2 = (t, a) => `    <h2 class="rg-h2"${a || ''}>${esc(t)}</h2>\n`, p = (t, a) => `    <p class="rg-plain"${a || ''} style="max-width:720px">${esc(t)}</p>\n`;
+  const ul = a => `    <ul class="nt-list">\n${a.map(x => `      <li>${esc(x)}</li>`).join('\n')}\n    </ul>\n`;
+  return `    <p style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0"><a class="btn btn-primary" href="${d.url}" target="_blank" rel="noopener">Official PDF (${i.pages} pages, ${mb(i.bytes)})</a><a class="btn btn-outline-dark" href="${n.link}">All states 2027</a></p>
+` + h2(state + ' public holidays 2027: full list') + `    <div class="rg-scroll"><table class="rg-grid"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>मराठी नाव</th><th>For</th></tr></thead><tbody>
+${h.days.map((x, k) => `      <tr><td style="white-space:nowrap">${x[1]} ${M[x[0] - 1]} 2027</td><td>${DAY[new Date(2027, x[0] - 1, x[1]).getDay()]}</td><td>${esc(x[2])}</td><td lang="mr">${esc(L.mr[k])}</td><td>${x[3] === 'B' ? 'Banks only' : 'All'}</td></tr>`).join('\n')}
+    </tbody></table></div>
+` + h2('Points to note') + ul(n.points)
+    + h2('Do private companies have to give all these holidays?')
+    + p(`No. This list is for Government offices and is used by banks. For a private shop or office with 20 or more workers, the ${law.act} asks for ${law.total} holidays a year:`)
+    + ul([`Fixed days: ${fixed.slice(0, -1).join(', ')} and ${fixed[fixed.length - 1]}.`, `${law.more.charAt(0).toUpperCase() + law.more.slice(1)}. You can choose them from the list above.`, `If someone works on a holiday: ${law.work.charAt(0).toLowerCase() + law.work.slice(1)}`])
+    + p('Have a factory, or fewer than 20 workers? Ask us which rule applies to you.')
+    + service(n)
+    + h2('Long weekends in ' + state + ' in 2027') + `    <div class="rg-scroll" style="margin:12px 0"><table class="rg-grid rg-kv"><tbody>
+${L.weekends.map(r => `      <tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('\n')}
+    </tbody></table></div>
+` + p(L.weekendNote)
+    + h2('Common questions') + L.faq.map(q => `    <h3 style="font-size:16px;margin:18px 0 4px;color:var(--primary)">${esc(q[0])}</h3>\n` + p(q[1])).join('')
+    + h2(L.mrNote[0], ' lang="mr"') + p(L.mrNote[1], ' lang="mr"');
 }
 
 /* WhatsApp help line shown with every PDF; js/main.js counts the click as whatsapp_click */
@@ -87,7 +124,7 @@ ${n.answer ? `    <h2 class="rg-h2">${esc(n.answer.heading)}</h2>
 ${n.answer.rows.map(r => `      <tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('\n')}
     </tbody></table></div>
     <p class="rg-plain">${esc(n.answer.note)}</p>
-` : ''}${n.points && n.points.length ? `    <h2 class="rg-h2">Key points</h2>\n    <ul class="nt-list">\n${n.points.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${n.todo && n.todo.length ? `    <h2 class="rg-h2">What employers should do</h2>\n    <ul class="nt-list">\n${n.todo.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${n.link && n.link !== '/contact' ? `    <p class="nt-next"><a href="${n.link}">${esc(n.linkLabel || 'Read more')} →</a></p>\n` : ''}${TABLE[n.slug] ? holidayTable(TABLE[n.slug]) : ''}${preview(n)}    <p class="rg-note"><strong>Before you act:</strong> this is LEAP's plain-language note and not the legal text. Read the document and confirm it against the official gazette for any later amendment.</p>
+` : ''}${n.list ? listBody(n) : ''}${!n.list && n.points && n.points.length ? `    <h2 class="rg-h2">Key points</h2>\n    <ul class="nt-list">\n${n.points.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${!n.list && n.todo && n.todo.length ? `    <h2 class="rg-h2">What employers should do</h2>\n    <ul class="nt-list">\n${n.todo.map(p => `      <li>${esc(p)}</li>`).join('\n')}\n    </ul>\n` : ''}${!n.list && n.link && n.link !== '/contact' ? `    <p class="nt-next"><a href="${n.link}">${esc(n.linkLabel || 'Read more')} →</a></p>\n` : ''}${!n.list && TABLE[n.slug] ? holidayTable(TABLE[n.slug]) : ''}${n.list ? '' : service(n)}${preview(n)}    <p class="rg-note"><strong>Before you act:</strong> this is LEAP's plain-language note and not the legal text. Read the document and confirm it against the official gazette for any later amendment.</p>
     </article>
     <aside class="nt-side">
       <dl class="nt-facts">
@@ -112,7 +149,7 @@ ${related.map(r => `      <li><a href="${url(r)}">${esc(r.title)}</a><span>${esc
 /* ---------- register page ---------- */
 const count = key => items.reduce((m, n) => (m[n[key]] = (m[n[key]] || 0) + 1, m), {});
 const tags = count('tag'), regions = Object.keys(count('region')).sort((a, b) => (a === 'Central' ? -1 : b === 'Central' ? 1 : a.localeCompare(b)));
-const oldId = n => n.releasedDate + '-' + n.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const oldId = n => n.releasedDate + '-' + (n.idTitle || n.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const row = n => {
   const docs = docsOf(n), draft = isDraft(n);
   const search = [n.title, n.source, n.excerpt, n.region, n.tag].join(' ').toLowerCase();

@@ -179,6 +179,7 @@ const NOTIFICATIONS = [
   {
     slug: "uttar-pradesh-public-holidays-2027",
     title: "Uttar Pradesh Notifies Holiday List for 2027",
+    seoTitle: "Uttar Pradesh Holiday List 2027: Official Order PDF | LEAP",
     points: ["26 public holidays are declared under the Negotiable Instruments Act, 1881.", "Maharishi Valmiki Jayanti on 15 October is a public holiday, but not under that Act.", "Guru Gobind Singh Jayanti (15 January) and Guru Tegh Bahadur Martyrdom Day (24 November) are holidays under executive orders. They do not apply to offices on a five-day week.", "There are 27 restricted holidays.", "1 April is a holiday only for banks, treasuries and sub-treasuries.", "District Magistrates can declare up to three local holidays."],
     todo: ["Use the list as a reference when you fix the 2027 holiday calendar for your Uttar Pradesh location.", "Check for local holidays declared in your district.", "Private establishments follow the holidays required under the law that applies to them, so this list does not apply to every employer automatically."],
     tag: "Holidays",
@@ -360,7 +361,18 @@ const NOTIFICATIONS = [
   },
   {
     slug: "maharashtra-public-holidays-2027",
-    title: "Maharashtra Notifies 24 Public Holidays for 2027",
+    title: "Maharashtra Holiday List 2027: 24 Public Holidays Notified",
+    idTitle: "Maharashtra Notifies 24 Public Holidays for 2027",
+    seoTitle: "Maharashtra Holiday List 2027: 24 Holidays, Notification PDF",
+    seoDesc: "All 24 public holidays notified by Maharashtra for 2027: dates, days, Marathi names, long weekends, rules for private companies and the official gazette PDF.",
+    updatedDate: "2027-01-01",
+    list: {
+      mr: ["प्रजासत्ताक दिन", "छत्रपती शिवाजी महाराज जयंती", "महाशिवरात्री", "रमझान ईद (ईद-उल-फितर)", "होळी (दुसरा दिवस)", "गुड फ्रायडे", "बँकांचे वार्षिक लेखे", "गुढीपाडवा", "डॉ. बाबासाहेब आंबेडकर जयंती", "रामनवमी", "महावीर जन्म कल्याणक", "महाराष्ट्र दिन", "बकरी ईद (ईद-उल-झुआ)", "बुद्ध पौर्णिमा", "मोहरम", "स्वातंत्र्य दिन", "पारशी नववर्ष दिन (शहेनशाही)", "ईद-ए-मिलाद", "गणेश चतुर्थी", "महात्मा गांधी जयंती", "दसरा (विजयादशमी)", "दिवाळी अमावस्या (लक्ष्मीपूजन)", "दिवाळी (बलिप्रतिपदा)", "गुरुनानक जयंती", "ख्रिसमस"],
+      mrNote: ["महाराष्ट्र शासन सार्वजनिक सुट्ट्या २०२७", "महाराष्ट्र शासनाने सामान्य प्रशासन विभागाच्या २१ डिसेंबर २०२६ च्या अधिसूचनेद्वारे सन २०२७ साठी २४ सार्वजनिक सुट्ट्या जाहीर केल्या आहेत. सर्व सुट्ट्यांची मराठी नावे वरील तक्त्यात दिली आहेत. भाऊबीज (३१ ऑक्टोबर, रविवार) ही अतिरिक्त सुट्टी राज्य शासकीय कार्यालये, राज्य शासनाचे उपक्रम आणि स्थानिक स्वराज्य संस्थांसाठी आहे."],
+      weekends: [["19 to 21 February", "Chhatrapati Shivaji Maharaj Jayanti, Friday"], ["20 to 22 March", "Holi (Second Day), Monday"], ["26 to 28 March", "Good Friday"], ["17 to 19 April", "Mahavir Janma Kalyanak, Monday"], ["15 to 17 May", "Bakri Id, Monday"], ["29 to 31 October", "Diwali, Friday and Saturday"]],
+      weekendNote: "This is for offices with Saturday and Sunday off that give these holidays. 13 of the 24 holidays fall from Monday to Friday, 7 on a Saturday and 4 on a Sunday. One more idea: 14 and 15 April are both holidays, so leave on Friday 16 April gives six days off in a row, from 14 to 19 April.",
+      faq: [["Is 1 January 2027 a public holiday in Maharashtra?", "No. 1 January is not in the State's 2027 list. A private company can still give it under its own policy."], ["Which date is Holi in the Maharashtra list, 22 or 23 March?", "Monday 22 March 2027. The notification calls it Holi (Second Day)."], ["When are Gudi Padwa, Ganesh Chaturthi and Diwali?", "Gudi Padwa is on Wednesday 7 April, Ganesh Chaturthi on Saturday 4 September, Lakshmi Pujan on Friday 29 October and Balipratipada on Saturday 30 October."], ["Is 1 April 2027 a holiday?", "Only for banks, to close their yearly accounts. It is not a holiday for Government offices."], ["Does this list include local holidays declared by the Collector, such as in Nanded?", "No. Local holidays of a district are not in this notification. Check the official website of your district for the Collector's order."]]
+    },
     points: ["24 public holidays are declared under section 25 of the Negotiable Instruments Act, 1881.", "Independence Day, Parsi New Year and Id-e-Milad all fall on Sunday 15 August 2027.", "1 April 2027 is a holiday for banks only.", "Bhaubeej on 31 October is added by a separate notification for State Government offices, State undertakings and local bodies only."],
     todo: ["Use the list as a reference when you fix your 2027 holiday calendar.", "Private establishments follow the holidays required under the law that applies to them, so this list does not apply to every employer automatically."],
     tag: "Holidays",
@@ -572,6 +584,7 @@ const NOTIFICATIONS = [
   {
     slug: "jharkhand-public-holidays-2027",
     title: "Jharkhand Notifies Public Holidays for 2027",
+    seoTitle: "Jharkhand Holiday List 2027: Official Notification PDF | LEAP",
     points: ["23 holidays are declared under the Negotiable Instruments Act, 1881.", "18 more are declared by executive order for State Government and revenue offices.", "1 April 2027 is a holiday for banks only.", "Holidays that fall on a Sunday are listed separately in the order."],
     todo: ["Check which of the two lists applies before you use it for your office.", "The order is in Hindi. The names in our table are our translation."],
     tag: "Holidays",
